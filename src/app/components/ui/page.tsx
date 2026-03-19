@@ -148,7 +148,7 @@ export default function UIComponentsLibrary() {
               </div>
               <div className="bg-black/30 rounded-lg p-4">
                 <code className="text-green-400">
-                  import { Button, Card, Modal } from '@unfiltered/ui-components'
+                  {'import { Button, Card, Modal } from \'@unfiltered/ui-components\''}
                 </code>
               </div>
             </div>

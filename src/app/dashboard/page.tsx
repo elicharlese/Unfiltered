@@ -190,10 +190,10 @@ export default function Dashboard() {
                   </div>
                   
                   <div className="flex space-x-3">
-                    <Button buttonSize="sm">
+                    <Button size="sm">
                       Configure
                     </Button>
-                    <Button variant="outline" buttonSize="sm">
+                    <Button variant="outline" size="sm">
                       View Details
                     </Button>
                   </div>

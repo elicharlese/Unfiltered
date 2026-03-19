@@ -460,7 +460,7 @@ This project is licensed under the ${projectInfo.license} License - see the [LIC
                       type="text"
                       value={projectInfo.name}
                       onChange={(e) => setProjectInfo(prev => ({ ...prev, name: e.target.value }))}
-                      className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-full text-white placeholder-white/50"
+                      className="w-full px-3 py-1.5 bg-white/10 border border-white/20 text-white placeholder-white/50"
                       placeholder="My Project"
                     />
                   </div>
@@ -469,7 +469,7 @@ This project is licensed under the ${projectInfo.license} License - see the [LIC
                     <textarea
                       value={projectInfo.description}
                       onChange={(e) => setProjectInfo(prev => ({ ...prev, description: e.target.value }))}
-                      className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-full text-white placeholder-white/50"
+                      className="w-full px-3 py-1.5 bg-white/10 border border-white/20 text-white placeholder-white/50"
                       rows={2}
                       placeholder="A brief description of your project"
                     />
@@ -481,7 +481,7 @@ This project is licensed under the ${projectInfo.license} License - see the [LIC
                         type="text"
                         value={projectInfo.version}
                         onChange={(e) => setProjectInfo(prev => ({ ...prev, version: e.target.value }))}
-                        className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-full text-white placeholder-white/50"
+                        className="w-full px-3 py-1.5 bg-white/10 border border-white/20 text-white placeholder-white/50"
                         placeholder="1.0.0"
                       />
                     </div>
@@ -490,7 +490,7 @@ This project is licensed under the ${projectInfo.license} License - see the [LIC
                       <select
                         value={projectInfo.license}
                         onChange={(e) => setProjectInfo(prev => ({ ...prev, license: e.target.value }))}
-                        className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-full text-white"
+                        className="w-full px-3 py-1.5 bg-white/10 border border-white/20 text-white"
                       >
                         <option value="MIT">MIT</option>
                         <option value="Apache-2.0">Apache 2.0</option>
@@ -505,7 +505,7 @@ This project is licensed under the ${projectInfo.license} License - see the [LIC
                       type="text"
                       value={projectInfo.author}
                       onChange={(e) => setProjectInfo(prev => ({ ...prev, author: e.target.value }))}
-                      className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-full text-white placeholder-white/50"
+                      className="w-full px-3 py-1.5 bg-white/10 border border-white/20 text-white placeholder-white/50"
                       placeholder="Your Name"
                     />
                   </div>

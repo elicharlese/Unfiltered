@@ -156,12 +156,12 @@ function OrderConfirmationContent() {
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/dashboard">
-                <Button buttonSize="lg">
+                <Button size="lg">
                   Go to Dashboard
                 </Button>
               </Link>
               <Link href="/orders">
-                <Button variant="outline" buttonSize="lg">
+                <Button variant="outline" size="lg">
                   View Order Status
                 </Button>
               </Link>

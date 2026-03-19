@@ -112,7 +112,7 @@ function CheckoutContent() {
             
             <div className="space-y-4">
               <Link href="/dashboard">
-                <Button buttonSize="lg">
+                <Button size="lg">
                   Go to Dashboard
                 </Button>
               </Link>
@@ -190,7 +190,7 @@ function CheckoutContent() {
             
             <div className="space-y-4">
               <Link href="/checkout/billing">
-                <Button buttonSize="lg" className="w-full">
+                <Button size="lg" className="w-full">
                   Proceed to Checkout
                 </Button>
               </Link>

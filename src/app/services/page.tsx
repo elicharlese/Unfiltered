@@ -173,7 +173,7 @@ export default function Services() {
               <button
                 key={category.value}
                 onClick={() => setActiveCategory(category.value)}
-                className={`px-6 py-2 rounded-full font-medium transition-all ${
+                className={`px-4 py-2 font-medium transition-all ${
                   activeCategory === category.value
                     ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
                     : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500'
@@ -269,12 +269,12 @@ export default function Services() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/book">
-              <Button buttonSize="xl" className="bg-white text-blue-600 hover:shadow-2xl hover:shadow-white/50">
+              <Button size="xl" className="bg-white text-blue-600 hover:shadow-2xl hover:shadow-white/50">
                 Book a Consultation
               </Button>
             </Link>
             <Link href="/contact">
-              <Button variant="outline" buttonSize="xl" className="border-2 border-white text-white hover:bg-white hover:text-blue-600">
+              <Button variant="outline" size="xl" className="border-2 border-white text-white hover:bg-white hover:text-blue-600">
                 Contact Us
               </Button>
             </Link>

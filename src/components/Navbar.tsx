@@ -75,10 +75,10 @@ const Navbar = () => {
             <Link
               href="/auth"
               className={clsx(
-                'hidden lg:inline-flex items-center transition-all duration-300 button-extrude click-animation rounded-full',
+                'hidden lg:inline-flex items-center transition-all duration-300 button-extrude click-animation',
                 isScrolled 
-                  ? 'px-4 py-1.5 text-sm' 
-                  : 'px-6 py-2',
+                  ? 'px-3 py-1 text-sm' 
+                  : 'px-4 py-1.5',
                 'bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:bg-gray-800 dark:hover:bg-gray-100'
               )}
             >
@@ -140,7 +140,7 @@ const Navbar = () => {
               <Link
                 href="/auth"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block w-full text-center px-6 py-2 transition-all duration-300 button-extrude click-animation rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:bg-gray-800 dark:hover:bg-gray-100"
+                className="block w-full text-center px-4 py-1.5 transition-all duration-300 button-extrude click-animation bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:bg-gray-800 dark:hover:bg-gray-100"
               >
                 Get Started
               </Link>

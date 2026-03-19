@@ -324,7 +324,7 @@ This API is provided under the [MIT License](https://opensource.org/licenses/MIT
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-custom-light via-custom-blue to-custom-light dark:from-custom-dark dark:via-custom-blue dark:to-custom-dark">
+    <div className="min-h-screen bg-gradient-to-br from-primary/10 via-primary/20 to-primary/10 dark:from-gray-900 dark:via-primary/30 dark:to-gray-900">
       <div className="container mx-auto px-6 py-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -354,7 +354,7 @@ This API is provided under the [MIT License](https://opensource.org/licenses/MIT
                       type="text"
                       value={apiInfo.name}
                       onChange={(e) => setApiInfo(prev => ({ ...prev, name: e.target.value }))}
-                      className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-full text-white placeholder-white/50"
+                      className="w-full px-3 py-1.5 bg-white/10 border border-white/20 text-white placeholder-white/50"
                       placeholder="My API"
                     />
                   </div>
@@ -364,7 +364,7 @@ This API is provided under the [MIT License](https://opensource.org/licenses/MIT
                       type="text"
                       value={apiInfo.version}
                       onChange={(e) => setApiInfo(prev => ({ ...prev, version: e.target.value }))}
-                      className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-full text-white placeholder-white/50"
+                      className="w-full px-3 py-1.5 bg-white/10 border border-white/20 text-white placeholder-white/50"
                       placeholder="v1"
                     />
                   </div>
@@ -374,7 +374,7 @@ This API is provided under the [MIT License](https://opensource.org/licenses/MIT
                       type="text"
                       value={apiInfo.baseUrl}
                       onChange={(e) => setApiInfo(prev => ({ ...prev, baseUrl: e.target.value }))}
-                      className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-full text-white placeholder-white/50"
+                      className="w-full px-3 py-1.5 bg-white/10 border border-white/20 text-white placeholder-white/50"
                       placeholder="https://api.example.com"
                     />
                   </div>
@@ -383,7 +383,7 @@ This API is provided under the [MIT License](https://opensource.org/licenses/MIT
                     <textarea
                       value={apiInfo.description}
                       onChange={(e) => setApiInfo(prev => ({ ...prev, description: e.target.value }))}
-                      className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-full text-white placeholder-white/50"
+                      className="w-full px-3 py-1.5 bg-white/10 border border-white/20 text-white placeholder-white/50"
                       rows={3}
                       placeholder="Describe your API..."
                     />
@@ -397,14 +397,14 @@ This API is provided under the [MIT License](https://opensource.org/licenses/MIT
                   <h2 className="text-xl font-semibold text-white">Endpoints</h2>
                   <button
                     onClick={addEndpoint}
-                    className="px-4 py-2 bg-green-500/20 text-green-400 rounded-full hover:bg-green-500/30 transition-all"
+                    className="px-3 py-1.5 bg-green-500/20 text-green-400 hover:bg-green-500/30 transition-all"
                   >
                     Add Endpoint
                   </button>
                 </div>
                 <div className="space-y-3">
                   {endpoints.map((endpoint, index) => (
-                    <div key={index} className="bg-white/10 rounded-full p-3 space-y-2">
+                    <div key={index} className="bg-white/10 p-2 space-y-2">
                       <div className="grid grid-cols-2 gap-2">
                         <select
                           value={endpoint.method}
@@ -441,16 +441,16 @@ This API is provided under the [MIT License](https://opensource.org/licenses/MIT
               <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6">
                 <h2 className="text-xl font-semibold text-white mb-4">Export Options</h2>
                 <div className="grid grid-cols-2 gap-2">
-                  <button className="px-4 py-2 bg-blue-500/20 text-blue-400 rounded-full hover:bg-blue-500/30 transition-all">
+                  <button className="px-3 py-1.5 bg-blue-500/20 text-blue-400 hover:bg-blue-500/30 transition-all">
                     Export Markdown
                   </button>
-                  <button className="px-4 py-2 bg-purple-500/20 text-purple-400 rounded-full hover:bg-purple-500/30 transition-all">
+                  <button className="px-3 py-1.5 bg-purple-500/20 text-purple-400 hover:bg-purple-500/30 transition-all">
                     Export OpenAPI
                   </button>
-                  <button className="px-4 py-2 bg-green-500/20 text-green-400 rounded-full hover:bg-green-500/30 transition-all">
+                  <button className="px-3 py-1.5 bg-green-500/20 text-green-400 hover:bg-green-500/30 transition-all">
                     Export Postman
                   </button>
-                  <button className="px-4 py-2 bg-orange-500/20 text-orange-400 rounded-full hover:bg-orange-500/30 transition-all">
+                  <button className="px-3 py-1.5 bg-orange-500/20 text-orange-400 hover:bg-orange-500/30 transition-all">
                     Copy to Clipboard
                   </button>
                 </div>
@@ -460,7 +460,7 @@ This API is provided under the [MIT License](https://opensource.org/licenses/MIT
             {/* Generated Documentation */}
             <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6">
               <h2 className="text-xl font-semibold text-white mb-4">Generated Documentation</h2>
-              <div className="bg-black/30 rounded-full p-4 max-h-96 overflow-y-auto">
+              <div className="bg-black/30 p-3 max-h-96 overflow-y-auto">
                 <pre className="text-green-400 text-sm whitespace-pre-wrap">
                   {generateAPIDocumentation()}
                 </pre>

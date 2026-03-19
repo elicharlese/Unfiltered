@@ -159,7 +159,7 @@ const Megamenu = () => {
                         </p>
                         <Link
                           href="/auth"
-                          className="inline-flex items-center space-x-2 bg-white text-black px-4 py-2 text-sm font-medium hover:bg-gray-100 transition-colors rounded-full"
+                          className="inline-flex items-center space-x-2 bg-white text-black px-3 py-1 text-sm font-medium hover:bg-gray-100 transition-colors"
                         >
                           <span>Get Started</span>
                           <ChevronRight className="w-4 h-4" />

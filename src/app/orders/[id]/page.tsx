@@ -368,7 +368,7 @@ export default function OrderDetails() {
                           <p className="text-xs text-gray-500 dark:text-gray-400">PDF • 245 KB</p>
                         </div>
                       </div>
-                      <Button variant="ghost" buttonSize="sm">
+                      <Button variant="ghost" size="sm">
                         Download
                       </Button>
                     </div>
@@ -384,7 +384,7 @@ export default function OrderDetails() {
                           <p className="text-xs text-gray-500 dark:text-gray-400">PDF • 1.2 MB</p>
                         </div>
                       </div>
-                      <Button variant="ghost" buttonSize="sm">
+                      <Button variant="ghost" size="sm">
                         Download
                       </Button>
                     </div>

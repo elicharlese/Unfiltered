@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactCompiler: true,
+  transpilePackages: ['@solana/wallet-adapter-react-ui'],
   images: {
     remotePatterns: [
       {

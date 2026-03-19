@@ -3,6 +3,8 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import SolanaWalletButton from '@/components/SolanaWalletButton'
+import SolanaPaymentForm from '@/components/SolanaPaymentForm'
 
 export default function Book() {
   const [selectedService, setSelectedService] = useState('consulting')
@@ -14,6 +16,8 @@ export default function Book() {
   const [company, setCompany] = useState('')
   const [message, setMessage] = useState('')
   const [step, setStep] = useState(1)
+  const [paymentMethod, setPaymentMethod] = useState<'card' | 'solana'>('card')
+  const [paymentCompleted, setPaymentCompleted] = useState(false)
 
   const services = [
     {
@@ -56,7 +60,22 @@ export default function Book() {
 
   const handlePaymentSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    setStep(3)
+    if (paymentMethod === 'solana' && !paymentCompleted) {
+      // Wait for Solana payment to complete
+      return
+    }
+    setStep(4)
+  }
+
+  const handleSolanaPaymentSuccess = (signature: string) => {
+    setPaymentCompleted(true)
+    setStep(4)
+  }
+
+  const getSolanaAmount = () => {
+    const price = services.find(s => s.value === selectedService)?.price || '$299'
+    const amount = parseFloat(price.replace('$', ''))
+    return amount
   }
 
   return (
@@ -295,84 +314,157 @@ export default function Book() {
               <h3 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
                 Payment Information
               </h3>
-              <form onSubmit={handlePaymentSubmit} className="space-y-6">
-                <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-6">
-                  <h4 className="font-bold text-lg mb-4 text-gray-900 dark:text-white">
-                    Booking Summary
-                  </h4>
-                  <div className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-                    <div className="flex justify-between">
-                      <span>{services.find(s => s.value === selectedService)?.label}</span>
-                      <span>{services.find(s => s.value === selectedService)?.price}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Date</span>
-                      <span>{bookingDate}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Time</span>
-                      <span>{bookingTime}</span>
-                    </div>
-                    <div className="border-t border-gray-200 dark:border-gray-700 pt-2 mt-2 flex justify-between font-bold text-gray-900 dark:text-white">
-                      <span>Total</span>
-                      <span>{services.find(s => s.value === selectedService)?.price}</span>
-                    </div>
+              
+              <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 mb-6">
+                <h4 className="font-bold text-lg mb-4 text-gray-900 dark:text-white">
+                  Booking Summary
+                </h4>
+                <div className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                  <div className="flex justify-between">
+                    <span>{services.find(s => s.value === selectedService)?.label}</span>
+                    <span>{services.find(s => s.value === selectedService)?.price}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Date</span>
+                    <span>{bookingDate}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Time</span>
+                    <span>{bookingTime}</span>
+                  </div>
+                  <div className="border-t border-gray-200 dark:border-gray-700 pt-2 mt-2 flex justify-between font-bold text-gray-900 dark:text-white">
+                    <span>Total</span>
+                    <span>{services.find(s => s.value === selectedService)?.price}</span>
                   </div>
                 </div>
+              </div>
 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    Card Number
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="1234 5678 9010 1112"
-                    className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                      Expiry Date
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="MM/YY"
-                      className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                      CVV
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="123"
-                      className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex gap-4 pt-4">
+              {/* Payment Method Selection */}
+              <div className="mb-6">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                  Payment Method
+                </label>
+                <div className="grid grid-cols-2 gap-4">
                   <button
                     type="button"
-                    onClick={() => setStep(2)}
-                    className="px-8 py-3 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full font-semibold hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+                    onClick={() => setPaymentMethod('card')}
+                    className={`p-4 border-2 rounded-lg transition-all ${
+                      paymentMethod === 'card'
+                        ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
+                        : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+                    }`}
                   >
-                    Back
+                    <div className="text-center">
+                      <svg className="w-8 h-8 mx-auto mb-2 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                      </svg>
+                      <div className="font-medium text-gray-900 dark:text-white">Credit Card</div>
+                    </div>
                   </button>
                   <button
-                    type="submit"
-                    className="px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all"
+                    type="button"
+                    onClick={() => setPaymentMethod('solana')}
+                    className={`p-4 border-2 rounded-lg transition-all ${
+                      paymentMethod === 'solana'
+                        ? 'border-purple-500 bg-purple-50 dark:bg-purple-900/20'
+                        : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+                    }`}
                   >
-                    Complete Booking
+                    <div className="text-center">
+                      <div className="w-8 h-8 mx-auto mb-2 bg-gradient-to-br from-purple-600 to-blue-600 rounded-lg"></div>
+                      <div className="font-medium text-gray-900 dark:text-white">Solana</div>
+                      <div className="text-xs text-gray-500 dark:text-gray-400">Phantom, Solflare</div>
+                    </div>
                   </button>
                 </div>
-              </form>
+              </div>
+
+              {paymentMethod === 'card' ? (
+                <form onSubmit={handlePaymentSubmit} className="space-y-6">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                      Card Number
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="1234 5678 9010 1112"
+                      className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Expiry Date
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="MM/YY"
+                        className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        CVV
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="123"
+                        className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex gap-4 pt-4">
+                    <button
+                      type="button"
+                      onClick={() => setStep(2)}
+                      className="px-8 py-3 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg font-semibold hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+                    >
+                      Back
+                    </button>
+                    <button
+                      type="submit"
+                      className="px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all"
+                    >
+                      Complete Booking
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <div className="space-y-6">
+                  <div className="text-center mb-6">
+                    <SolanaWalletButton />
+                  </div>
+                  
+                  <SolanaPaymentForm
+                    amount={getSolanaAmount()}
+                    onSuccess={handleSolanaPaymentSuccess}
+                    onError={(error) => console.error('Payment error:', error)}
+                  />
+
+                  <div className="flex gap-4 pt-4">
+                    <button
+                      type="button"
+                      onClick={() => setStep(2)}
+                      className="px-8 py-3 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg font-semibold hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+                    >
+                      Back
+                    </button>
+                    {paymentCompleted && (
+                      <button
+                        onClick={() => setStep(4)}
+                        className="px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all"
+                      >
+                        Complete Booking
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
             </motion.div>
           )}
 

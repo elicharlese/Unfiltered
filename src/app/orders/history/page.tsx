@@ -216,13 +216,13 @@ export default function OrderHistory() {
                         
                         <div className="flex gap-2 mt-4 lg:mt-0">
                           <Link href={`/orders/${order.id}`}>
-                            <Button variant="outline" buttonSize="sm">
+                            <Button variant="outline" size="sm">
                               View Details
                             </Button>
                           </Link>
                           {order.status === 'completed' && (
                             <Link href={`/orders/${order.id}/review`}>
-                              <Button variant="ghost" buttonSize="sm">
+                              <Button variant="ghost" size="sm">
                                 Leave Review
                               </Button>
                             </Link>

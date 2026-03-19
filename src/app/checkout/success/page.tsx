@@ -116,7 +116,7 @@ export default function Success() {
           {/* Action Buttons */}
           <div className="space-y-4">
             <Link href="/dashboard">
-              <Button buttonSize="lg">
+              <Button size="lg">
                 Go to Dashboard
               </Button>
             </Link>

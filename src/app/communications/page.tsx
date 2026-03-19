@@ -112,7 +112,7 @@ export default function CommunicationsHub() {
               placeholder="Search messages..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full pl-10 pr-3 py-1.5 border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
         </div>
@@ -206,10 +206,10 @@ export default function CommunicationsHub() {
                 <div className="flex space-x-3">
                   <textarea
                     placeholder="Type your response..."
-                    className="flex-1 p-3 border border-gray-300 rounded-full focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                    className="flex-1 p-2 border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
                     rows={3}
                   />
-                  <button className="px-4 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors flex items-center space-x-2">
+                  <button className="px-3 py-1.5 bg-blue-600 text-white hover:bg-blue-700 transition-colors flex items-center space-x-2">
                     <Send className="w-4 h-4" />
                     <span>Send</span>
                   </button>

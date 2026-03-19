@@ -138,7 +138,7 @@ const AppPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+    <div className="min-h-screen bg-gradient-to-br from-aqua-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       {/* Hero Section */}
       <section className="py-20 px-6">
         <div className="max-w-4xl mx-auto text-center">
@@ -146,7 +146,7 @@ const AppPage = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
+            className="text-5xl font-bold mb-6 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent"
           >
             App Development & Tools
           </motion.h1>
@@ -177,7 +177,7 @@ const AppPage = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-6 py-3 rounded-full transition-all ${
                   activeTab === tab.id
-                    ? 'bg-blue-600 text-white shadow-lg'
+                    ? 'bg-primary text-primary-foreground shadow-lg'
                     : 'glass-card hover:bg-white/10'
                 }`}
               >
@@ -217,7 +217,7 @@ const AppPage = () => {
                       name="appName"
                       value={formData.appName}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
                       placeholder="My Awesome App"
                     />
                   </div>
@@ -231,7 +231,7 @@ const AppPage = () => {
                           onClick={() => setFormData({ ...formData, appType: type.id })}
                           className={`p-3 rounded-lg border-2 transition-all ${
                             formData.appType === type.id
-                              ? 'border-blue-500 bg-blue-50'
+                              ? 'border-primary bg-primary/10'
                               : 'border-gray-200 hover:border-gray-300'
                           }`}
                         >
@@ -248,7 +248,7 @@ const AppPage = () => {
                       name="platform"
                       value={formData.platform}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
                     >
                       <option value="">Select platform</option>
                       <option value="web">Web Only</option>
@@ -268,7 +268,7 @@ const AppPage = () => {
                           onClick={() => setFormData({ ...formData, design: style.id })}
                           className={`p-3 rounded-lg border-2 transition-all ${
                             formData.design === style.id
-                              ? 'border-blue-500 bg-blue-50'
+                              ? 'border-primary bg-primary/10'
                               : 'border-gray-200 hover:border-gray-300'
                           }`}
                         >
@@ -288,7 +288,7 @@ const AppPage = () => {
                             type="checkbox"
                             checked={formData.features.includes(feature)}
                             onChange={() => handleFeatureToggle(feature)}
-                            className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                            className="rounded border-gray-300 text-primary focus:ring-primary"
                           />
                           <span className="text-sm">{feature}</span>
                         </label>
@@ -303,7 +303,7 @@ const AppPage = () => {
                         name="budget"
                         value={formData.budget}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
                       >
                         <option value="">Select budget</option>
                         <option value="5k-15k">$5,000 - $15,000</option>
@@ -320,7 +320,7 @@ const AppPage = () => {
                         name="timeline"
                         value={formData.timeline}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
                       >
                         <option value="">Select timeline</option>
                         <option value="urgent">Urgent (2-4 weeks)</option>
@@ -333,7 +333,7 @@ const AppPage = () => {
 
                   <button
                     onClick={generateApp}
-                    className="w-full py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                    className="w-full py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
                   >
                     Generate App Specification
                   </button>
@@ -347,7 +347,7 @@ const AppPage = () => {
                 {generatedApp ? (
                   <div className="space-y-6">
                     <div>
-                      <h4 className="font-semibold text-blue-600 mb-2">App Overview</h4>
+                      <h4 className="font-semibold text-primary mb-2">App Overview</h4>
                       <div className="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg">
                         <p className="font-medium">{generatedApp.name}</p>
                         <p className="text-sm text-gray-600 dark:text-gray-300">
@@ -357,10 +357,10 @@ const AppPage = () => {
                     </div>
 
                     <div>
-                      <h4 className="font-semibold text-blue-600 mb-2">Features</h4>
+                      <h4 className="font-semibold text-primary mb-2">Features</h4>
                       <div className="flex flex-wrap gap-2">
                         {generatedApp.features.map((feature: string, index: number) => (
-                          <span key={index} className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">
+                          <span key={index} className="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm">
                             {feature}
                           </span>
                         ))}
@@ -368,7 +368,7 @@ const AppPage = () => {
                     </div>
 
                     <div>
-                      <h4 className="font-semibold text-blue-600 mb-2">Tech Stack</h4>
+                      <h4 className="font-semibold text-primary mb-2">Tech Stack</h4>
                       <div className="flex flex-wrap gap-2">
                         {generatedApp.techStack.map((tech: string, index: number) => (
                           <span key={index} className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">
@@ -379,7 +379,7 @@ const AppPage = () => {
                     </div>
 
                     <div>
-                      <h4 className="font-semibold text-blue-600 mb-2">Architecture</h4>
+                      <h4 className="font-semibold text-primary mb-2">Architecture</h4>
                       <div className="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg text-sm space-y-1">
                         {Object.entries(generatedApp.architecture).map(([key, value]) => (
                           <div key={key}>
@@ -396,9 +396,9 @@ const AppPage = () => {
                           ${generatedApp.estimatedCost.toLocaleString()}
                         </p>
                       </div>
-                      <div className="bg-blue-50 p-4 rounded-lg">
+                      <div className="bg-primary/10 p-4 rounded-lg">
                         <p className="text-sm text-gray-600 mb-1">Timeline</p>
-                        <p className="text-2xl font-bold text-blue-600">
+                        <p className="text-2xl font-bold text-primary">
                           {generatedApp.estimatedTimeline} weeks
                         </p>
                       </div>
@@ -406,7 +406,7 @@ const AppPage = () => {
 
                     <Link
                       href="/consult"
-                      className="block w-full py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-center"
+                      className="block w-full py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors text-center"
                     >
                       Get Development Quote
                     </Link>
@@ -486,7 +486,7 @@ const AppPage = () => {
                   className="glass-card p-6 group"
                 >
                   <div className="text-4xl mb-4">{service.icon}</div>
-                  <h3 className="text-xl font-bold mb-3 group-hover:text-blue-600 transition-colors">
+                  <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors">
                     {service.title}
                   </h3>
                   <p className="text-gray-600 dark:text-gray-300 mb-4">
@@ -532,7 +532,7 @@ const AppPage = () => {
                   icon: '📋',
                   description: 'Pre-built project scaffolds',
                   items: ['E-commerce Template', 'SaaS Dashboard', 'Social Media App', 'Booking System'],
-                  color: 'blue'
+                  color: 'primary'
                 },
                 {
                   title: 'Component Libraries',
@@ -572,7 +572,7 @@ const AppPage = () => {
                     {category.items.map((item, idx) => (
                       <div key={idx} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
                         <span className="font-medium">{item}</span>
-                        <button className="px-3 py-1 bg-blue-600 text-white rounded-full text-sm hover:bg-blue-700 transition-colors">
+                        <button className="px-3 py-1 bg-primary text-primary-foreground rounded-full text-sm hover:bg-primary/90 transition-colors">
                           Access
                         </button>
                       </div>
@@ -611,7 +611,7 @@ const AppPage = () => {
                     value={formData.name}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
                     placeholder="Your Name"
                   />
                 </div>
@@ -624,7 +624,7 @@ const AppPage = () => {
                     value={formData.email}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
                     placeholder="your@email.com"
                   />
                 </div>
@@ -636,7 +636,7 @@ const AppPage = () => {
                     name="company"
                     value={formData.company}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
                     placeholder="Acme Corporation"
                   />
                 </div>
@@ -648,7 +648,7 @@ const AppPage = () => {
                     value={formData.appType}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
                   >
                     <option value="">Select app type</option>
                     {appTypes.map((type) => (
@@ -681,7 +681,7 @@ const AppPage = () => {
                     value={formData.currentStack}
                     onChange={handleInputChange}
                     rows={3}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
                     placeholder="Existing technologies (if any)..."
                   />
                 </div>
@@ -693,7 +693,7 @@ const AppPage = () => {
                     name="userBase"
                     value={formData.userBase}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
                     placeholder="e.g., B2B, B2C, Internal, Enterprise"
                   />
                 </div>
@@ -706,7 +706,7 @@ const AppPage = () => {
                     name="budget"
                     value={formData.budget}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
                   >
                     <option value="">Select budget range</option>
                     <option value="5k-15k">$5,000 - $15,000</option>
@@ -723,7 +723,7 @@ const AppPage = () => {
                     name="timeline"
                     value={formData.timeline}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
                   >
                     <option value="">Select timeline</option>
                     <option value="urgent">Urgent (2-4 weeks)</option>
@@ -737,7 +737,7 @@ const AppPage = () => {
               <div className="mt-8 text-center">
                 <button
                   type="submit"
-                  className="px-8 py-4 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-all transform hover:scale-105"
+                  className="px-8 py-4 bg-primary text-primary-foreground rounded-full hover:bg-primary/90 transition-all transform hover:scale-105"
                 >
                   Submit Development Request
                 </button>

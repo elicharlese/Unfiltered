@@ -118,7 +118,7 @@ export default function GIS() {
               <button
                 key={service.tab}
                 onClick={() => setActiveTab(service.tab)}
-                className={`flex items-center px-6 py-3 rounded-full font-medium transition-all ${
+                className={`flex items-center px-4 py-2 font-medium transition-all ${
                   activeTab === service.tab
                     ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
                     : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500'
@@ -159,7 +159,7 @@ export default function GIS() {
                 </div>
                 <Link
                   href="/auth"
-                  className="inline-flex items-center px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all"
+                  className="inline-flex items-center px-6 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all"
                 >
                   Get Started
                 </Link>

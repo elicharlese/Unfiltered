@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/contexts/ThemeContext";
+import SolanaWalletProvider from "@/components/SolanaWalletProvider";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -35,9 +36,11 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <ThemeProvider>
-          <Navbar />
-          <main className="flex-1 pt-24">{children}</main>
-          <Footer />
+          <SolanaWalletProvider>
+            <Navbar />
+            <main className="flex-1 pt-24">{children}</main>
+            <Footer />
+          </SolanaWalletProvider>
         </ThemeProvider>
       </body>
     </html>
