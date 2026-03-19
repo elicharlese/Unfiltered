@@ -90,7 +90,13 @@ const config: Config = {
           900: '#134e4a',
           950: '#042f2e',
         },
-        // Green-focused color palette
+        // Custom theme colors for gradient backgrounds
+        custom: {
+          light: '#f8fafc',
+          blue: '#3b82f6', 
+          dark: '#1e293b',
+        },
+        // Apple-focused color palette
         apple: {
           green: '#22C55E',
           greenDark: '#16A34A',

@@ -77,29 +77,29 @@ const KanbanBoard = () => {
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case 'high': return 'bg-red-100 text-red-700 border-red-200'
-      case 'medium': return 'bg-yellow-100 text-yellow-700 border-yellow-200'
-      case 'low': return 'bg-green-100 text-green-700 border-green-200'
-      default: return 'bg-gray-100 text-gray-700 border-gray-200'
+      case 'high': return 'bg-red-100 text-red-700 border-red-200 dark:bg-red-900 dark:text-red-300 dark:border-red-700'
+      case 'medium': return 'bg-yellow-100 text-yellow-700 border-yellow-200 dark:bg-yellow-900 dark:text-yellow-300 dark:border-yellow-700'
+      case 'low': return 'bg-green-100 text-green-700 border-green-200 dark:bg-green-900 dark:text-green-300 dark:border-green-700'
+      default: return 'bg-gray-100 text-gray-700 border-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600'
     }
   }
 
   const getStageColor = (color: string) => {
     switch (color) {
-      case 'blue': return 'bg-blue-50 border-blue-200'
-      case 'green': return 'bg-green-50 border-green-200'
-      case 'yellow': return 'bg-yellow-50 border-yellow-200'
-      case 'orange': return 'bg-orange-50 border-orange-200'
-      case 'purple': return 'bg-purple-50 border-purple-200'
-      case 'gray': return 'bg-gray-50 border-gray-200'
-      default: return 'bg-white border-gray-200'
+      case 'blue': return 'bg-blue-50 border-blue-200 dark:bg-blue-900/20 dark:border-blue-700'
+      case 'green': return 'bg-green-50 border-green-200 dark:bg-green-900/20 dark:border-green-700'
+      case 'yellow': return 'bg-yellow-50 border-yellow-200 dark:bg-yellow-900/20 dark:border-yellow-700'
+      case 'orange': return 'bg-orange-50 border-orange-200 dark:bg-orange-900/20 dark:border-orange-700'
+      case 'purple': return 'bg-purple-50 border-purple-200 dark:bg-purple-900/20 dark:border-purple-700'
+      case 'gray': return 'bg-gray-50 border-gray-200 dark:bg-gray-800/50 dark:border-gray-600'
+      default: return 'bg-white border-gray-200 dark:bg-gray-800 dark:border-gray-600'
     }
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <section className="py-6 px-6 border-b border-gray-200 dark:border-gray-800">
+      <section className="py-6 px-6 border-b border-gray-200 dark:border-gray-800 bg-card/50">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
@@ -123,7 +123,7 @@ const KanbanBoard = () => {
       </section>
 
       {/* Filters and Stats */}
-      <section className="py-6 px-6">
+      <section className="py-6 px-6 bg-background/50">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-6">
             {/* Filters */}
@@ -188,7 +188,7 @@ const KanbanBoard = () => {
       </section>
 
       {/* Kanban Board */}
-      <section className="py-6 px-6">
+      <section className="py-6 px-6 bg-background/50">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
             {stages.map((stage) => (
@@ -243,7 +243,7 @@ const KanbanBoard = () => {
                           {pitch.funding}
                         </span>
                         {pitch.safeSigned && (
-                          <span className="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">
+                          <span className="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs dark:bg-green-900 dark:text-green-300">
                             SAFE
                           </span>
                         )}

@@ -21,7 +21,7 @@ export default function Dashboard() {
   const mockSystems: any[] = []
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900">
+    <div className="min-h-screen bg-background">
       <div className="max-w-7xl mx-auto px-6 py-8">
         {/* Header */}
         <motion.div
@@ -31,10 +31,10 @@ export default function Dashboard() {
         >
           <div className="flex justify-between items-center">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+              <h1 className="text-3xl font-bold text-foreground mb-2">
                 Welcome back, {mockUser.name}
               </h1>
-              <p className="text-gray-600 dark:text-gray-300">
+              <p className="text-muted-foreground">
                 Manage your {mockUser.package}
               </p>
             </div>
@@ -47,7 +47,7 @@ export default function Dashboard() {
         </motion.div>
 
         {/* Tabs */}
-        <div className="border-b border-gray-200 dark:border-gray-700 mb-8">
+        <div className="border-b border-border mb-8">
           <nav className="flex space-x-8">
             {['overview', 'systems', 'resources', 'support'].map((tab) => (
               <button
@@ -55,8 +55,8 @@ export default function Dashboard() {
                 onClick={() => setActiveTab(tab)}
                 className={`py-2 px-1 border-b-2 font-medium text-sm capitalize ${
                   activeTab === tab
-                    ? 'border-blue-600 text-blue-600'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                    ? 'border-primary text-primary'
+                    : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border'
                 }`}
               >
                 {tab}
@@ -78,49 +78,49 @@ export default function Dashboard() {
               <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
                 <Card>
                   <CardHeader>
-                    <CardTitle className="text-lg text-gray-900 dark:text-white">
+                    <CardTitle className="text-lg text-foreground">
                       Active Systems
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-3xl font-bold text-blue-600">3</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">2 fully operational</p>
+                    <p className="text-3xl font-bold text-primary">3</p>
+                    <p className="text-sm text-muted-foreground">2 fully operational</p>
                   </CardContent>
                 </Card>
                 
                 <Card>
                   <CardHeader>
-                    <CardTitle className="text-lg text-gray-900 dark:text-white">
+                    <CardTitle className="text-lg text-foreground">
                       Implementation Progress
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-3xl font-bold text-green-600">57%</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">On track for completion</p>
+                    <p className="text-3xl font-bold text-primary">57%</p>
+                    <p className="text-sm text-muted-foreground">On track for completion</p>
                   </CardContent>
                 </Card>
                 
                 <Card>
                   <CardHeader>
-                    <CardTitle className="text-lg text-gray-900 dark:text-white">
+                    <CardTitle className="text-lg text-foreground">
                       Team Members
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-3xl font-bold text-purple-600">8</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">All onboarded</p>
+                    <p className="text-3xl font-bold text-primary">8</p>
+                    <p className="text-sm text-muted-foreground">All onboarded</p>
                   </CardContent>
                 </Card>
                 
                 <Card>
                   <CardHeader>
-                    <CardTitle className="text-lg text-gray-900 dark:text-white">
+                    <CardTitle className="text-lg text-foreground">
                       Support Tickets
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-3xl font-bold text-orange-600">0</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">All issues resolved</p>
+                    <p className="text-3xl font-bold text-primary">0</p>
+                    <p className="text-sm text-muted-foreground">All issues resolved</p>
                   </CardContent>
                 </Card>
               </div>
@@ -128,22 +128,22 @@ export default function Dashboard() {
               {/* Quick Actions */}
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-lg text-gray-900 dark:text-white">
+                  <CardTitle className="text-lg text-foreground">
                     Quick Actions
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    <Button variant="ghost" className="w-full justify-start text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/20">
+                    <Button variant="ghost" className="w-full justify-start text-primary hover:bg-primary/10">
                       Schedule Implementation Call
                     </Button>
-                    <Button variant="ghost" className="w-full justify-start text-green-700 dark:text-green-300 hover:bg-green-50 dark:hover:bg-green-900/20">
+                    <Button variant="ghost" className="w-full justify-start text-primary hover:bg-primary/10">
                       Download Resources
                     </Button>
-                    <Button variant="ghost" className="w-full justify-start text-purple-700 dark:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-900/20">
+                    <Button variant="ghost" className="w-full justify-start text-primary hover:bg-primary/10">
                       View Training Materials
                     </Button>
-                    <Button variant="ghost" className="w-full justify-start text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
+                    <Button variant="ghost" className="w-full justify-start text-foreground hover:bg-muted">
                       Contact Support
                     </Button>
                   </div>
@@ -158,19 +158,19 @@ export default function Dashboard() {
                 <Card key={system.id}>
                   <div className="flex justify-between items-start mb-4">
                     <div>
-                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                      <h3 className="text-lg font-semibold text-foreground mb-2">
                         {system.name}
                       </h3>
-                      <p className="text-gray-600 dark:text-gray-400">
+                      <p className="text-muted-foreground">
                         {system.description}
                       </p>
                     </div>
                     <span className={`px-3 py-1 rounded-full text-sm font-medium ${
                       system.status === 'active' 
-                        ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
+                        ? 'bg-primary/20 text-primary'
                         : system.status === 'setup'
-                        ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
-                        : 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300'
+                        ? 'bg-secondary/20 text-secondary-foreground'
+                        : 'bg-muted text-muted-foreground'
                     }`}>
                       {system.status}
                     </span>
@@ -178,12 +178,12 @@ export default function Dashboard() {
                   
                   <div className="mb-4">
                     <div className="flex justify-between text-sm mb-1">
-                      <span className="text-gray-600 dark:text-gray-400">Progress</span>
-                      <span className="font-medium text-gray-900 dark:text-white">{system.progress}%</span>
+                      <span className="text-muted-foreground">Progress</span>
+                      <span className="font-medium text-foreground">{system.progress}%</span>
                     </div>
-                    <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                    <div className="w-full bg-muted rounded-full h-2">
                       <div 
-                        className="bg-gradient-to-r from-blue-600 to-purple-600 h-2 rounded-full"
+                        className="bg-primary h-2 rounded-full"
                         style={{ width: `${system.progress}%` }}
                       ></div>
                     </div>
@@ -214,15 +214,15 @@ export default function Dashboard() {
               ].map((resource, index) => (
                 <Card key={index} className="hover:shadow-lg transition-shadow">
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center">
-                      <svg className="w-6 h-6 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                      <svg className="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                       </svg>
                     </div>
-                    <span className="text-sm text-gray-500 dark:text-gray-400">{resource.size}</span>
+                    <span className="text-sm text-muted-foreground">{resource.size}</span>
                   </div>
-                  <h3 className="font-semibold text-gray-900 dark:text-white mb-1">{resource.title}</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">{resource.type}</p>
+                  <h3 className="font-semibold text-foreground mb-1">{resource.title}</h3>
+                  <p className="text-sm text-muted-foreground mb-4">{resource.type}</p>
                   <Button className="w-full">
                     Download
                   </Button>
@@ -235,14 +235,14 @@ export default function Dashboard() {
             <div className="max-w-2xl">
               <Card className="mb-6">
                 <CardHeader>
-                  <CardTitle className="text-lg text-gray-900 dark:text-white">
+                  <CardTitle className="text-lg text-foreground">
                     Contact Support
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                      <label className="block text-sm font-medium text-foreground mb-2">
                         Subject
                       </label>
                       <Input
@@ -252,12 +252,12 @@ export default function Dashboard() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                      <label className="block text-sm font-medium text-foreground mb-2">
                         Message
                       </label>
                       <textarea
                         rows={4}
-                        className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+                        className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-muted text-foreground"
                         placeholder="Describe your issue or question..."
                       />
                     </div>
@@ -270,29 +270,29 @@ export default function Dashboard() {
               
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-lg text-gray-900 dark:text-white">
+                  <CardTitle className="text-lg text-foreground">
                     Other Ways to Reach Us
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
                     <div className="flex items-center">
-                      <svg className="w-5 h-5 text-gray-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 text-muted-foreground mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                       </svg>
-                      <span className="text-gray-600 dark:text-gray-300">support@pureconsulting.com</span>
+                      <span className="text-muted-foreground">support@pureconsulting.com</span>
                     </div>
                     <div className="flex items-center">
-                      <svg className="w-5 h-5 text-gray-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 text-muted-foreground mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                       </svg>
-                      <span className="text-gray-600 dark:text-gray-300">+1 (555) 123-4567</span>
+                      <span className="text-muted-foreground">+1 (555) 123-4567</span>
                     </div>
                     <div className="flex items-center">
-                      <svg className="w-5 h-5 text-gray-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 text-muted-foreground mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                       </svg>
-                      <span className="text-gray-600 dark:text-gray-300">Mon-Fri 9AM-6PM EST</span>
+                      <span className="text-muted-foreground">Mon-Fri 9AM-6PM EST</span>
                     </div>
                   </div>
                 </CardContent>

@@ -39,15 +39,15 @@ const Footer = () => {
   ]
 
   return (
-    <footer className="bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-black">
+    <footer className="bg-gradient-to-b from-background to-card">
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
           {/* Company Info */}
           <div className="space-y-4">
-            <h3 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            <h3 className="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
               Unfiltered Consulting
             </h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+            <p className="text-muted-foreground text-sm leading-relaxed">
               Transforming businesses through innovative digital solutions. We help you build, grow, and operate with excellence.
             </p>
             <div className="flex space-x-4">
@@ -55,7 +55,7 @@ const Footer = () => {
                 <a
                   key={social.name}
                   href="#"
-                  className="w-10 h-10 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                  className="w-10 h-10 bg-card border border-border flex items-center justify-center text-muted-foreground hover:text-primary transition-colors"
                 >
                   {social.icon === 'linkedin' && (
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -84,7 +84,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-gray-900 dark:text-white mb-4">
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground mb-4">
               Navigation
             </h4>
             <ul className="space-y-2">
@@ -92,7 +92,7 @@ const Footer = () => {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 text-sm transition-colors"
+                    className="text-muted-foreground hover:text-primary text-sm transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -103,7 +103,7 @@ const Footer = () => {
 
           {/* Tools */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-gray-900 dark:text-white mb-4">
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground mb-4">
               Tools
             </h4>
             <ul className="space-y-2">
@@ -111,7 +111,7 @@ const Footer = () => {
                 <li key={tool.name}>
                   <Link
                     href={tool.href}
-                    className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 text-sm transition-colors"
+                    className="text-muted-foreground hover:text-primary text-sm transition-colors"
                   >
                     {tool.name}
                   </Link>
@@ -122,7 +122,7 @@ const Footer = () => {
 
           {/* Management */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-gray-900 dark:text-white mb-4">
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground mb-4">
               Management
             </h4>
             <ul className="space-y-2">
@@ -130,7 +130,7 @@ const Footer = () => {
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 text-sm transition-colors"
+                    className="text-muted-foreground hover:text-primary text-sm transition-colors"
                   >
                     {item.name}
                   </Link>
@@ -141,7 +141,7 @@ const Footer = () => {
 
           {/* Resources */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-gray-900 dark:text-white mb-4">
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground mb-4">
               Resources
             </h4>
             <ul className="space-y-2">
@@ -149,7 +149,7 @@ const Footer = () => {
                 <li key={resource.name}>
                   <Link
                     href={resource.href}
-                    className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 text-sm transition-colors"
+                    className="text-muted-foreground hover:text-primary text-sm transition-colors"
                   >
                     {resource.name}
                   </Link>
@@ -161,25 +161,31 @@ const Footer = () => {
 
         {/* Bottom Section */}
         <div className="mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <div className="text-sm text-gray-600 dark:text-gray-400 mb-4 md:mb-0">
+          <div className="text-sm text-muted-foreground mb-4 md:mb-0">
             &copy; {new Date().getFullYear()} Unfiltered Consulting. All rights reserved.
           </div>
           <div className="flex space-x-6 text-sm">
             <Link
+              href="/about"
+              className="text-muted-foreground hover:text-primary transition-colors"
+            >
+              About
+            </Link>
+            <Link
               href="#"
-              className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              className="text-muted-foreground hover:text-primary transition-colors"
             >
               Privacy Policy
             </Link>
             <Link
               href="#"
-              className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              className="text-muted-foreground hover:text-primary transition-colors"
             >
               Terms of Service
             </Link>
             <Link
               href="#"
-              className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              className="text-muted-foreground hover:text-primary transition-colors"
             >
               Cookie Policy
             </Link>

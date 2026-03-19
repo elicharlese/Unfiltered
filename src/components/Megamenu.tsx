@@ -80,7 +80,7 @@ const Megamenu = () => {
             onMouseEnter={() => handleMouseEnter(section.id)}
             onMouseLeave={handleMouseLeave}
           >
-            <button className="flex items-center space-x-2 text-base font-medium text-foreground hover:text-primary transition-colors py-2">
+            <button className="flex items-center space-x-2 text-base font-medium text-muted-foreground hover:text-foreground transition-colors py-2">
               <span>{section.title}</span>
               <ChevronRight className="w-4 h-4 transition-transform duration-200" />
             </button>
@@ -96,7 +96,7 @@ const Megamenu = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="fixed top-20 left-0 right-0 z-50 bg-background/95 backdrop-blur-lg border-b border-border shadow-2xl"
+            className="fixed top-20 left-0 right-0 z-50 bg-background border border-border shadow-2xl"
             onMouseEnter={() => {
               if (timeoutRef.current) {
                 clearTimeout(timeoutRef.current)
@@ -120,10 +120,10 @@ const Megamenu = () => {
                         >
                           <Link
                             href={item.href}
-                            className="group flex items-start space-x-3 p-4 hover:bg-accent/50 transition-all duration-200"
+                            className="group flex items-start space-x-3 p-4 hover:bg-accent/20 transition-all duration-200"
                           >
                             <div className="flex-1">
-                              <h4 className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
+                              <h4 className="font-semibold text-sm text-muted-foreground group-hover:text-foreground transition-colors">
                                 {item.name}
                               </h4>
                               <p className="text-xs text-muted-foreground mt-1">
@@ -159,7 +159,7 @@ const Megamenu = () => {
                         </p>
                         <Link
                           href="/auth"
-                          className="inline-flex items-center space-x-2 bg-white text-black px-3 py-1 text-sm font-medium hover:bg-gray-100 transition-colors"
+                          className="inline-flex items-center space-x-2 bg-primary text-primary-foreground px-3 py-1 text-sm font-medium hover:bg-primary/90 transition-colors"
                         >
                           <span>Get Started</span>
                           <ChevronRight className="w-4 h-4" />
@@ -170,11 +170,11 @@ const Megamenu = () => {
 
                   {/* Quick Stats */}
                   <div className="grid grid-cols-2 gap-4 mt-6">
-                    <div className="text-center p-4 bg-accent/30">
+                    <div className="text-center p-4 bg-accent/20">
                       <div className="text-2xl font-bold text-primary">500+</div>
                       <div className="text-xs text-muted-foreground">Projects Completed</div>
                     </div>
-                    <div className="text-center p-4 bg-accent/30">
+                    <div className="text-center p-4 bg-accent/20">
                       <div className="text-2xl font-bold text-primary">98%</div>
                       <div className="text-xs text-muted-foreground">Client Satisfaction</div>
                     </div>

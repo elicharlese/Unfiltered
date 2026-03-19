@@ -31,7 +31,7 @@ export default function SolanaWalletButton() {
 
   if (connecting) {
     return (
-      <div className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 font-medium">
+      <div className="px-4 py-2 bg-muted text-muted-foreground font-medium">
         Connecting...
       </div>
     )
@@ -39,14 +39,14 @@ export default function SolanaWalletButton() {
 
   if (connected && walletInfo) {
     return (
-      <div className="flex items-center space-x-3 px-4 py-2 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
+      <div className="flex items-center space-x-3 px-4 py-2 bg-card border border-border rounded-lg">
         <div className="flex items-center space-x-2">
-          <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-          <span className="text-sm font-medium text-gray-900 dark:text-white">
+          <div className="w-2 h-2 bg-primary rounded-full"></div>
+          <span className="text-sm font-medium text-foreground">
             {walletInfo.shortAddress}
           </span>
         </div>
-        <div className="text-sm text-gray-600 dark:text-gray-400">
+        <div className="text-sm text-muted-foreground">
           {walletInfo.balance} SOL
         </div>
       </div>
@@ -55,7 +55,7 @@ export default function SolanaWalletButton() {
 
   return (
     <WalletMultiButton 
-      className="!bg-gradient-to-r !from-purple-600 !to-blue-600 !text-white !font-medium !px-4 !py-2 !rounded-lg !hover:from-purple-700 !hover:to-blue-700 !transition-all !duration-200"
+      className="!bg-primary !text-primary-foreground !font-medium !px-4 !py-2 !rounded-lg !hover:bg-primary/90 !transition-all !duration-200"
     />
   )
 }

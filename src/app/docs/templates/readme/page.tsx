@@ -430,7 +430,7 @@ This project is licensed under the ${projectInfo.license} License - see the [LIC
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-custom-light via-custom-blue to-custom-light dark:from-custom-dark dark:via-custom-blue dark:to-custom-dark">
+    <div className="min-h-screen bg-background">
       <div className="container mx-auto px-6 py-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -439,10 +439,10 @@ This project is licensed under the ${projectInfo.license} License - see the [LIC
         >
           {/* Header */}
           <div className="text-center mb-12">
-            <h1 className="text-5xl font-bold text-white mb-4">
+            <h1 className="text-5xl font-bold text-foreground mb-4">
               README Template
             </h1>
-            <p className="text-xl text-white/80 max-w-3xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
               Generate professional README files with badges, installation instructions, and API documentation.
             </p>
           </div>
@@ -451,46 +451,46 @@ This project is licensed under the ${projectInfo.license} License - see the [LIC
             {/* Configuration Panel */}
             <div className="space-y-6">
               {/* Project Info */}
-              <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6">
-                <h2 className="text-xl font-semibold text-white mb-4">Project Information</h2>
+              <div className="bg-card/95 backdrop-blur-xl rounded-2xl border border-border p-6">
+                <h2 className="text-xl font-semibold text-foreground mb-4">Project Information</h2>
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-white/70 mb-2">Project Name</label>
+                    <label className="block text-muted-foreground mb-2">Project Name</label>
                     <input
                       type="text"
                       value={projectInfo.name}
                       onChange={(e) => setProjectInfo(prev => ({ ...prev, name: e.target.value }))}
-                      className="w-full px-3 py-1.5 bg-white/10 border border-white/20 text-white placeholder-white/50"
+                      className="w-full px-3 py-1.5 bg-muted border border-border text-foreground placeholder-muted-foreground"
                       placeholder="My Project"
                     />
                   </div>
                   <div>
-                    <label className="block text-white/70 mb-2">Description</label>
+                    <label className="block text-muted-foreground mb-2">Description</label>
                     <textarea
                       value={projectInfo.description}
                       onChange={(e) => setProjectInfo(prev => ({ ...prev, description: e.target.value }))}
-                      className="w-full px-3 py-1.5 bg-white/10 border border-white/20 text-white placeholder-white/50"
+                      className="w-full px-3 py-1.5 bg-muted border border-border text-foreground placeholder-muted-foreground"
                       rows={2}
                       placeholder="A brief description of your project"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-white/70 mb-2">Version</label>
+                      <label className="block text-muted-foreground mb-2">Version</label>
                       <input
                         type="text"
                         value={projectInfo.version}
                         onChange={(e) => setProjectInfo(prev => ({ ...prev, version: e.target.value }))}
-                        className="w-full px-3 py-1.5 bg-white/10 border border-white/20 text-white placeholder-white/50"
+                        className="w-full px-3 py-1.5 bg-muted border border-border text-foreground placeholder-muted-foreground"
                         placeholder="1.0.0"
                       />
                     </div>
                     <div>
-                      <label className="block text-white/70 mb-2">License</label>
+                      <label className="block text-muted-foreground mb-2">License</label>
                       <select
                         value={projectInfo.license}
                         onChange={(e) => setProjectInfo(prev => ({ ...prev, license: e.target.value }))}
-                        className="w-full px-3 py-1.5 bg-white/10 border border-white/20 text-white"
+                        className="w-full px-3 py-1.5 bg-muted border border-border text-foreground"
                       >
                         <option value="MIT">MIT</option>
                         <option value="Apache-2.0">Apache 2.0</option>
@@ -500,12 +500,12 @@ This project is licensed under the ${projectInfo.license} License - see the [LIC
                     </div>
                   </div>
                   <div>
-                    <label className="block text-white/70 mb-2">Author</label>
+                    <label className="block text-muted-foreground mb-2">Author</label>
                     <input
                       type="text"
                       value={projectInfo.author}
                       onChange={(e) => setProjectInfo(prev => ({ ...prev, author: e.target.value }))}
-                      className="w-full px-3 py-1.5 bg-white/10 border border-white/20 text-white placeholder-white/50"
+                      className="w-full px-3 py-1.5 bg-muted border border-border text-foreground placeholder-muted-foreground"
                       placeholder="Your Name"
                     />
                   </div>
@@ -513,12 +513,12 @@ This project is licensed under the ${projectInfo.license} License - see the [LIC
               </div>
 
               {/* Badges */}
-              <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6">
+              <div className="bg-card/95 backdrop-blur-xl rounded-2xl border border-border p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-xl font-semibold text-white">Badges</h2>
+                  <h2 className="text-xl font-semibold text-foreground">Badges</h2>
                   <button
                     onClick={addBadge}
-                    className="px-4 py-2 bg-green-500/20 text-green-400 rounded-lg hover:bg-green-500/30 transition-all"
+                    className="px-4 py-2 bg-primary/20 text-primary rounded-lg hover:bg-primary/30 transition-all"
                   >
                     Add Badge
                   </button>
@@ -529,7 +529,7 @@ This project is licensed under the ${projectInfo.license} License - see the [LIC
                       <select
                         value={badge.type}
                         onChange={(e) => updateBadge(index, e.target.value)}
-                        className="flex-1 px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white text-sm"
+                        className="flex-1 px-3 py-2 bg-muted border border-border rounded-lg text-foreground text-sm"
                       >
                         <option value="npm">npm version</option>
                         <option value="build">Build Status</option>
@@ -539,7 +539,7 @@ This project is licensed under the ${projectInfo.license} License - see the [LIC
                       </select>
                       <button
                         onClick={() => removeBadge(index)}
-                        className="text-red-400 hover:text-red-300 transition-colors"
+                        className="text-destructive hover:text-destructive/80 transition-colors"
                       >
                         Remove
                       </button>
@@ -549,23 +549,23 @@ This project is licensed under the ${projectInfo.license} License - see the [LIC
               </div>
 
               {/* Sections */}
-              <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6">
+              <div className="bg-card/95 backdrop-blur-xl rounded-2xl border border-border p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-xl font-semibold text-white">README Sections</h2>
+                  <h2 className="text-xl font-semibold text-foreground">README Sections</h2>
                   <button
                     onClick={addSection}
-                    className="px-4 py-2 bg-green-500/20 text-green-400 rounded-lg hover:bg-green-500/30 transition-all"
+                    className="px-4 py-2 bg-primary/20 text-primary rounded-lg hover:bg-primary/30 transition-all"
                   >
                     Add Section
                   </button>
                 </div>
                 <div className="space-y-2">
                   {sections.map((section, index) => (
-                    <div key={index} className="flex items-center justify-between bg-white/10 rounded-lg p-3">
-                      <span className="text-white/80">{section}</span>
+                    <div key={index} className="flex items-center justify-between bg-muted rounded-lg p-3">
+                      <span className="text-foreground">{section}</span>
                       <button
                         onClick={() => removeSection(index)}
-                        className="text-red-400 hover:text-red-300 transition-colors"
+                        className="text-destructive hover:text-destructive/80 transition-colors"
                       >
                         Remove
                       </button>
@@ -575,19 +575,19 @@ This project is licensed under the ${projectInfo.license} License - see the [LIC
               </div>
 
               {/* Export Options */}
-              <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6">
-                <h2 className="text-xl font-semibold text-white mb-4">Export Options</h2>
+              <div className="bg-card/95 backdrop-blur-xl rounded-2xl border border-border p-6">
+                <h2 className="text-xl font-semibold text-foreground mb-4">Export Options</h2>
                 <div className="grid grid-cols-2 gap-2">
-                  <button className="px-4 py-2 bg-blue-500/20 text-blue-400 rounded-lg hover:bg-blue-500/30 transition-all">
+                  <button className="px-4 py-2 bg-primary/20 text-primary rounded-lg hover:bg-primary/30 transition-all">
                     Download README.md
                   </button>
-                  <button className="px-4 py-2 bg-purple-500/20 text-purple-400 rounded-lg hover:bg-purple-500/30 transition-all">
+                  <button className="px-4 py-2 bg-accent/20 text-accent-foreground rounded-lg hover:bg-accent/30 transition-all">
                     Copy to Clipboard
                   </button>
-                  <button className="px-4 py-2 bg-green-500/20 text-green-400 rounded-lg hover:bg-green-500/30 transition-all">
+                  <button className="px-4 py-2 bg-primary/20 text-primary rounded-lg hover:bg-primary/30 transition-all">
                     Preview HTML
                   </button>
-                  <button className="px-4 py-2 bg-orange-500/20 text-orange-400 rounded-lg hover:bg-orange-500/30 transition-all">
+                  <button className="px-4 py-2 bg-secondary/20 text-secondary-foreground rounded-lg hover:bg-secondary/30 transition-all">
                     Save to File
                   </button>
                 </div>
@@ -595,10 +595,10 @@ This project is licensed under the ${projectInfo.license} License - see the [LIC
             </div>
 
             {/* Generated README */}
-            <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6">
-              <h2 className="text-xl font-semibold text-white mb-4">Generated README</h2>
-              <div className="bg-black/30 rounded-lg p-4 max-h-96 overflow-y-auto">
-                <pre className="text-green-400 text-sm whitespace-pre-wrap">
+            <div className="bg-card/95 backdrop-blur-xl rounded-2xl border border-border p-6">
+              <h2 className="text-xl font-semibold text-foreground mb-4">Generated README</h2>
+              <div className="bg-muted rounded-lg p-4 max-h-96 overflow-y-auto">
+                <pre className="text-foreground text-sm whitespace-pre-wrap">
                   {generateReadme()}
                 </pre>
               </div>

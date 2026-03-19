@@ -22,9 +22,9 @@
   --input: #F3F4F6;
   --ring: #16A34A;
   --radius: 0.5rem;
-  --font-sans: var(--font-obra-letra), -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-display: var(--font-obra-letra), -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-stylistic: var(--font-obra-letra), -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: var(--font-primary), -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-primary), var(--font-secondary), -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-stylistic: var(--font-secondary), -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 .dark {
@@ -239,22 +239,32 @@ body {
               inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
-/* Font utilities for Orba Letra */
-.font-obra-letra {
-  font-family: var(--font-obra-letra), -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+/* Font utilities for primary and secondary fonts */
+.font-primary {
+  font-family: var(--font-primary), -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
 }
 
-/* Typography utilities using Orba Letra */
+.font-secondary {
+  font-family: var(--font-secondary), -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+}
+
+/* Typography utilities using primary and secondary fonts */
 .text-display {
-  font-family: var(--font-obra-letra), -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
-  font-weight: 400;
+  font-family: var(--font-primary), -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+  font-weight: 300;
   letter-spacing: -0.02em;
 }
 
 .text-body {
-  font-family: var(--font-obra-letra), -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-family: var(--font-primary), -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
   font-weight: 400;
   letter-spacing: 0;
+}
+
+.text-stylistic {
+  font-family: var(--font-secondary), -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 /* Apple-style spacing system */
