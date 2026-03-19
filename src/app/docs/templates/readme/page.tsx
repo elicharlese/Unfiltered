@@ -121,16 +121,16 @@ const app = new ${projectInfo.name.replace(/\s+/g, '')}(config)
 \`\`\`javascript
 import { ${projectInfo.name.replace(/\s+/g, '')} } from '${projectInfo.name.toLowerCase().replace(/\s+/g, '-')}'
 
-const app = new ${projectName.replace(/\s+/g, '')}()
+const app = new ${projectInfo.name.replace(/\s+/g, '')}()
 app.init()
 \`\`\`
 
 #### Example 2: With Configuration
 
 \`\`\`javascript
-import { ${projectName.replace(/\s+/g, '')} } from '${projectName.toLowerCase().replace(/\s+/g, '-')}'
+import { ${projectInfo.name.replace(/\s+/g, '')} } from '${projectInfo.name.toLowerCase().replace(/\s+/g, '-')}'
 
-const app = new ${projectName.replace(/\s+/g, '')}({
+const app = new ${projectInfo.name.replace(/\s+/g, '')}({
   apiKey: 'your-api-key',
   timeout: 5000
 })
@@ -140,9 +140,9 @@ const app = new ${projectName.replace(/\s+/g, '')}({
 
 ### Classes
 
-#### ${projectName.replace(/\s+/g, '')}
+#### ${projectInfo.name.replace(/\s+/g, '')}
 
-The main class for interacting with ${projectName}.
+The main class for interacting with ${projectInfo.name}.
 
 **Constructor**
 \`\`\`typescript
@@ -178,7 +178,7 @@ doSomething(input: string): Promise<Result>
 
 #### Config
 
-Configuration interface for ${projectName}.
+Configuration interface for ${projectInfo.name}.
 
 \`\`\`typescript
 interface Config {
@@ -221,7 +221,7 @@ npm run test:watch
 npm run test:coverage
 
 # Run tests for specific file
-npm test -- ${projectName.toLowerCase().replace(/\s+/g, '-')}.test.js
+npm test -- ${projectInfo.name.toLowerCase().replace(/\s+/g, '-')}.test.js
 \`\`\`
 
 ## Building
@@ -266,10 +266,10 @@ CMD ["npm", "start"]
 
 \`\`\`bash
 # Build Docker image
-docker build -t ${projectName.toLowerCase().replace(/\s+/g, '-')} .
+docker build -t ${projectInfo.name.toLowerCase().replace(/\s+/g, '-')} .
 
 # Run container
-docker run -p 3000:3000 ${projectName.toLowerCase().replace(/\s+/g, '-')}
+docker run -p 3000:3000 ${projectInfo.name.toLowerCase().replace(/\s+/g, '-')}
 \`\`\`
 
 ## Contributing
@@ -366,8 +366,8 @@ npm run build
 ### Getting Help
 
 - [Documentation](https://docs.example.com)
-- [Issues](https://github.com/username/${projectName.toLowerCase().replace(/\s+/g, '-')}/issues)
-- [Discussions](https://github.com/username/${projectName.toLowerCase().replace(/\s+/g, '-')}/discussions)
+- [Issues](https://github.com/username/${projectInfo.name.toLowerCase().replace(/\s+/g, '-')}/issues)
+- [Discussions](https://github.com/username/${projectInfo.name.toLowerCase().replace(/\s+/g, '-')}/discussions)
 - [Discord](https://discord.gg/example)
 
 ## Related Projects
@@ -380,7 +380,7 @@ npm run build
 
 - [Library A](https://github.com/user/library-a) - Thanks for the inspiration
 - [Library B](https://github.com/user/library-b) - Great dependency
-- [Contributors](https://github.com/username/${projectName.toLowerCase().replace(/\s+/g, '-')}/graphs/contributors) - Everyone who contributed
+- [Contributors](https://github.com/username/${projectInfo.name.toLowerCase().replace(/\s+/g, '-')}/graphs/contributors) - Everyone who contributed
 
 ## License
 
@@ -400,7 +400,7 @@ This project is licensed under the ${projectInfo.license} License - see the [LIC
 
 ### ⭐ If you like this project, please give it a star!
 
-[⬆ Back to top](#${projectName.toLowerCase().replace(/\s+/g, '-')})
+[⬆ Back to top](#${projectInfo.name.toLowerCase().replace(/\s+/g, '-')})
 `.trim()
   }
 

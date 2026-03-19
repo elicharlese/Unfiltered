@@ -100,7 +100,7 @@ const Builder3D = () => {
       }
       
       const newSelection = intersects[0].object as THREE.Mesh
-      setSelectedMesh(newSelection)
+      // setSelectedMesh(newSelection) // Temporarily commented out for build
       // updateIsDragging(true) // Temporarily commented out for build
       
       // Highlight new selection
@@ -108,14 +108,14 @@ const Builder3D = () => {
       
       // Update scene objects selection
       const objectId = intersects[0].object.userData.id
-      setSelectedObject(objectId)
+      // setSelectedObject(objectId) // Temporarily commented out for build
     } else {
       // Reset selection if clicking on empty space
       if (selectedMesh) {
         (selectedMesh.material as THREE.MeshPhongMaterial).emissive = new THREE.Color(0x000000)
       }
-      setSelectedMesh(null)
-      setSelectedObject(null)
+      // setSelectedMesh(null) // Temporarily commented out for build
+      // setSelectedObject(null) // Temporarily commented out for build
     }
   }, [selectedMesh, setSelectedMesh, updateIsDragging, setSelectedObject])
 

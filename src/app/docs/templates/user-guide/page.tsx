@@ -53,12 +53,12 @@ Before you begin, ensure your system meets these requirements:
 #### Step 2: Install the Application
 
 **Windows:**
-1. Double-click the `.exe` file
+1. Double-click the \`.exe\` file
 2. Follow the installation wizard
 3. Launch ${guideInfo.productName} from your Start menu
 
 **macOS:**
-1. Open the downloaded `.dmg` file
+1. Open the downloaded \`.dmg\` file
 2. Drag ${guideInfo.productName} to your Applications folder
 3. Launch from your Applications folder
 

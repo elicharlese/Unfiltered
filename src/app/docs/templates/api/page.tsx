@@ -313,7 +313,11 @@ This API is provided under the [MIT License](https://opensource.org/licenses/MIT
       path: '',
       description: '',
       parameters: [],
-      responses: { '200': 'Success' }
+      responses: { 
+        '200': 'Success',
+        '401': 'Unauthorized',
+        '500': 'Internal Server Error'
+      }
     }])
   }
 
