@@ -84,7 +84,7 @@ export default function Resources() {
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-[#061F13] dark:via-blue-900 dark:to-indigo-900">
+    <div className="min-h-screen" style={{backgroundColor: '#061f13'}}>
       {/* Hero Section */}
       <section className="pt-0 pb-24 px-6 bg-background">
         <div className="max-w-7xl mx-auto">

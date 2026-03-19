@@ -40,10 +40,10 @@ const Megamenu = () => {
       description: 'Tools & documentation',
       image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=250&fit=crop',
       items: [
-        { name: 'Order Management', href: '/orders', description: 'Customer order tracking' },
-        { name: 'Portfolio', href: '/portfolio', description: 'Project showcase' },
-        { name: 'Investments', href: '/investments', description: 'Growth opportunities' },
-        { name: 'Documentation', href: '/docs', description: 'Guides & support' },
+        { name: 'Documentation', href: '/docs', description: 'Guides & documentation' },
+        { name: 'Support Center', href: '/support', description: 'Help & support resources' },
+        { name: 'Book Services', href: '/book', description: 'Schedule consultations' },
+        { name: 'Communications Hub', href: '/communications', description: 'Customer engagement tools' },
       ]
     }
   ]

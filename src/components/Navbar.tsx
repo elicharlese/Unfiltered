@@ -20,9 +20,8 @@ const Navbar = () => {
   }, [])
 
   const navLinks = [
-    { name: 'Customers', href: '/customers', active: true },
-    { name: 'Pricing', href: '/pricing' },
-    { name: 'Resources', href: '/resources' },
+    { name: 'Support', href: '/support' },
+    { name: 'Communications', href: '/communications' },
   ]
 
   return (
@@ -91,7 +90,7 @@ const Navbar = () => {
             </div>
 
             {/* Center Logo */}
-            <div className="flex-1 lg:flex-none lg:absolute lg:left-1/2 lg:transform lg:-translate-x-1/2 lg:-translate-x-[60px]">
+            <div className="flex-1 lg:flex-none lg:absolute lg:left-1/2 lg:transform lg:-translate-x-1/2 lg:-translate-x-[65px]">
               <Link href="/" className="flex items-center justify-center lg:justify-start">
                 <img 
                   src="/logo.svg" 
@@ -111,8 +110,7 @@ const Navbar = () => {
                   key={link.name}
                   href={link.href}
                   className={clsx(
-                    'text-muted-foreground hover:text-foreground transition-colors text-sm font-medium',
-                    link.active && 'border-b border-primary pb-1'
+                    'text-muted-foreground hover:text-foreground transition-colors text-base font-medium'
                   )}
                 >
                   {link.name}
@@ -157,8 +155,7 @@ const Navbar = () => {
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={clsx(
-                    'block py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors',
-                    link.active && 'border-b border-primary pb-1'
+                    'block py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors'
                   )}
                 >
                   {link.name}
