@@ -9,11 +9,11 @@ const cardVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-apple-gray-50 dark:bg-apple-gray-900 border border-apple-gray-200 dark:border-apple-gray-700',
-        elevated: 'bg-white dark:bg-apple-gray-800 shadow-apple border border-apple-gray-100 dark:border-apple-gray-700',
+        default: 'bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700',
+        elevated: 'bg-white dark:bg-gray-800 shadow-apple border border-gray-100 dark:border-gray-700',
         minimal: 'bg-transparent border-0',
         glass: 'glass-card',
-        apple: 'bg-white dark:bg-black border border-apple-gray-200 dark:border-apple-gray-800 rounded-apple-xl',
+        apple: 'bg-white dark:bg-black border border-gray-200 dark:border-gray-800 rounded-apple-xl',
       },
       size: {
         default: 'p-6',
@@ -70,7 +70,7 @@ const CardTitle = forwardRef<
   <h3
     ref={ref}
     className={cn(
-      'text-apple-2xl font-semibold leading-none tracking-tight text-apple-gray-900 dark:text-apple-gray-100 font-display',
+      'text-2xl font-semibold leading-none tracking-tight text-gray-900 dark:text-gray-100 font-display',
       className
     )}
     {...props}
@@ -84,7 +84,7 @@ const CardDescription = forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn('text-apple-sm text-apple-gray-600 dark:text-apple-gray-400 font-body', className)}
+    className={cn('text-sm text-gray-600 dark:text-gray-400 font-body', className)}
     {...props}
   />
 ))

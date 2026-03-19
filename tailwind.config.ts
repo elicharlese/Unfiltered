@@ -42,7 +42,41 @@ const config: Config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        // Aquamarine color palette
+        // Flex-inspired dark green color palette
+        flex: {
+          50: '#f0fdf4',
+          100: '#dcfce7',
+          200: '#bbf7d0',
+          300: '#86efac',
+          400: '#4ade80',
+          500: '#22c55e',
+          600: '#16a34a',
+          700: '#15803d',
+          800: '#166534',
+          900: '#14532d',
+          950: '#052e16',
+          // Dark theme variants
+          dark: {
+            50: '#0a261d',
+            100: '#0f2f24',
+            200: '#143829',
+            300: '#1a412e',
+            400: '#1f4a33',
+            500: '#245338',
+            600: '#2a5c3d',
+            700: '#306542',
+            800: '#366e47',
+            900: '#3c774c',
+            950: '#1a3328',
+          },
+          bg: '#0a261d',
+          card: '#143829',
+          input: '#1f4a33',
+          border: '#2a5c3d',
+          text: '#ffffff',
+          muted: '#366e47',
+        },
+        // Aquamarine color palette (legacy)
         aqua: {
           50: '#f0fdfa',
           100: '#ccfbf1',
@@ -56,13 +90,11 @@ const config: Config = {
           900: '#134e4a',
           950: '#042f2e',
         },
-        // Apple-inspired color palette with aquamarine
+        // Green-focused color palette
         apple: {
-          blue: '#0071e3',
-          blueDark: '#2997ff',
-          aquamarine: '#7fffd4',
-          aquamarineDark: '#5fffd0',
-          aquamarineLight: '#b3ffe8',
+          green: '#22C55E',
+          greenDark: '#16A34A',
+          greenLight: '#4ADE80',
           gray: {
             50: '#f5f5f7',
             100: '#e8e8ed',
@@ -75,12 +107,9 @@ const config: Config = {
             800: '#1d1d1f',
             900: '#000000',
           },
-          green: '#34c759',
-          red: '#ff3b30',
-          orange: '#ff9500',
-          yellow: '#ffcc02',
-          purple: '#af52de',
-          pink: '#ff2d92',
+          red: '#EF4444',
+          orange: '#F97316',
+          yellow: '#EAB308',
         },
       },
       borderRadius: {
@@ -98,6 +127,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
+          "var(--font-obra-letra)",
           "-apple-system",
           "BlinkMacSystemFont",
           '"SF Pro Display"',
@@ -107,6 +137,7 @@ const config: Config = {
           "sans-serif",
         ],
         display: [
+          "var(--font-obra-letra)",
           "-apple-system",
           "BlinkMacSystemFont",
           '"SF Pro Display"',
@@ -114,6 +145,7 @@ const config: Config = {
           "sans-serif",
         ],
         body: [
+          "var(--font-obra-letra)",
           "-apple-system",
           "BlinkMacSystemFont",
           '"SF Pro Text"',

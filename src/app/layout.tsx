@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Glass_Antiqua } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import SolanaWalletProvider from "@/components/SolanaWalletProvider";
 
-const inter = Inter({
-  variable: "--font-inter",
+const obraLetra = Glass_Antiqua({
+  variable: "--font-obra-letra",
   subsets: ["latin"],
   display: "swap",
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -28,11 +29,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} h-full antialiased`}
+      className={`${obraLetra.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
     >
       <body 
-        className="min-h-full flex flex-col bg-white dark:bg-black transition-all duration-500" 
+        className="min-h-full flex flex-col bg-background text-foreground transition-all duration-500" 
         suppressHydrationWarning
       >
         <ThemeProvider>

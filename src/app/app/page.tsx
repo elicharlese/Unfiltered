@@ -138,7 +138,7 @@ const AppPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-aqua-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 dark:from-green-950 dark:via-green-900 dark:to-emerald-950">
       {/* Hero Section */}
       <section className="py-20 px-6">
         <div className="max-w-4xl mx-auto text-center">
@@ -217,7 +217,7 @@ const AppPage = () => {
                       name="appName"
                       value={formData.appName}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:border-green-600 focus:ring-2 focus:ring-green-600/20 dark:bg-gray-800 dark:text-white"
                       placeholder="My Awesome App"
                     />
                   </div>
@@ -231,8 +231,8 @@ const AppPage = () => {
                           onClick={() => setFormData({ ...formData, appType: type.id })}
                           className={`p-3 rounded-lg border-2 transition-all ${
                             formData.appType === type.id
-                              ? 'border-primary bg-primary/10'
-                              : 'border-gray-200 hover:border-gray-300'
+                              ? 'border-green-600 bg-green-600/10'
+                              : 'border-gray-200 dark:border-gray-600 hover:border-gray-300'
                           }`}
                         >
                           <div className="text-2xl mb-1">{type.icon}</div>
@@ -248,7 +248,7 @@ const AppPage = () => {
                       name="platform"
                       value={formData.platform}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:border-green-600 focus:ring-2 focus:ring-green-600/20 dark:bg-gray-800 dark:text-white"
                     >
                       <option value="">Select platform</option>
                       <option value="web">Web Only</option>
@@ -268,8 +268,8 @@ const AppPage = () => {
                           onClick={() => setFormData({ ...formData, design: style.id })}
                           className={`p-3 rounded-lg border-2 transition-all ${
                             formData.design === style.id
-                              ? 'border-primary bg-primary/10'
-                              : 'border-gray-200 hover:border-gray-300'
+                              ? 'border-green-600 bg-green-600/10'
+                              : 'border-gray-200 dark:border-gray-600 hover:border-gray-300'
                           }`}
                         >
                           <div className="text-2xl mb-1">{style.preview}</div>
@@ -288,7 +288,7 @@ const AppPage = () => {
                             type="checkbox"
                             checked={formData.features.includes(feature)}
                             onChange={() => handleFeatureToggle(feature)}
-                            className="rounded border-gray-300 text-primary focus:ring-primary"
+                            className="rounded border-gray-300 dark:border-gray-600 text-green-600 focus:ring-green-600 dark:bg-gray-800"
                           />
                           <span className="text-sm">{feature}</span>
                         </label>
@@ -303,7 +303,7 @@ const AppPage = () => {
                         name="budget"
                         value={formData.budget}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                        className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:border-green-600 focus:ring-2 focus:ring-green-600/20 dark:bg-gray-800 dark:text-white"
                       >
                         <option value="">Select budget</option>
                         <option value="5k-15k">$5,000 - $15,000</option>
@@ -320,7 +320,7 @@ const AppPage = () => {
                         name="timeline"
                         value={formData.timeline}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                        className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:border-green-600 focus:ring-2 focus:ring-green-600/20 dark:bg-gray-800 dark:text-white"
                       >
                         <option value="">Select timeline</option>
                         <option value="urgent">Urgent (2-4 weeks)</option>
@@ -333,7 +333,7 @@ const AppPage = () => {
 
                   <button
                     onClick={generateApp}
-                    className="w-full py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
+                    className="w-full py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
                   >
                     Generate App Specification
                   </button>
@@ -406,7 +406,7 @@ const AppPage = () => {
 
                     <Link
                       href="/consult"
-                      className="block w-full py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors text-center"
+                      className="block w-full py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-center"
                     >
                       Get Development Quote
                     </Link>
@@ -611,7 +611,7 @@ const AppPage = () => {
                     value={formData.name}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:border-green-600 focus:ring-2 focus:ring-green-600/20 dark:bg-gray-800 dark:text-white"
                     placeholder="Your Name"
                   />
                 </div>
@@ -624,7 +624,7 @@ const AppPage = () => {
                     value={formData.email}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:border-green-600 focus:ring-2 focus:ring-green-600/20 dark:bg-gray-800 dark:text-white"
                     placeholder="your@email.com"
                   />
                 </div>
@@ -636,7 +636,7 @@ const AppPage = () => {
                     name="company"
                     value={formData.company}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:border-green-600 focus:ring-2 focus:ring-green-600/20 dark:bg-gray-800 dark:text-white"
                     placeholder="Acme Corporation"
                   />
                 </div>
@@ -648,7 +648,7 @@ const AppPage = () => {
                     value={formData.appType}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:border-green-600 focus:ring-2 focus:ring-green-600/20 dark:bg-gray-800 dark:text-white"
                   >
                     <option value="">Select app type</option>
                     {appTypes.map((type) => (
@@ -668,7 +668,7 @@ const AppPage = () => {
                   onChange={handleInputChange}
                   required
                   rows={4}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                  className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:border-green-600 focus:ring-2 focus:ring-green-600/20 dark:bg-gray-800 dark:text-white"
                   placeholder="Describe your app idea and requirements in detail..."
                 />
               </div>
@@ -681,7 +681,7 @@ const AppPage = () => {
                     value={formData.currentStack}
                     onChange={handleInputChange}
                     rows={3}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:border-green-600 focus:ring-2 focus:ring-green-600/20 dark:bg-gray-800 dark:text-white"
                     placeholder="Existing technologies (if any)..."
                   />
                 </div>
@@ -693,7 +693,7 @@ const AppPage = () => {
                     name="userBase"
                     value={formData.userBase}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:border-green-600 focus:ring-2 focus:ring-green-600/20 dark:bg-gray-800 dark:text-white"
                     placeholder="e.g., B2B, B2C, Internal, Enterprise"
                   />
                 </div>
@@ -706,7 +706,7 @@ const AppPage = () => {
                     name="budget"
                     value={formData.budget}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:border-green-600 focus:ring-2 focus:ring-green-600/20 dark:bg-gray-800 dark:text-white"
                   >
                     <option value="">Select budget range</option>
                     <option value="5k-15k">$5,000 - $15,000</option>
@@ -723,7 +723,7 @@ const AppPage = () => {
                     name="timeline"
                     value={formData.timeline}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:border-green-600 focus:ring-2 focus:ring-green-600/20 dark:bg-gray-800 dark:text-white"
                   >
                     <option value="">Select timeline</option>
                     <option value="urgent">Urgent (2-4 weeks)</option>
@@ -737,7 +737,7 @@ const AppPage = () => {
               <div className="mt-8 text-center">
                 <button
                   type="submit"
-                  className="px-8 py-4 bg-primary text-primary-foreground rounded-full hover:bg-primary/90 transition-all transform hover:scale-105"
+                  className="px-8 py-4 bg-green-600 text-white rounded-full hover:bg-green-700 transition-all transform hover:scale-105"
                 >
                   Submit Development Request
                 </button>

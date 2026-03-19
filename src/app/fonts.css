@@ -1,0 +1,37 @@
+/* Custom font declarations for Liana and Obra Letra */
+/* Uncomment and use these when you obtain the original font files */
+
+/*
+@font-face {
+  font-family: 'Liana';
+  src: url('/fonts/Liana-Regular.woff2') format('woff2'),
+       url('/fonts/Liana-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Liana';
+  src: url('/fonts/Liana-Bold.woff2') format('woff2'),
+       url('/fonts/Liana-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Obra Letra';
+  src: url('/fonts/OrbaLetra-Regular.woff2') format('woff2'),
+       url('/fonts/OrbaLetra-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+/* When using original fonts, update the CSS variables in globals.css to:
+--font-sans: 'Liana', -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+--font-display: 'Liana', 'Obra Letra', -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+--font-stylistic: 'Obra Letra', -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+*/
