@@ -3,6 +3,8 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
 
 export default function Services() {
   const [activeCategory, setActiveCategory] = useState('all')
@@ -194,41 +196,45 @@ export default function Services() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className="glass-card p-8"
               >
-                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-2xl mb-6">
-                  {service.icon}
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">
-                  {service.title}
-                </h3>
-                <p className="text-gray-600 dark:text-gray-400 mb-6">
-                  {service.description}
-                </p>
-                <div className="mb-6">
-                  <div className="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-2">
-                    {service.price}
-                  </div>
-                  <div className="text-sm text-gray-500 dark:text-gray-500">
-                    Starting from
-                  </div>
-                </div>
-                <ul className="space-y-2 mb-8">
-                  {service.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-center">
-                      <svg className="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-                      </svg>
-                      <span className="text-gray-700 dark:text-gray-300">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/book"
-                  className="inline-flex items-center justify-center w-full px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all"
-                >
-                  Learn More
-                </Link>
+                <Card interactive>
+                  <CardHeader>
+                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-2xl mb-6">
+                      {service.icon}
+                    </div>
+                    <CardTitle className="text-2xl text-gray-900 dark:text-white">
+                      {service.title}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-gray-600 dark:text-gray-400 mb-6">
+                      {service.description}
+                    </p>
+                    <div className="mb-6">
+                      <div className="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-2">
+                        {service.price}
+                      </div>
+                      <div className="text-sm text-gray-500 dark:text-gray-500">
+                        Starting from
+                      </div>
+                    </div>
+                    <ul className="space-y-2 mb-8">
+                      {service.features.map((feature, idx) => (
+                        <li key={idx} className="flex items-center">
+                          <svg className="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                          </svg>
+                          <span className="text-gray-700 dark:text-gray-300">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link href={`/checkout?package=${encodeURIComponent(service.title)}`}>
+                      <Button className="w-full">
+                        Purchase Now
+                      </Button>
+                    </Link>
+                  </CardContent>
+                </Card>
               </motion.div>
             ))}
           </div>
@@ -262,17 +268,15 @@ export default function Services() {
             Contact us today to discuss how our services can help transform your business
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/book"
-              className="px-8 py-4 bg-white text-blue-600 rounded-full font-semibold hover:shadow-2xl hover:shadow-white/50 transition-all transform hover:-translate-y-1"
-            >
-              Book a Consultation
+            <Link href="/book">
+              <Button buttonSize="xl" className="bg-white text-blue-600 hover:shadow-2xl hover:shadow-white/50">
+                Book a Consultation
+              </Button>
             </Link>
-            <Link
-              href="/contact"
-              className="px-8 py-4 bg-transparent text-white rounded-full font-semibold border-2 border-white hover:bg-white hover:text-blue-600 transition-all"
-            >
-              Contact Us
+            <Link href="/contact">
+              <Button variant="outline" buttonSize="xl" className="border-2 border-white text-white hover:bg-white hover:text-blue-600">
+                Contact Us
+              </Button>
             </Link>
           </div>
         </div>

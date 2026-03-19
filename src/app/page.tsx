@@ -73,7 +73,7 @@ export default function Home() {
   ]
 
   return (
-    <div className="relative overflow-hidden">
+    <div className="relative overflow-hidden min-h-screen">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900">
         <motion.div 
@@ -106,14 +106,14 @@ export default function Home() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                href="/book"
-                className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold hover:shadow-2xl hover:shadow-blue-500/50 transition-all transform hover:-translate-y-1"
+                href="/questionnaire"
+                className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold hover:shadow-xl hover:shadow-blue-500/30 transition-all transform hover:-translate-y-0.5 outline-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
               >
-                Build Your Operating System
+                Build Your Business Operating System
               </Link>
               <Link
                 href="/services"
-                className="px-8 py-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full font-semibold border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 transition-all"
+                className="px-8 py-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full font-semibold border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 transition-all outline-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
               >
                 View Services
               </Link>
@@ -663,7 +663,7 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 relative overflow-hidden bg-gradient-to-br from-blue-600 to-purple-600">
+      <section className="py-24 pb-32 relative overflow-hidden bg-gradient-to-br from-blue-600 to-purple-600">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
           <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
@@ -676,7 +676,7 @@ export default function Home() {
             viewport={{ once: true }}
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
-              Build Your Operating System
+              Build Your Business Operating System
             </h2>
             <h3 className="text-2xl md:text-3xl font-light mb-8 text-blue-100">
               Your next level isn't another tactic.<br/>
@@ -688,20 +688,20 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
               <Link
                 href="/book"
-                className="px-8 py-4 bg-white text-blue-600 rounded-full font-semibold hover:shadow-2xl hover:shadow-white/50 transition-all transform hover:-translate-y-1"
+                className="px-8 py-4 bg-white text-blue-600 rounded-full font-semibold hover:shadow-xl hover:shadow-white/30 transition-all transform hover:-translate-y-0.5 outline-none focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-600"
               >
                 Book a Consultation
               </Link>
               <Link
                 href="/services"
-                className="px-8 py-4 bg-transparent text-white rounded-full font-semibold border-2 border-white hover:bg-white hover:text-blue-600 transition-all"
+                className="px-8 py-4 bg-transparent text-white rounded-full font-semibold border-2 border-white hover:bg-white hover:text-blue-600 transition-all outline-none focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-transparent"
               >
                 View Case Studies
               </Link>
             </div>
             
             {/* Download One-Pager */}
-            <div className="glass-card p-6 max-w-md mx-auto">
+            <div className="p-6 max-w-md mx-auto bg-white/10 backdrop-blur-md rounded-2xl">
               <h3 className="text-xl font-semibold mb-4 text-white">Download Our One-Pager</h3>
               <p className="text-blue-100 mb-4">
                 Get a complete overview of our services and approach in a single document.
