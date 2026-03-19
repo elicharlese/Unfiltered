@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: oklch(1.0000 0 0);
+  --foreground: oklch(0.2000 0 0);
+  --card: oklch(0.9700 0 0);
+  --card-foreground: oklch(0.2000 0 0);
+  --popover: oklch(1.0000 0 0);
+  --popover-foreground: oklch(0.2000 0 0);
+  --primary: oklch(0.6030 0.2034 255.6586);
+  --primary-foreground: oklch(1.0000 0 0);
+  --secondary: oklch(0.9000 0 0);
+  --secondary-foreground: oklch(0.2000 0 0);
+  --muted: oklch(0.9500 0 0);
+  --muted-foreground: oklch(0.5500 0 0);
+  --accent: oklch(0.9300 0 0);
+  --accent-foreground: oklch(0.2000 0 0);
+  --destructive: oklch(0.6250 0.2076 25.3391);
+  --destructive-foreground: oklch(1.0000 0 0);
+  --border: oklch(0.8792 0 0);
+  --input: oklch(0.9000 0 0);
+  --ring: oklch(0.6030 0.2034 255.6586);
+  --radius: 0.5rem;
+  --font-sans: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.1295 0.0015 255.5502);
+    --foreground: oklch(0.9000 0 0);
+    --card: oklch(0.1800 0 0);
+    --card-foreground: oklch(0.9000 0 0);
+    --popover: oklch(0.1800 0 0);
+    --popover-foreground: oklch(0.9000 0 0);
+    --primary: oklch(0.6030 0.2034 255.6586);
+    --primary-foreground: oklch(1.0000 0 0);
+    --secondary: oklch(0.2500 0 0);
+    --secondary-foreground: oklch(0.9000 0 0);
+    --muted: oklch(0.2500 0 0);
+    --muted-foreground: oklch(0.7000 0 0);
+    --accent: oklch(0.3000 0 0);
+    --accent-foreground: oklch(0.9000 0 0);
+    --destructive: oklch(0.6250 0.2076 25.3391);
+    --destructive-foreground: oklch(1.0000 0 0);
+    --border: oklch(0.2500 0 0);
+    --input: oklch(0.2500 0 0);
+    --ring: oklch(0.6030 0.2034 255.6586);
+  }
+}
+
+@layer utilities {
+  .content-auto {
+    content-visibility: auto;
+  }
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover,
+.glass-card:active {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.parallax-section {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.parallax-layer {
+  transform: translateZ(0);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--background);
+  color: var(--foreground);
+}
