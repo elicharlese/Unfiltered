@@ -16,12 +16,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme') as Theme;
-    if (savedTheme) {
-      setTheme(savedTheme);
-    } else {
-      // Default to dark mode for enhanced dark green theme experience
-      setTheme('dark');
-    }
+    const initialTheme = savedTheme || 'dark';
+    setTheme(initialTheme);
+    // Apply theme immediately to prevent flash
+    document.documentElement.classList.toggle('dark', initialTheme === 'dark');
   }, []);
 
   useEffect(() => {

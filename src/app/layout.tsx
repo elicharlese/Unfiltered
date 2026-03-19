@@ -39,7 +39,20 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${ibmPlex.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                const theme = localStorage.getItem('theme') || 'dark';
+                document.documentElement.classList.toggle('dark', theme === 'dark');
+              })();
+            `,
+          }}
+        />
+      </head>
       <body 
         className="min-h-full flex flex-col bg-background text-foreground transition-all duration-500" 
         suppressHydrationWarning

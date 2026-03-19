@@ -111,7 +111,7 @@ const AuthPage = () => {
                   value={formData.email}
                   onChange={handleInputChange}
                   required
-                  className="w-full px-4 py-3 bg-green-900 border border-green-800 rounded-lg text-white placeholder-green-700 focus:outline-none focus:border-green-600 focus:ring-2 focus:ring-green-600/20"
+                  className="w-full px-4 py-3 bg-green-900 border border-green-800 text-white placeholder-green-700 focus:outline-none focus:border-green-600 focus:ring-2 focus:ring-green-600/20"
                 />
               </div>
             ) : (
@@ -124,7 +124,7 @@ const AuthPage = () => {
                   onChange={handleInputChange}
                   required
                   placeholder="+1 (555) 000-0000"
-                  className="w-full px-4 py-3 bg-green-900 border border-green-800 rounded-lg text-white placeholder-green-700 focus:outline-none focus:border-green-600 focus:ring-2 focus:ring-green-600/20"
+                  className="w-full px-4 py-3 bg-green-900 border border-green-800 text-white placeholder-green-700 focus:outline-none focus:border-green-600 focus:ring-2 focus:ring-green-600/20"
                 />
               </div>
             )}
@@ -138,7 +138,7 @@ const AuthPage = () => {
                   value={formData.password}
                   onChange={handleInputChange}
                   required
-                  className="w-full px-4 py-3 bg-green-900 border border-green-800 rounded-lg text-white placeholder-green-700 focus:outline-none focus:border-green-600 focus:ring-2 focus:ring-green-600/20 pr-12"
+                  className="w-full px-4 py-3 bg-green-900 border border-green-800 text-white placeholder-green-700 focus:outline-none focus:border-green-600 focus:ring-2 focus:ring-green-600/20 pr-12"
                 />
                 <button
                   type="button"
@@ -157,7 +157,7 @@ const AuthPage = () => {
                   type="checkbox"
                   checked={rememberEmail}
                   onChange={(e) => setRememberEmail(e.target.checked)}
-                  className="w-4 h-4 text-green-600 border-green-700 rounded focus:ring-green-600 focus:ring-2 bg-green-900 border-green-800"
+                  className="w-4 h-4 text-green-600 border-green-700 focus:ring-green-600 focus:ring-2 bg-green-900 border-green-800"
                 />
                 <span className="ml-2 text-sm">Remember email</span>
               </label>
@@ -175,7 +175,7 @@ const AuthPage = () => {
               disabled={isLoading}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="w-full py-3 px-6 bg-green-600 text-white font-semibold rounded-lg shadow-lg hover:bg-green-500 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-3 px-6 bg-green-600 text-white font-semibold shadow-lg hover:bg-green-500 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isLoading ? (
                 <motion.div

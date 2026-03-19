@@ -80,7 +80,6 @@
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(22, 163, 74, 0.25);
-  border-radius: 18px;
   transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   overflow: hidden;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04),
@@ -222,7 +221,6 @@ body {
               inset 0 1px 0 rgba(255, 255, 255, 0.2);
   transform: translateY(0);
   transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  border-radius: 0.25rem;
 }
 
 .button-extrude:hover {
@@ -336,14 +334,12 @@ body {
 .focus-apple:focus-visible {
   outline: 2px solid #16A34A;
   outline-offset: 2px;
-  border-radius: 0.5rem;
 }
 
 /* Dark mode focus states */
 .dark .focus-apple:focus-visible {
   outline: 2px solid #4ADE80;
   outline-offset: 2px;
-  border-radius: 0.5rem;
 }
 
 /* Light mode selection */
@@ -380,7 +376,6 @@ body {
 
 ::-webkit-scrollbar-thumb {
   background: rgba(34, 197, 94, 0.3);
-  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {

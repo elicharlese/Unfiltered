@@ -9,13 +9,13 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-green-600 text-white rounded-apple hover:bg-green-700 shadow-apple-button hover:shadow-apple-button-hover',
-        secondary: 'bg-gray-100 text-gray-800 rounded-apple hover:bg-gray-200 border border-gray-300 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-600',
-        outline: 'border border-gray-300 bg-transparent rounded-apple hover:bg-gray-50 text-gray-800 dark:border-gray-600 dark:text-gray-100 dark:hover:bg-gray-800',
-        ghost: 'hover:bg-gray-100 rounded-apple text-gray-800 dark:hover:bg-gray-800 dark:text-gray-100',
+        default: 'bg-green-600 text-white hover:bg-green-700 shadow-apple-button hover:shadow-apple-button-hover',
+        secondary: 'bg-gray-100 text-gray-800 hover:bg-gray-200 border border-gray-300 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-600',
+        outline: 'border border-gray-300 bg-transparent hover:bg-gray-50 text-gray-800 dark:border-gray-600 dark:text-gray-100 dark:hover:bg-gray-800',
+        ghost: 'hover:bg-gray-100 text-gray-800 dark:hover:bg-gray-800 dark:text-gray-100',
         link: 'text-green-600 underline-offset-4 hover:underline font-body dark:text-green-400',
-        glass: 'glass-card px-6 py-3 text-gray-800 dark:text-gray-100 rounded-apple-xl hover:shadow-glass-hover',
-        apple: 'bg-black text-white rounded-apple hover:bg-gray-900 shadow-apple hover:shadow-apple-lg',
+        glass: 'glass-card px-6 py-3 text-gray-800 dark:text-gray-100 hover:shadow-glass-hover',
+        apple: 'bg-black text-white hover:bg-gray-900 shadow-apple hover:shadow-apple-lg',
       },
       size: {
         default: 'h-10 px-6 py-2',

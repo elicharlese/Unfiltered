@@ -96,7 +96,7 @@ const Megamenu = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="fixed top-20 left-0 right-0 z-50 bg-background border border-border shadow-2xl"
+            className="fixed top-16 left-0 right-0 z-50 bg-background border border-border shadow-2xl"
             onMouseEnter={() => {
               if (timeoutRef.current) {
                 clearTimeout(timeoutRef.current)

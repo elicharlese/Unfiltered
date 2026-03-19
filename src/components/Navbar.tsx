@@ -47,7 +47,7 @@ const Navbar = () => {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         className={clsx(
-          'sticky top-0 left-0 right-0 z-50 transition-all duration-300 bg-background/95 backdrop-blur-xl',
+          'sticky top-0 left-0 right-0 z-50 transition-all duration-300 bg-background',
           'border-b border-border'
         )}
       >
@@ -91,7 +91,7 @@ const Navbar = () => {
             </div>
 
             {/* Center Logo */}
-            <div className="flex-1 lg:flex-none lg:absolute lg:left-1/2 lg:transform lg:-translate-x-1/2">
+            <div className="flex-1 lg:flex-none lg:absolute lg:left-1/2 lg:transform lg:-translate-x-1/2 lg:-translate-x-[60px]">
               <Link href="/" className="flex items-center justify-center lg:justify-start">
                 <img 
                   src="/logo.svg" 
@@ -148,7 +148,7 @@ const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-background/95 backdrop-blur-xl border-b border-border overflow-hidden"
+            className="lg:hidden bg-background border-b border-border overflow-hidden"
           >
             <div className="px-6 py-4 space-y-4">
               {navLinks.map((link) => (
