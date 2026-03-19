@@ -42,10 +42,13 @@ const config: Config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        // Apple-inspired color palette
+        // Apple-inspired color palette with aquamarine
         apple: {
           blue: '#0071e3',
           blueDark: '#2997ff',
+          aquamarine: '#7fffd4',
+          aquamarineDark: '#5fffd0',
+          aquamarineLight: '#b3ffe8',
           gray: {
             50: '#f5f5f7',
             100: '#e8e8ed',

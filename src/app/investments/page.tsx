@@ -353,19 +353,19 @@ export default function Investments() {
                 </p>
 
                 <div className="grid grid-cols-3 gap-4 mb-6">
-                  <div className="text-center p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                  <div className="text-center p-3 bg-gray-50 dark:bg-gray-800 rounded-full">
                     <div className="text-lg font-bold text-gray-900 dark:text-white">
                       {investment.equity}
                     </div>
                     <div className="text-xs text-gray-600 dark:text-gray-400">Equity</div>
                   </div>
-                  <div className="text-center p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                  <div className="text-center p-3 bg-gray-50 dark:bg-gray-800 rounded-full">
                     <div className="text-lg font-bold text-gray-900 dark:text-white">
                       {investment.valuation}
                     </div>
                     <div className="text-xs text-gray-600 dark:text-gray-400">Valuation</div>
                   </div>
-                  <div className="text-center p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                  <div className="text-center p-3 bg-gray-50 dark:bg-gray-800 rounded-full">
                     <div className="text-lg font-bold text-gray-900 dark:text-white">
                       {investment.team}
                     </div>
@@ -398,13 +398,13 @@ export default function Investments() {
                       href={investment.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium"
+                      className="px-4 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors text-sm font-medium"
                     >
                       View Pitch
                     </a>
                     <Link
                       href="/book"
-                      className="px-4 py-2 border border-blue-600 text-blue-600 rounded-lg hover:bg-blue-50 transition-colors text-sm font-medium"
+                      className="px-4 py-2 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-50 transition-colors text-sm font-medium"
                     >
                       Contact
                     </Link>

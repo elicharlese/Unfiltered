@@ -158,8 +158,8 @@ const Megamenu = () => {
                           {menuSections.find(section => section.id === activeSection)?.description}
                         </p>
                         <Link
-                          href="/book"
-                          className="inline-flex items-center space-x-2 bg-white text-black px-4 py-2 text-sm font-medium hover:bg-gray-100 transition-colors"
+                          href="/auth"
+                          className="inline-flex items-center space-x-2 bg-white text-black px-4 py-2 text-sm font-medium hover:bg-gray-100 transition-colors rounded-full"
                         >
                           <span>Get Started</span>
                           <ChevronRight className="w-4 h-4" />

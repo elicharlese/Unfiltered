@@ -158,7 +158,7 @@ export default function GIS() {
                   </div>
                 </div>
                 <Link
-                  href="/book"
+                  href="/auth"
                   className="inline-flex items-center px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all"
                 >
                   Get Started
