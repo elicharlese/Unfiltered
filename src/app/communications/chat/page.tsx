@@ -31,97 +31,9 @@ export default function DirectMessaging() {
   const [searchQuery, setSearchQuery] = useState('')
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
-  const mockChats: Chat[] = [
-    {
-      id: '1',
-      name: 'John Doe',
-      lastMessage: 'Thanks for the quick response!',
-      lastMessageTime: new Date(Date.now() - 1000 * 60 * 5),
-      unreadCount: 2,
-      isOnline: true,
-      isTyping: false
-    },
-    {
-      id: '2',
-      name: 'Sarah Johnson',
-      lastMessage: 'Can we schedule a call for tomorrow?',
-      lastMessageTime: new Date(Date.now() - 1000 * 60 * 30),
-      unreadCount: 0,
-      isOnline: true,
-      isTyping: true
-    },
-    {
-      id: '3',
-      name: 'Marketing Team',
-      lastMessage: 'The campaign results are ready',
-      lastMessageTime: new Date(Date.now() - 1000 * 60 * 60 * 2),
-      unreadCount: 5,
-      isOnline: false,
-      isTyping: false
-    },
-    {
-      id: '4',
-      name: 'Emily Chen',
-      lastMessage: 'I\'ve reviewed the proposal',
-      lastMessageTime: new Date(Date.now() - 1000 * 60 * 60 * 24),
-      unreadCount: 0,
-      isOnline: false,
-      isTyping: false
-    }
-  ]
+  const mockChats: Chat[] = []
 
-  const mockMessages: ChatMessage[] = [
-    {
-      id: '1',
-      chatId: '1',
-      senderId: 'user1',
-      senderName: 'John Doe',
-      content: 'Hi! I wanted to ask about the consulting services you offer.',
-      timestamp: new Date(Date.now() - 1000 * 60 * 60),
-      isOwn: false,
-      status: 'read'
-    },
-    {
-      id: '2',
-      chatId: '1',
-      senderId: 'me',
-      senderName: 'You',
-      content: 'Hello John! I\'d be happy to help. What type of consulting are you interested in?',
-      timestamp: new Date(Date.now() - 1000 * 60 * 50),
-      isOwn: true,
-      status: 'read'
-    },
-    {
-      id: '3',
-      chatId: '1',
-      senderId: 'user1',
-      senderName: 'John Doe',
-      content: 'We need help with business strategy and scaling our operations.',
-      timestamp: new Date(Date.now() - 1000 * 60 * 40),
-      isOwn: false,
-      status: 'read'
-    },
-    {
-      id: '4',
-      chatId: '1',
-      senderId: 'me',
-      senderName: 'You',
-      content: 'That\'s one of our specialties! We offer comprehensive business strategy consulting. Would you like to schedule a consultation call?',
-      timestamp: new Date(Date.now() - 1000 * 60 * 30),
-      isOwn: true,
-      status: 'read'
-    },
-    {
-      id: '5',
-      chatId: '1',
-      senderId: 'user1',
-      senderName: 'John Doe',
-      content: 'Thanks for the quick response!',
-      timestamp: new Date(Date.now() - 1000 * 60 * 5),
-      isOwn: false,
-      status: 'read'
-    }
-  ]
+  const mockMessages: ChatMessage[] = []
 
   const [messages, setMessages] = useState<ChatMessage[]>(mockMessages)
 

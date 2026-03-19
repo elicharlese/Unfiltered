@@ -22,72 +22,8 @@ interface Conversation {
 }
 
 export default function ChatbotInterface() {
-  const [conversations, setConversations] = useState<Conversation[]>([
-    {
-      id: '1',
-      customerName: 'John Doe',
-      customerEmail: 'john@example.com',
-      status: 'active',
-      startTime: new Date(Date.now() - 1000 * 60 * 15),
-      messages: [
-        {
-          id: '1',
-          type: 'bot',
-          content: 'Hello! Welcome to Pure Consulting. How can I help you today?',
-          timestamp: new Date(Date.now() - 1000 * 60 * 15),
-          options: ['Business Consulting', 'Marketing Strategy', 'Financial Planning', 'Technical Support']
-        },
-        {
-          id: '2',
-          type: 'user',
-          content: 'I need help with business consulting',
-          timestamp: new Date(Date.now() - 1000 * 60 * 12)
-        },
-        {
-          id: '3',
-          type: 'bot',
-          content: 'Great! Our business consulting services include strategic planning, operational efficiency, and growth strategies. What specific area are you interested in?',
-          timestamp: new Date(Date.now() - 1000 * 60 * 10),
-          options: ['Strategic Planning', 'Operational Efficiency', 'Growth Strategies', 'Pricing Information']
-        }
-      ]
-    },
-    {
-      id: '2',
-      customerName: 'Sarah Johnson',
-      customerEmail: 'sarah@example.com',
-      status: 'waiting',
-      startTime: new Date(Date.now() - 1000 * 60 * 30),
-      messages: [
-        {
-          id: '1',
-          type: 'bot',
-          content: 'Hello! Welcome to Pure Consulting. How can I help you today?',
-          timestamp: new Date(Date.now() - 1000 * 60 * 30)
-        },
-        {
-          id: '2',
-          type: 'user',
-          content: 'What are your pricing packages?',
-          timestamp: new Date(Date.now() - 1000 * 60 * 28)
-        },
-        {
-          id: '3',
-          type: 'bot',
-          content: 'We offer several packages: Basic ($999/month), Professional ($1999/month), and Enterprise (custom pricing). Would you like detailed information about any of these?',
-          timestamp: new Date(Date.now() - 1000 * 60 * 25)
-        },
-        {
-          id: '4',
-          type: 'user',
-          content: 'I need to speak with a human agent',
-          timestamp: new Date(Date.now() - 1000 * 60 * 20)
-        }
-      ]
-    }
-  ])
-
-  const [selectedConversation, setSelectedConversation] = useState<Conversation | null>(conversations[0])
+  const [conversations, setConversations] = useState<Conversation[]>([])
+  const [selectedConversation, setSelectedConversation] = useState<Conversation | null>(null)
   const [isMinimized, setIsMinimized] = useState(false)
   const [isLiveChat, setIsLiveChat] = useState(false)
   const [agentMessage, setAgentMessage] = useState('')

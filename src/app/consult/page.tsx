@@ -1,741 +1,658 @@
 'use client'
 
-import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { useState, useEffect, useRef } from 'react'
+import * as THREE from 'three'
 
-const ConsultPage = () => {
-  const [consultType, setConsultType] = useState('')
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    company: '',
-    role: '',
-    industry: '',
-    methodology: '',
-    department: '',
-    currentChallenges: '',
-    goals: '',
-    timeline: '',
-    budget: '',
-    teamSize: '',
-    currentTech: '',
-    targetTech: '',
-    currentProcesses: '',
-    painPoints: '',
-    expectedOutcomes: '',
-    projectScope: '',
-    currentStack: '',
-    targetStack: '',
-    dataVolume: '',
-    dataTypes: '',
-    analysisGoals: '',
-    mappingRequirements: '',
-    spatialData: '',
-    projectType: '',
-    features: '',
-    targetPlatforms: '',
-    userBase: ''
-  })
+interface SceneObject {
+  id: string
+  name: string
+  type: 'camera' | 'light' | 'mesh'
+  visible: boolean
+  locked: boolean
+  data?: any
+}
 
-  const consultingTypes = [
-    {
-      id: 'business',
-      title: 'Business Consulting',
-      description: 'Strategic planning, market analysis, and growth strategies',
-      icon: '📈',
-      color: 'blue'
-    },
-    {
-      id: 'development',
-      title: 'Development Consulting',
-      description: 'Technical architecture, code review, and development best practices',
-      icon: '💻',
-      color: 'purple'
-    },
-    {
-      id: 'operations',
-      title: 'Operations Consulting',
-      description: 'Process optimization, workflow automation, and efficiency improvement',
-      icon: '⚙️',
-      color: 'green'
-    },
-    {
-      id: 'application',
-      title: 'Application Development',
-      description: 'Full-stack development from personal projects to enterprise applications',
-      icon: '📱',
-      color: 'orange'
+const Builder3D = () => {
+  const mountRef = useRef<HTMLDivElement>(null)
+  const sceneRef = useRef<THREE.Scene | null>(null)
+  const rendererRef = useRef<THREE.WebGLRenderer | null>(null)
+  const cameraRef = useRef<THREE.PerspectiveCamera | null>(null)
+  const frameRef = useRef<number>(0)
+  
+  const [activeTab, setActiveTab] = useState<'objects' | 'assets'>('objects')
+  const [selectedObject, setSelectedObject] = useState<string | null>(null)
+  const [viewportMode, setViewportMode] = useState<'perspective' | 'orthographic'>('perspective')
+  const [bgColor, setBgColor] = useState('#FAFAFA')
+  const [gridPlane, setGridPlane] = useState<'floor' | 'wall' | 'off'>('floor')
+  const [snapping, setSnapping] = useState<'object' | 'grid' | 'off'>('off')
+  const [autoZoom, setAutoZoom] = useState(false)
+  const [lightEnabled, setLightEnabled] = useState(true)
+  const [simulationEnabled, setSimulationEnabled] = useState(false)
+  const [effectsEnabled, setEffectsEnabled] = useState(false)
+  const [fogEnabled, setFogEnabled] = useState(false)
+  const [ambientShadows, setAmbientShadows] = useState(false)
+  
+  const [sceneObjects, setSceneObjects] = useState<SceneObject[]>([
+    { id: '1', name: 'Camera', type: 'camera', visible: true, locked: false },
+    { id: '2', name: 'Directional Light 2-6', type: 'light', visible: true, locked: false },
+    { id: 'cube', name: 'Cube', type: 'mesh', visible: true, locked: false },
+    { id: 'sphere', name: 'Sphere', type: 'mesh', visible: true, locked: false },
+    { id: 'cylinder', name: 'Cylinder', type: 'mesh', visible: true, locked: false },
+  ])
+
+  const [activeTool, setActiveTool] = useState('select')
+  const [objects, setObjects] = useState<THREE.Mesh[]>([])
+  const [isDragging, setIsDragging] = useState(false)
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
+  const [selectedMesh, setSelectedMesh] = useState<THREE.Mesh | null>(null)
+  const [outlinePass, setOutlinePass] = useState<any>(null)
+
+  useEffect(() => {
+    if (!mountRef.current) return
+
+    // Scene setup
+    const scene = new THREE.Scene()
+    scene.background = new THREE.Color(bgColor)
+    sceneRef.current = scene
+
+    // Camera setup
+    const camera = new THREE.PerspectiveCamera(
+      75,
+      mountRef.current.clientWidth / mountRef.current.clientHeight,
+      0.1,
+      1000
+    )
+    camera.position.set(5, 5, 5)
+    camera.lookAt(0, 0, 0)
+    cameraRef.current = camera
+
+    // Renderer setup
+    const renderer = new THREE.WebGLRenderer({ antialias: true })
+    renderer.setSize(mountRef.current.clientWidth, mountRef.current.clientHeight)
+    renderer.shadowMap.enabled = true
+    mountRef.current.appendChild(renderer.domElement)
+    rendererRef.current = renderer
+
+    // Lighting
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6)
+    scene.add(ambientLight)
+
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 0.4)
+    directionalLight.position.set(5, 10, 5)
+    directionalLight.castShadow = true
+    scene.add(directionalLight)
+
+    // Grid
+    if (gridPlane !== 'off') {
+      const gridHelper = new THREE.GridHelper(20, 20)
+      scene.add(gridHelper)
     }
+
+    // Sample geometry
+    const geometry = new THREE.BoxGeometry(2, 2, 2)
+    const material = new THREE.MeshPhongMaterial({ color: 0x44aa88 })
+    const cube = new THREE.Mesh(geometry, material)
+    cube.castShadow = true
+    cube.receiveShadow = true
+    cube.userData = { id: 'cube', type: 'mesh' }
+    scene.add(cube)
+    setObjects([cube])
+
+    // Add more geometries for demonstration
+    const sphereGeometry = new THREE.SphereGeometry(1, 32, 32)
+    const sphereMaterial = new THREE.MeshPhongMaterial({ color: 0xff6b6b })
+    const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial)
+    sphere.position.set(3, 0, 0)
+    sphere.castShadow = true
+    sphere.receiveShadow = true
+    sphere.userData = { id: 'sphere', type: 'mesh' }
+    scene.add(sphere)
+    setObjects(prev => [...prev, sphere])
+
+    const cylinderGeometry = new THREE.CylinderGeometry(0.5, 0.5, 2, 32)
+    const cylinderMaterial = new THREE.MeshPhongMaterial({ color: 0x4ecdc4 })
+    const cylinder = new THREE.Mesh(cylinderGeometry, cylinderMaterial)
+    cylinder.position.set(-3, 0, 0)
+    cylinder.castShadow = true
+    cylinder.receiveShadow = true
+    cylinder.userData = { id: 'cylinder', type: 'mesh' }
+    scene.add(cylinder)
+    setObjects(prev => [...prev, cylinder])
+
+    // Raycaster for object selection
+    const raycaster = new THREE.Raycaster()
+    const mouse = new THREE.Vector2()
+
+    const handleMouseMove = (event: MouseEvent) => {
+      const rect = mountRef.current!.getBoundingClientRect()
+      mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1
+      mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1
+      setMousePosition({ x: event.clientX, y: event.clientY })
+
+      if (isDragging && selectedMesh) {
+        raycaster.setFromCamera(mouse, camera)
+        const intersects = raycaster.intersectObject(new THREE.Mesh(new THREE.PlaneGeometry(100, 100), new THREE.MeshBasicMaterial({ visible: false })))
+        
+        if (intersects.length > 0) {
+          selectedMesh.position.copy(intersects[0].point)
+        }
+      }
+    }
+
+    const handleMouseDown = (event: MouseEvent) => {
+      const rect = mountRef.current!.getBoundingClientRect()
+      mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1
+      mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1
+
+      raycaster.setFromCamera(mouse, camera)
+      const intersects = raycaster.intersectObjects(objects)
+
+      if (intersects.length > 0) {
+        // Reset previous selection
+        if (selectedMesh) {
+          (selectedMesh.material as THREE.MeshPhongMaterial).emissive = new THREE.Color(0x000000)
+        }
+        
+        const newSelection = intersects[0].object as THREE.Mesh
+        setSelectedMesh(newSelection)
+        setIsDragging(true)
+        
+        // Highlight new selection
+        (newSelection.material as THREE.MeshPhongMaterial).emissive = new THREE.Color(0x444444)
+        
+        // Update scene objects selection
+        const objectId = intersects[0].object.userData.id
+        setSelectedObject(objectId)
+      } else {
+        // Reset selection if clicking on empty space
+        if (selectedMesh) {
+          (selectedMesh.material as THREE.MeshPhongMaterial).emissive = new THREE.Color(0x000000)
+        }
+        setSelectedMesh(null)
+        setSelectedObject(null)
+      }
+    }
+
+    const handleMouseUp = () => {
+      setIsDragging(false)
+    }
+
+    renderer.domElement.addEventListener('mousemove', handleMouseMove)
+    renderer.domElement.addEventListener('mousedown', handleMouseDown)
+    renderer.domElement.addEventListener('mouseup', handleMouseUp)
+
+    // Animation loop
+    const animate = () => {
+      frameRef.current = requestAnimationFrame(animate)
+      cube.rotation.x += 0.01
+      cube.rotation.y += 0.01
+      renderer.render(scene, camera)
+    }
+    animate()
+
+    // Handle resize
+    const handleResize = () => {
+      if (!mountRef.current) return
+      camera.aspect = mountRef.current.clientWidth / mountRef.current.clientHeight
+      camera.updateProjectionMatrix()
+      renderer.setSize(mountRef.current.clientWidth, mountRef.current.clientHeight)
+    }
+    window.addEventListener('resize', handleResize)
+
+    return () => {
+      if (frameRef.current) {
+        cancelAnimationFrame(frameRef.current)
+      }
+      window.removeEventListener('resize', handleResize)
+      renderer.domElement.removeEventListener('mousemove', handleMouseMove)
+      renderer.domElement.removeEventListener('mousedown', handleMouseDown)
+      renderer.domElement.removeEventListener('mouseup', handleMouseUp)
+      if (mountRef.current && renderer.domElement) {
+        mountRef.current.removeChild(renderer.domElement)
+      }
+      renderer.dispose()
+    }
+  }, [isDragging, selectedMesh])
+
+  useEffect(() => {
+    if (sceneRef.current) {
+      sceneRef.current.background = new THREE.Color(bgColor)
+    }
+  }, [bgColor])
+
+  const createObject = (toolType: string) => {
+    if (!sceneRef.current) return
+    
+    let geometry: THREE.BufferGeometry
+    let material: THREE.MeshPhongMaterial
+    let mesh: THREE.Mesh
+    const objectId = `${toolType}_${Date.now()}`
+    
+    switch (toolType) {
+      case 'cube':
+        geometry = new THREE.BoxGeometry(1, 1, 1)
+        material = new THREE.MeshPhongMaterial({ color: Math.random() * 0xffffff })
+        mesh = new THREE.Mesh(geometry, material)
+        mesh.position.set(
+          (Math.random() - 0.5) * 5,
+          0.5,
+          (Math.random() - 0.5) * 5
+        )
+        break
+      case 'sphere':
+        geometry = new THREE.SphereGeometry(0.5, 32, 32)
+        material = new THREE.MeshPhongMaterial({ color: Math.random() * 0xffffff })
+        mesh = new THREE.Mesh(geometry, material)
+        mesh.position.set(
+          (Math.random() - 0.5) * 5,
+          0.5,
+          (Math.random() - 0.5) * 5
+        )
+        break
+      case 'cylinder':
+        geometry = new THREE.CylinderGeometry(0.3, 0.3, 1, 32)
+        material = new THREE.MeshPhongMaterial({ color: Math.random() * 0xffffff })
+        mesh = new THREE.Mesh(geometry, material)
+        mesh.position.set(
+          (Math.random() - 0.5) * 5,
+          0.5,
+          (Math.random() - 0.5) * 5
+        )
+        break
+      default:
+        return
+    }
+    
+    mesh.castShadow = true
+    mesh.receiveShadow = true
+    mesh.userData = { id: objectId, type: 'mesh' }
+    
+    sceneRef.current.add(mesh)
+    setObjects(prev => [...prev, mesh])
+    setSceneObjects(prev => [...prev, {
+      id: objectId,
+      name: `${toolType.charAt(0).toUpperCase() + toolType.slice(1)} ${prev.filter(o => o.type === 'mesh').length + 1}`,
+      type: 'mesh',
+      visible: true,
+      locked: false
+    }])
+  }
+
+  const tools = [
+    { id: 'select', icon: '↖️', name: 'Select' },
+    { id: 'move', icon: '✋', name: 'Move' },
+    { id: 'rotate', icon: '🔄', name: 'Rotate' },
+    { id: 'scale', icon: '⬜', name: 'Scale' },
+    { id: 'cube', icon: '⬛', name: 'Cube' },
+    { id: 'sphere', icon: '⚪', name: 'Sphere' },
+    { id: 'cylinder', icon: '🥤', name: 'Cylinder' },
+    { id: 'text', icon: 'T', name: 'Text' },
+    { id: 'pen', icon: '✏️', name: 'Pen' },
+    { id: 'play', icon: '▶️', name: 'Play' },
   ]
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    })
-  }
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    console.log('Consultation form submitted:', { consultType, ...formData })
-    alert('Thank you for your consultation request! We will contact you within 24 hours.')
-  }
-
-  const renderBusinessForm = () => (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="space-y-6"
-    >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <label className="block text-sm font-medium mb-2">Company Size *</label>
-          <select
-            name="teamSize"
-            value={formData.teamSize}
-            onChange={handleInputChange}
-            required
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-          >
-            <option value="">Select company size</option>
-            <option value="1-10">1-10 employees</option>
-            <option value="11-50">11-50 employees</option>
-            <option value="51-200">51-200 employees</option>
-            <option value="201-500">201-500 employees</option>
-            <option value="500+">500+ employees</option>
-          </select>
-        </div>
-        
-        <div>
-          <label className="block text-sm font-medium mb-2">Industry *</label>
-          <input
-            type="text"
-            name="industry"
-            value={formData.industry || ''}
-            onChange={handleInputChange}
-            required
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-            placeholder="e.g., Technology, Healthcare, Finance"
-          />
-        </div>
-      </div>
-
-      <div>
-        <label className="block text-sm font-medium mb-2">Current Business Challenges *</label>
-        <textarea
-          name="currentChallenges"
-          value={formData.currentChallenges}
-          onChange={handleInputChange}
-          required
-          rows={4}
-          className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-          placeholder="Describe the main challenges your business is currently facing..."
-        />
-      </div>
-
-      <div>
-        <label className="block text-sm font-medium mb-2">Business Goals *</label>
-        <textarea
-          name="goals"
-          value={formData.goals}
-          onChange={handleInputChange}
-          required
-          rows={4}
-          className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-          placeholder="What are your primary business objectives for the next 6-12 months?"
-        />
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <label className="block text-sm font-medium mb-2">Timeline *</label>
-          <select
-            name="timeline"
-            value={formData.timeline}
-            onChange={handleInputChange}
-            required
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-          >
-            <option value="">Select timeline</option>
-            <option value="immediate">Immediate (within 1 month)</option>
-            <option value="short-term">Short-term (1-3 months)</option>
-            <option value="medium-term">Medium-term (3-6 months)</option>
-            <option value="long-term">Long-term (6+ months)</option>
-          </select>
-        </div>
-        
-        <div>
-          <label className="block text-sm font-medium mb-2">Consulting Budget *</label>
-          <select
-            name="budget"
-            value={formData.budget}
-            onChange={handleInputChange}
-            required
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-          >
-            <option value="">Select budget range</option>
-            <option value="5k-10k">$5,000 - $10,000</option>
-            <option value="10k-25k">$10,000 - $25,000</option>
-            <option value="25k-50k">$25,000 - $50,000</option>
-            <option value="50k-100k">$50,000 - $100,000</option>
-            <option value="100k+">$100,000+</option>
-          </select>
-        </div>
-      </div>
-
-      <div>
-        <label className="block text-sm font-medium mb-2">Expected Outcomes *</label>
-        <textarea
-          name="expectedOutcomes"
-          value={formData.expectedOutcomes}
-          onChange={handleInputChange}
-          required
-          rows={4}
-          className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-          placeholder="What specific results do you expect from this consulting engagement?"
-        />
-      </div>
-    </motion.div>
-  )
-
-  const renderDevelopmentForm = () => (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="space-y-6"
-    >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <label className="block text-sm font-medium mb-2">Current Technology Stack *</label>
-          <textarea
-            name="currentStack"
-            value={formData.currentStack}
-            onChange={handleInputChange}
-            required
-            rows={3}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
-            placeholder="List your current technologies, frameworks, and tools..."
-          />
-        </div>
-        
-        <div>
-          <label className="block text-sm font-medium mb-2">Target Technology Stack</label>
-          <textarea
-            name="targetStack"
-            value={formData.targetStack}
-            onChange={handleInputChange}
-            rows={3}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
-            placeholder="Desired technologies or frameworks you want to adopt..."
-          />
-        </div>
-      </div>
-
-      <div>
-        <label className="block text-sm font-medium mb-2">Development Challenges *</label>
-        <textarea
-          name="painPoints"
-          value={formData.painPoints}
-          onChange={handleInputChange}
-          required
-          rows={4}
-          className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
-          placeholder="Describe technical challenges, performance issues, or development bottlenecks..."
-        />
-      </div>
-
-      <div>
-        <label className="block text-sm font-medium mb-2">Project Scope *</label>
-        <textarea
-          name="projectScope"
-          value={formData.projectScope}
-          onChange={handleInputChange}
-          required
-          rows={4}
-          className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
-          placeholder="Describe the scope of development work needed..."
-        />
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <label className="block text-sm font-medium mb-2">Team Size *</label>
-          <select
-            name="teamSize"
-            value={formData.teamSize}
-            onChange={handleInputChange}
-            required
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
-          >
-            <option value="">Select team size</option>
-            <option value="solo">Solo developer</option>
-            <option value="small">Small team (2-5)</option>
-            <option value="medium">Medium team (6-15)</option>
-            <option value="large">Large team (16+)</option>
-          </select>
-        </div>
-        
-        <div>
-          <label className="block text-sm font-medium mb-2">Development Methodology</label>
-          <select
-            name="methodology"
-            value={formData.methodology || ''}
-            onChange={handleInputChange}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
-          >
-            <option value="">Select methodology</option>
-            <option value="agile">Agile/Scrum</option>
-            <option value="waterfall">Waterfall</option>
-            <option value="kanban">Kanban</option>
-            <option value="hybrid">Hybrid</option>
-            <option value="none">No formal methodology</option>
-          </select>
-        </div>
-      </div>
-    </motion.div>
-  )
-
-  const renderOperationsForm = () => (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="space-y-6"
-    >
-      <div>
-        <label className="block text-sm font-medium mb-2">Current Processes *</label>
-        <textarea
-          name="currentProcesses"
-          value={formData.currentProcesses}
-          onChange={handleInputChange}
-          required
-          rows={4}
-          className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-green-200"
-          placeholder="Describe your current business processes and workflows..."
-        />
-      </div>
-
-      <div>
-        <label className="block text-sm font-medium mb-2">Operational Pain Points *</label>
-        <textarea
-          name="painPoints"
-          value={formData.painPoints}
-          onChange={handleInputChange}
-          required
-          rows={4}
-          className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-green-200"
-          placeholder="What operational challenges are you facing? (e.g., inefficiencies, bottlenecks, communication issues)"
-        />
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <label className="block text-sm font-medium mb-2">Team Size *</label>
-          <select
-            name="teamSize"
-            value={formData.teamSize}
-            onChange={handleInputChange}
-            required
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-green-200"
-          >
-            <option value="">Select team size</option>
-            <option value="1-10">1-10 employees</option>
-            <option value="11-50">11-50 employees</option>
-            <option value="51-200">51-200 employees</option>
-            <option value="201-500">201-500 employees</option>
-            <option value="500+">500+ employees</option>
-          </select>
-        </div>
-        
-        <div>
-          <label className="block text-sm font-medium mb-2">Department Focus</label>
-          <select
-            name="department"
-            value={formData.department || ''}
-            onChange={handleInputChange}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-green-200"
-          >
-            <option value="">Select department</option>
-            <option value="all">Entire Organization</option>
-            <option value="operations">Operations</option>
-            <option value="finance">Finance</option>
-            <option value="hr">Human Resources</option>
-            <option value="sales">Sales</option>
-            <option value="marketing">Marketing</option>
-            <option value="it">IT/Technology</option>
-          </select>
-        </div>
-      </div>
-
-      <div>
-        <label className="block text-sm font-medium mb-2">Expected Outcomes *</label>
-        <textarea
-          name="expectedOutcomes"
-          value={formData.expectedOutcomes}
-          onChange={handleInputChange}
-          required
-          rows={4}
-          className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-green-200"
-          placeholder="What specific improvements are you looking to achieve? (e.g., cost reduction, time savings, quality improvement)"
-        />
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <label className="block text-sm font-medium mb-2">Timeline *</label>
-          <select
-            name="timeline"
-            value={formData.timeline}
-            onChange={handleInputChange}
-            required
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-green-200"
-          >
-            <option value="">Select timeline</option>
-            <option value="immediate">Immediate (within 1 month)</option>
-            <option value="short-term">Short-term (1-3 months)</option>
-            <option value="medium-term">Medium-term (3-6 months)</option>
-            <option value="long-term">Long-term (6+ months)</option>
-          </select>
-        </div>
-        
-        <div>
-          <label className="block text-sm font-medium mb-2">Budget *</label>
-          <select
-            name="budget"
-            value={formData.budget}
-            onChange={handleInputChange}
-            required
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-green-200"
-          >
-            <option value="">Select budget range</option>
-            <option value="5k-10k">$5,000 - $10,000</option>
-            <option value="10k-25k">$10,000 - $25,000</option>
-            <option value="25k-50k">$25,000 - $50,000</option>
-            <option value="50k+">$50,000+</option>
-          </select>
-        </div>
-      </div>
-    </motion.div>
-  )
-
-  const renderApplicationForm = () => (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="space-y-6"
-    >
-      <div>
-        <label className="block text-sm font-medium mb-2">Project Type *</label>
-        <select
-          name="projectType"
-          value={formData.projectType}
-          onChange={handleInputChange}
-          required
-          className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
-        >
-          <option value="">Select project type</option>
-          <option value="personal">Personal Project</option>
-          <option value="startup">Startup MVP</option>
-          <option value="small-business">Small Business Application</option>
-          <option value="enterprise">Enterprise Application</option>
-          <option value="mobile-app">Mobile Application</option>
-          <option value="web-app">Web Application</option>
-          <option value="desktop-app">Desktop Application</option>
-        </select>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <label className="block text-sm font-medium mb-2">Target Platforms *</label>
-          <select
-            name="targetPlatforms"
-            value={formData.targetPlatforms}
-            onChange={handleInputChange}
-            required
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
-          >
-            <option value="">Select platforms</option>
-            <option value="web">Web Only</option>
-            <option value="ios">iOS Only</option>
-            <option value="android">Android Only</option>
-            <option value="ios-android">iOS & Android</option>
-            <option value="web-mobile">Web & Mobile</option>
-            <option value="desktop">Desktop</option>
-            <option value="all">All Platforms</option>
-          </select>
-        </div>
-        
-        <div>
-          <label className="block text-sm font-medium mb-2">Expected User Base</label>
-          <select
-            name="userBase"
-            value={formData.userBase}
-            onChange={handleInputChange}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
-          >
-            <option value="">Select user base</option>
-            <option value="personal">Personal Use</option>
-            <option value="small-team">Small Team (10-50)</option>
-            <option value="medium-team">Medium Team (50-200)</option>
-            <option value="large-team">Large Team (200-1000)</option>
-            <option value="enterprise">Enterprise (1000+)</option>
-            <option value="public">Public/Consumer</option>
-          </select>
-        </div>
-      </div>
-
-      <div>
-        <label className="block text-sm font-medium mb-2">Key Features *</label>
-        <textarea
-          name="features"
-          value={formData.features}
-          onChange={handleInputChange}
-          required
-          rows={4}
-          className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
-          placeholder="List the key features and functionality you need..."
-        />
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <label className="block text-sm font-medium mb-2">Current Technology Stack</label>
-          <textarea
-            name="currentStack"
-            value={formData.currentStack}
-            onChange={handleInputChange}
-            rows={3}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
-            placeholder="Existing technologies (if any)..."
-          />
-        </div>
-        
-        <div>
-          <label className="block text-sm font-medium mb-2">Preferred Technologies</label>
-          <textarea
-            name="targetStack"
-            value={formData.targetStack}
-            onChange={handleInputChange}
-            rows={3}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
-            placeholder="Technologies you prefer to use..."
-          />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <label className="block text-sm font-medium mb-2">Timeline *</label>
-          <select
-            name="timeline"
-            value={formData.timeline}
-            onChange={handleInputChange}
-            required
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
-          >
-            <option value="">Select timeline</option>
-            <option value="urgent">Urgent (2-4 weeks)</option>
-            <option value="fast">Fast (1-2 months)</option>
-            <option value="normal">Normal (3-6 months)</option>
-            <option value="extended">Extended (6+ months)</option>
-          </select>
-        </div>
-        
-        <div>
-          <label className="block text-sm font-medium mb-2">Budget *</label>
-          <select
-            name="budget"
-            value={formData.budget}
-            onChange={handleInputChange}
-            required
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
-          >
-            <option value="">Select budget range</option>
-            <option value="1k-5k">$1,000 - $5,000</option>
-            <option value="5k-15k">$5,000 - $15,000</option>
-            <option value="15k-50k">$15,000 - $50,000</option>
-            <option value="50k-100k">$50,000 - $100,000</option>
-            <option value="100k+">$100,000+</option>
-          </select>
-        </div>
-      </div>
-    </motion.div>
-  )
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-      {/* Hero Section */}
-      <section className="py-20 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
+    <div className="h-screen w-full bg-gray-100 flex flex-col overflow-hidden">
+      {/* Top Toolbar */}
+      <div className="h-14 bg-white border-b border-gray-200 flex items-center px-4 gap-2">
+        {tools.map((tool) => (
+          <button
+            key={tool.id}
+            onClick={() => {
+              setActiveTool(tool.id)
+              if (['cube', 'sphere', 'cylinder'].includes(tool.id)) {
+                createObject(tool.id)
+              }
+            }}
+            className={`w-10 h-10 flex items-center justify-center transition-colors ${
+              activeTool === tool.id 
+                ? 'bg-blue-500 text-white' 
+                : 'hover:bg-gray-100 text-gray-700'
+            }`}
+            title={tool.name}
           >
-            Consulting Services
-          </motion.h1>
-          
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl text-gray-600 dark:text-gray-300 mb-12"
-          >
-            Get expert guidance tailored to your specific needs. Choose your consulting type below.
-          </motion.p>
-        </div>
-      </section>
+            <span className="text-lg">{tool.icon}</span>
+          </button>
+        ))}
+        <div className="flex-1" />
+        <div className="text-sm text-gray-600 mr-4">16%</div>
+        <button className="px-4 py-2 bg-blue-500 text-white hover:bg-blue-600 transition-colors">
+          Share
+        </button>
+        <button className="px-4 py-2 bg-gray-800 text-white hover:bg-gray-900 transition-colors">
+          Export
+        </button>
+      </div>
 
-      {/* Consulting Type Selection */}
-      {!consultType && (
-        <section className="px-6 pb-20">
-          <div className="max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {consultingTypes.map((type, index) => (
-                <motion.div
-                  key={type.id}
-                  initial={{ opacity: 0, y: 50 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: index * 0.1 }}
-                  onClick={() => setConsultType(type.id)}
-                  className="glass-card p-8 cursor-pointer group hover:scale-105 transition-all"
-                >
-                  <div className="text-5xl mb-4">{type.icon}</div>
-                  <h3 className="text-2xl font-bold mb-3 group-hover:text-blue-600 transition-colors">
-                    {type.title}
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-300 mb-6">
-                    {type.description}
-                  </p>
-                  <div className="flex items-center text-blue-600 font-semibold">
-                    Get Started
-                    <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
+      <div className="flex-1 flex overflow-hidden">
+        {/* Left Sidebar */}
+        <div className="w-64 bg-white border-r border-gray-200 flex flex-col">
+          {/* Project Header */}
+          <div className="p-4 border-b border-gray-200">
+            <h2 className="font-semibold text-gray-900">ECE - Flat Wave</h2>
+          </div>
+
+          {/* Tabs */}
+          <div className="flex border-b border-gray-200">
+            <button
+              onClick={() => setActiveTab('objects')}
+              className={`flex-1 py-2 text-sm font-medium transition-colors ${
+                activeTab === 'objects'
+                  ? 'text-blue-600 border-b-2 border-blue-600'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              Objects
+            </button>
+            <button
+              onClick={() => setActiveTab('assets')}
+              className={`flex-1 py-2 text-sm font-medium transition-colors ${
+                activeTab === 'assets'
+                  ? 'text-blue-600 border-b-2 border-blue-600'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              Assets
+            </button>
+          </div>
+
+          {/* Objects Panel */}
+          {activeTab === 'objects' && (
+            <div className="flex-1 flex flex-col">
+              {/* Scene Dropdown */}
+              <div className="p-3 border-b border-gray-200">
+                <select className="w-full px-3 py-1 text-sm border border-gray-300">
+                  <option>Scene 1</option>
+                </select>
+              </div>
+
+              {/* Search */}
+              <div className="p-3 border-b border-gray-200">
+                <input
+                  type="text"
+                  placeholder="Search objects..."
+                  className="w-full px-3 py-1 text-sm border border-gray-300"
+                />
+              </div>
+
+              {/* Objects List */}
+              <div className="flex-1 overflow-y-auto p-3">
+                {sceneObjects.map((obj) => (
+                  <div
+                    key={obj.id}
+                    onClick={() => setSelectedObject(obj.id)}
+                    className={`flex items-center justify-between p-2 cursor-pointer mb-1 ${
+                      selectedObject === obj.id
+                        ? 'bg-blue-100 text-blue-700'
+                        : 'hover:bg-gray-100'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={obj.visible}
+                        onChange={(e) => {
+                          e.stopPropagation()
+                          setSceneObjects(prev =>
+                            prev.map(o => o.id === obj.id ? { ...o, visible: e.target.checked } : o)
+                          )
+                        }}
+                        className="w-4 h-4"
+                      />
+                      <span className="text-sm">{obj.name}</span>
+                    </div>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        setSceneObjects(prev =>
+                          prev.map(o => o.id === obj.id ? { ...o, locked: !o.locked } : o)
+                        )
+                      }}
+                      className="text-gray-400 hover:text-gray-600"
+                    >
+                      {obj.locked ? '🔒' : '🔓'}
+                    </button>
                   </div>
-                </motion.div>
-              ))}
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Bottom Actions */}
+          <div className="p-3 border-t border-gray-200 space-y-2">
+            <button className="w-full py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors">
+              Templates
+            </button>
+            <button className="w-full py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors">
+              Import
+            </button>
+            <button className="w-full py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors">
+              Help & Feedback
+            </button>
+          </div>
+        </div>
+
+        {/* Main Canvas */}
+        <div className="flex-1 relative bg-gray-50">
+          <div ref={mountRef} className="w-full h-full" />
+          
+          {/* View Controls */}
+          <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white shadow-lg p-2 flex gap-2">
+            <button
+              onClick={() => setViewportMode('perspective')}
+              className={`px-3 py-1 text-sm ${
+                viewportMode === 'perspective' ? 'bg-blue-500 text-white' : 'hover:bg-gray-100'
+              }`}
+            >
+              Perspective
+            </button>
+            <button
+              onClick={() => setViewportMode('orthographic')}
+              className={`px-3 py-1 text-sm ${
+                viewportMode === 'orthographic' ? 'bg-blue-500 text-white' : 'hover:bg-gray-100'
+              }`}
+            >
+              Orthographic
+            </button>
+          </div>
+
+          {/* Axis Widget */}
+          <div className="absolute bottom-4 right-4 w-16 h-16 bg-white shadow-lg flex items-center justify-center">
+            <div className="relative w-12 h-12">
+              <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-red-500" />
+              <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-green-500" />
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 border border-blue-500" />
             </div>
           </div>
-        </section>
-      )}
+        </div>
 
-      {/* Consultation Form */}
-      {consultType && (
-        <section className="px-6 pb-20">
-          <div className="max-w-4xl mx-auto">
-            <button
-              onClick={() => setConsultType('')}
-              className="mb-6 flex items-center text-blue-600 hover:text-blue-700 transition-colors"
-            >
-              <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-              Back to consulting types
-            </button>
+        {/* Right Sidebar */}
+        <div className="w-64 bg-white border-l border-gray-200 flex flex-col">
+          <div className="flex-1 overflow-y-auto">
+            {/* Viewport Settings */}
+            <div className="p-4 border-b border-gray-200">
+              <h3 className="font-medium text-sm mb-3">Viewport</h3>
+              <select className="w-full px-3 py-1 text-sm border border-gray-300 mb-3">
+                <option>Personal Camera</option>
+              </select>
+            </div>
 
-            <form onSubmit={handleSubmit}>
-              {/* Contact Information */}
-              <div className="glass-card p-8 mb-8">
-                <h2 className="text-2xl font-bold mb-6">Contact Information</h2>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium mb-2">Full Name *</label>
+            {/* Frame Settings */}
+            <div className="p-4 border-b border-gray-200">
+              <h3 className="font-medium text-sm mb-3">Frame</h3>
+              <div className="space-y-3">
+                <div>
+                  <label className="text-xs text-gray-600">Size</label>
+                  <select className="w-full px-3 py-1 text-sm border border-gray-300">
+                    <option>Responsive</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="text-xs text-gray-600">Auto Zoom</label>
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => setAutoZoom(true)}
+                      className={`flex-1 py-1 text-xs ${
+                        autoZoom ? 'bg-blue-500 text-white' : 'border border-gray-300'
+                      }`}
+                    >
+                      Yes
+                    </button>
+                    <button
+                      onClick={() => setAutoZoom(false)}
+                      className={`flex-1 py-1 text-xs ${
+                        !autoZoom ? 'bg-blue-500 text-white' : 'border border-gray-300'
+                      }`}
+                    >
+                      No
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <label className="text-xs text-gray-600">Screen UI</label>
+                  <select className="w-full px-3 py-1 text-sm border border-gray-300">
+                    <option>None</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            {/* Scene Settings */}
+            <div className="p-4 border-b border-gray-200">
+              <h3 className="font-medium text-sm mb-3">Scene</h3>
+              <div className="space-y-3">
+                <div>
+                  <label className="text-xs text-gray-600">BG Color</label>
+                  <div className="flex gap-2">
+                    <input
+                      type="color"
+                      value={bgColor}
+                      onChange={(e) => setBgColor(e.target.value)}
+                      className="w-8 h-8 border border-gray-300"
+                    />
                     <input
                       type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      required
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-                      placeholder="John Doe"
-                    />
-                  </div>
-                  
-                  <div>
-                    <label className="block text-sm font-medium mb-2">Email Address *</label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      required
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-                      placeholder="john@example.com"
-                    />
-                  </div>
-                  
-                  <div>
-                    <label className="block text-sm font-medium mb-2">Phone Number</label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-                      placeholder="+1 (555) 123-4567"
-                    />
-                  </div>
-                  
-                  <div>
-                    <label className="block text-sm font-medium mb-2">Company Name</label>
-                    <input
-                      type="text"
-                      name="company"
-                      value={formData.company}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-                      placeholder="Acme Corporation"
-                    />
-                  </div>
-                  
-                  <div className="md:col-span-2">
-                    <label className="block text-sm font-medium mb-2">Your Role</label>
-                    <input
-                      type="text"
-                      name="role"
-                      value={formData.role}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-                      placeholder="e.g., CEO, CTO, Project Manager"
+                      value={bgColor}
+                      onChange={(e) => setBgColor(e.target.value)}
+                      className="flex-1 px-2 py-1 text-sm border border-gray-300"
                     />
                   </div>
                 </div>
+                <div>
+                  <label className="text-xs text-gray-600">Play Camera</label>
+                  <select className="w-full px-3 py-1 text-sm border border-gray-300">
+                    <option>Camera</option>
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <label className="flex items-center gap-2 text-sm">
+                    <input
+                      type="checkbox"
+                      checked={lightEnabled}
+                      onChange={(e) => setLightEnabled(e.target.checked)}
+                      className="w-4 h-4"
+                    />
+                    Light
+                  </label>
+                  <label className="flex items-center gap-2 text-sm">
+                    <input
+                      type="checkbox"
+                      checked={simulationEnabled}
+                      onChange={(e) => setSimulationEnabled(e.target.checked)}
+                      className="w-4 h-4"
+                    />
+                    Simulation
+                  </label>
+                  <label className="flex items-center gap-2 text-sm">
+                    <input
+                      type="checkbox"
+                      checked={effectsEnabled}
+                      onChange={(e) => setEffectsEnabled(e.target.checked)}
+                      className="w-4 h-4"
+                    />
+                    Effects
+                  </label>
+                  <label className="flex items-center gap-2 text-sm">
+                    <input
+                      type="checkbox"
+                      checked={fogEnabled}
+                      onChange={(e) => setFogEnabled(e.target.checked)}
+                      className="w-4 h-4"
+                    />
+                    Fog
+                  </label>
+                  <label className="flex items-center gap-2 text-sm">
+                    <input
+                      type="checkbox"
+                      checked={ambientShadows}
+                      onChange={(e) => setAmbientShadows(e.target.checked)}
+                      className="w-4 h-4"
+                    />
+                    Ambient Shadows
+                  </label>
+                </div>
               </div>
+            </div>
 
-              {/* Specific Form Based on Consultation Type */}
-              <div className="glass-card p-8 mb-8">
-                <h2 className="text-2xl font-bold mb-6">
-                  {consultingTypes.find(t => t.id === consultType)?.title} Details
-                </h2>
-                
-                {consultType === 'business' && renderBusinessForm()}
-                {consultType === 'development' && renderDevelopmentForm()}
-                {consultType === 'operations' && renderOperationsForm()}
-                {consultType === 'application' && renderApplicationForm()}
+            {/* Global Settings */}
+            <div className="p-4 border-b border-gray-200">
+              <h3 className="font-medium text-sm mb-3">Global</h3>
+              <div className="space-y-3">
+                <div>
+                  <label className="text-xs text-gray-600">Grid Plane</label>
+                  <select 
+                    value={gridPlane}
+                    onChange={(e) => setGridPlane(e.target.value as any)}
+                    className="w-full px-3 py-1 text-sm border border-gray-300 rounded"
+                  >
+                    <option value="floor">Floor (XZ)</option>
+                    <option value="wall">Wall (YZ)</option>
+                    <option value="off">Off</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="text-xs text-gray-600">Snapping</label>
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => setSnapping('object')}
+                      className={`flex-1 py-1 text-xs ${
+                        snapping === 'object' ? 'bg-blue-500 text-white' : 'border border-gray-300'
+                      }`}
+                    >
+                      Object
+                    </button>
+                    <button
+                      onClick={() => setSnapping('grid')}
+                      className={`flex-1 py-1 text-xs ${
+                        snapping === 'grid' ? 'bg-blue-500 text-white' : 'border border-gray-300'
+                      }`}
+                    >
+                      Grid
+                    </button>
+                    <button
+                      onClick={() => setSnapping('off')}
+                      className={`flex-1 py-1 text-xs ${
+                        snapping === 'off' ? 'bg-blue-500 text-white' : 'border border-gray-300'
+                      }`}
+                    >
+                      Off
+                    </button>
+                  </div>
+                </div>
               </div>
-
-              {/* Submit Button */}
-              <div className="text-center">
-                <button
-                  type="submit"
-                  className="px-8 py-4 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-all transform hover:scale-105"
-                >
-                  Submit Consultation Request
-                </button>
-              </div>
-            </form>
+            </div>
           </div>
-        </section>
-      )}
+
+          {/* Variables & Data */}
+          <div className="p-3 border-t border-gray-200">
+            <button className="w-full py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors">
+              Variables & Data
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }
 
-export default ConsultPage
+export default Builder3D

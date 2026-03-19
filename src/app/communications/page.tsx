@@ -19,58 +19,7 @@ export default function CommunicationsHub() {
   const [selectedMessage, setSelectedMessage] = useState<Message | null>(null)
   const [searchQuery, setSearchQuery] = useState('')
 
-  const mockMessages: Message[] = [
-    {
-      id: '1',
-      type: 'email',
-      sender: 'john.doe@example.com',
-      subject: 'Question about consulting services',
-      content: 'I would like to inquire about your business consulting services and pricing.',
-      timestamp: new Date(Date.now() - 1000 * 60 * 30),
-      status: 'unread',
-      priority: 'medium'
-    },
-    {
-      id: '2',
-      type: 'chat',
-      sender: 'Sarah Johnson',
-      subject: 'Live Chat Support',
-      content: 'Hi! I need help with placing an order for your premium package.',
-      timestamp: new Date(Date.now() - 1000 * 60 * 15),
-      status: 'unread',
-      priority: 'high'
-    },
-    {
-      id: '3',
-      type: 'order',
-      sender: 'Mike Wilson',
-      subject: 'New Order #12345',
-      content: 'Customer placed an order for Business Consulting Package',
-      timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2),
-      status: 'pending',
-      priority: 'high'
-    },
-    {
-      id: '4',
-      type: 'revision',
-      sender: 'Emily Chen',
-      subject: 'Revision Request for Project #789',
-      content: 'Client requested revisions to the marketing strategy deliverable.',
-      timestamp: new Date(Date.now() - 1000 * 60 * 60 * 4),
-      status: 'read',
-      priority: 'medium'
-    },
-    {
-      id: '5',
-      type: 'return',
-      sender: 'David Brown',
-      subject: 'Return Request for Order #67890',
-      content: 'Customer wants to return the digital marketing package.',
-      timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24),
-      status: 'pending',
-      priority: 'low'
-    }
-  ]
+  const mockMessages: Message[] = []
 
   const filteredMessages = mockMessages.filter(message => {
     const matchesTab = activeTab === 'all' || 

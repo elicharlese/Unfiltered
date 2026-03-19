@@ -5,33 +5,30 @@ import Link from 'next/link'
 const Footer = () => {
   const quickLinks = [
     { name: 'Home', href: '/' },
+    { name: 'Solutions', href: '/solutions' },
     { name: 'Services', href: '/services' },
     { name: 'Portfolio', href: '/portfolio' },
-    { name: 'Investments', href: '/investments' },
-    { name: 'Kanban', href: '/kanban' },
-    { name: 'Book', href: '/book' },
-    { name: 'Consult', href: '/consult' },
-    { name: 'Data', href: '/data' },
-    { name: 'App', href: '/app' },
-    { name: 'GIS', href: '/gis' },
   ]
 
-  const services = [
-    { name: 'Website Development', href: '/services' },
-    { name: 'Business Consulting', href: '/services' },
-    { name: 'Operations Management', href: '/services' },
-    { name: 'Data Analysis', href: '/data' },
-    { name: 'GIS Services', href: '/gis' },
-    { name: 'Portfolio', href: '/portfolio' },
-    { name: 'Investment Opportunities', href: '/investments' },
-    { name: 'Pipeline Management', href: '/kanban' },
+  const tools = [
+    { name: 'App Development', href: '/app' },
+    { name: 'Dashboard Analytics', href: '/dashboard' },
+    { name: 'GIS Mapping', href: '/gis' },
+    { name: 'Data Analytics', href: '/data' },
+  ]
+
+  const management = [
+    { name: 'Project Kanban', href: '/kanban' },
+    { name: 'Order Management', href: '/orders' },
+    { name: 'Investments', href: '/investments' },
+    { name: 'Consulting', href: '/consult' },
   ]
 
   const resources = [
-    { name: 'Blog', href: '#' },
-    { name: 'Case Studies', href: '#' },
-    { name: 'Documentation', href: '#' },
-    { name: 'Support', href: '#' },
+    { name: 'Documentation', href: '/docs' },
+    { name: 'Support Center', href: '/support' },
+    { name: 'Book Services', href: '/book' },
+    { name: 'Communications', href: '/communications' },
   ]
 
   const socials = [
@@ -44,11 +41,11 @@ const Footer = () => {
   return (
     <footer className="bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-black">
       <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
           {/* Company Info */}
           <div className="space-y-4">
             <h3 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Pure Consulting
+              Unfiltered Consulting
             </h3>
             <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
               Transforming businesses through innovative digital solutions. We help you build, grow, and operate with excellence.
@@ -58,7 +55,7 @@ const Footer = () => {
                 <a
                   key={social.name}
                   href="#"
-                  className="w-10 h-10 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                  className="w-10 h-10 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
                   {social.icon === 'linkedin' && (
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -88,7 +85,7 @@ const Footer = () => {
           {/* Quick Links */}
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-wider text-gray-900 dark:text-white mb-4">
-              Quick Links
+              Navigation
             </h4>
             <ul className="space-y-2">
               {quickLinks.map((link) => (
@@ -104,19 +101,38 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Services */}
+          {/* Tools */}
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-wider text-gray-900 dark:text-white mb-4">
-              Services
+              Tools
             </h4>
             <ul className="space-y-2">
-              {services.map((service) => (
-                <li key={service.name}>
+              {tools.map((tool) => (
+                <li key={tool.name}>
                   <Link
-                    href={service.href}
+                    href={tool.href}
                     className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 text-sm transition-colors"
                   >
-                    {service.name}
+                    {tool.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Management */}
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-gray-900 dark:text-white mb-4">
+              Management
+            </h4>
+            <ul className="space-y-2">
+              {management.map((item) => (
+                <li key={item.name}>
+                  <Link
+                    href={item.href}
+                    className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 text-sm transition-colors"
+                  >
+                    {item.name}
                   </Link>
                 </li>
               ))}
@@ -146,7 +162,7 @@ const Footer = () => {
         {/* Bottom Section */}
         <div className="mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
           <div className="text-sm text-gray-600 dark:text-gray-400 mb-4 md:mb-0">
-            &copy; {new Date().getFullYear()} Pure Consulting. All rights reserved.
+            &copy; {new Date().getFullYear()} Unfiltered Consulting. All rights reserved.
           </div>
           <div className="flex space-x-6 text-sm">
             <Link

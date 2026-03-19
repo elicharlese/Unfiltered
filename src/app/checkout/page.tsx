@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 
-export default function Checkout() {
+function CheckoutContent() {
   const searchParams = useSearchParams()
   const [email, setEmail] = useState('')
   const [packageName, setPackageName] = useState('')
@@ -28,6 +28,8 @@ export default function Checkout() {
     setTimeout(() => {
       setIsComplete(true)
       setIsProcessing(false)
+      // Redirect to order confirmation page
+      window.location.href = `/orders/confirmation?package=${encodeURIComponent(packageName)}&email=${encodeURIComponent(email)}`
     }, 3000)
   }
 
@@ -187,27 +189,14 @@ export default function Checkout() {
             </div>
             
             <div className="space-y-4">
-              <Button
-                onClick={handlePayment}
-                disabled={isProcessing || !email}
-                buttonSize="lg"
-                className="w-full"
-              >
-                {isProcessing ? (
-                  <span className="flex items-center justify-center">
-                    <svg className="animate-spin h-5 w-5 mr-3" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                    </svg>
-                    Processing...
-                  </span>
-                ) : (
-                  `Pay $997`
-                )}
-              </Button>
+              <Link href="/checkout/billing">
+                <Button buttonSize="lg" className="w-full">
+                  Proceed to Checkout
+                </Button>
+              </Link>
               
               <div className="text-center text-sm text-gray-600 dark:text-gray-400">
-                <p>By completing this purchase, you agree to our Terms of Service and Privacy Policy.</p>
+                <p>By proceeding, you agree to our Terms of Service and Privacy Policy.</p>
                 <p className="mt-2">30-day money-back guarantee.</p>
               </div>
             </div>
@@ -216,5 +205,20 @@ export default function Checkout() {
         </motion.div>
       </div>
     </div>
+  )
+}
+
+export default function Checkout() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-gray-600 dark:text-gray-300">Loading checkout...</p>
+        </div>
+      </div>
+    }>
+      <CheckoutContent />
+    </Suspense>
   )
 }

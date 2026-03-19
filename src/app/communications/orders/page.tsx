@@ -23,59 +23,7 @@ export default function OrderManagement() {
   const [activeTab, setActiveTab] = useState<'all' | 'orders' | 'revisions' | 'returns'>('all')
   const [searchQuery, setSearchQuery] = useState('')
 
-  const mockRequests: OrderRequest[] = [
-    {
-      id: 'ORD-001',
-      type: 'order',
-      customerName: 'John Doe',
-      customerEmail: 'john@example.com',
-      status: 'pending',
-      priority: 'high',
-      amount: 2999,
-      description: 'Business Consulting Package - Premium tier with 6 months support',
-      createdAt: new Date(Date.now() - 1000 * 60 * 30),
-      updatedAt: new Date(Date.now() - 1000 * 60 * 30),
-      items: ['Business Strategy Consultation', 'Market Analysis', 'Growth Planning']
-    },
-    {
-      id: 'REV-001',
-      type: 'revision',
-      customerName: 'Sarah Johnson',
-      customerEmail: 'sarah@example.com',
-      status: 'processing',
-      priority: 'medium',
-      description: 'Revision requested for marketing strategy deliverable',
-      reason: 'Client wants to focus more on digital channels',
-      createdAt: new Date(Date.now() - 1000 * 60 * 60 * 2),
-      updatedAt: new Date(Date.now() - 1000 * 60 * 60)
-    },
-    {
-      id: 'RET-001',
-      type: 'return',
-      customerName: 'Mike Wilson',
-      customerEmail: 'mike@example.com',
-      status: 'pending',
-      priority: 'low',
-      amount: 999,
-      description: 'Return request for Basic Marketing Package',
-      reason: 'Services not meeting expectations',
-      createdAt: new Date(Date.now() - 1000 * 60 * 60 * 4),
-      updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 4)
-    },
-    {
-      id: 'ORD-002',
-      type: 'order',
-      customerName: 'Emily Chen',
-      customerEmail: 'emily@example.com',
-      status: 'completed',
-      priority: 'medium',
-      amount: 1999,
-      description: 'Professional Consulting Package with custom modules',
-      createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24),
-      updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 12),
-      items: ['Operational Efficiency Audit', 'Team Training', 'Process Optimization']
-    }
-  ]
+  const mockRequests: OrderRequest[] = []
 
   const filteredRequests = mockRequests.filter(request => {
     const matchesTab = activeTab === 'all' || 

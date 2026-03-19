@@ -33,7 +33,7 @@ export default function Home() {
 
   const testimonials = [
     {
-      quote: 'Pure Consulting transformed our digital presence and increased our revenue by 300%.',
+      quote: 'Unfiltered Consulting transformed our digital presence and increased our revenue by 300%.',
       author: 'Sarah Johnson',
       company: 'TechStart Inc.',
     },
@@ -80,44 +80,104 @@ export default function Home() {
           className="absolute inset-0 opacity-10"
           style={{ y: heroY }}
         >
-          <div className="absolute top-20 left-10 w-64 h-64 bg-blue-500 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-500 rounded-full blur-3xl"></div>
+          <div className="absolute top-20 left-10 w-64 h-64 bg-blue-500 blur-3xl"></div>
+          <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-500 blur-3xl"></div>
         </motion.div>
         
         <div className="relative z-10 max-w-7xl mx-auto px-6 py-24">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ 
+              duration: 1.2, 
+              ease: [0.6, 0.05, -0.01, 0.9]
+            }}
             className="text-center max-w-4xl mx-auto"
           >
-            <h1 className="text-5xl md:text-7xl font-bold mb-8 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Pure Consultive
-            </h1>
-            <h2 className="text-2xl md:text-3xl font-light mb-8 text-gray-700 dark:text-gray-200">
+            <motion.h1 
+              className="text-6xl md:text-8xl lg:text-9xl font-bold mb-8 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
+              initial={{ opacity: 0, y: 50, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ 
+                duration: 1.5,
+                delay: 0.2,
+                ease: [0.6, 0.05, -0.01, 0.9]
+              }}
+            >
+              UNFILTERED
+            </motion.h1>
+            <motion.h1 
+              className="text-6xl md:text-8xl lg:text-9xl font-bold mb-8 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent"
+              initial={{ opacity: 0, y: 50, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ 
+                duration: 1.5,
+                delay: 0.4,
+                ease: [0.6, 0.05, -0.01, 0.9]
+              }}
+            >
+              CONSULTING
+            </motion.h1>
+            <motion.h2 
+              className="text-2xl md:text-3xl font-light mb-8 text-gray-700 dark:text-gray-200"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ 
+                duration: 1,
+                delay: 0.8,
+                ease: [0.6, 0.05, -0.01, 0.9]
+              }}
+            >
               Your Business. Structured. Scaled. Simplified.
-            </h2>
-            <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-12 leading-relaxed max-w-3xl mx-auto">
+            </motion.h2>
+            <motion.p 
+              className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-12 leading-relaxed max-w-3xl mx-auto"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ 
+                duration: 1,
+                delay: 1.0,
+                ease: [0.6, 0.05, -0.01, 0.9]
+              }}
+            >
               You don't need more tools.<br/>
               You need clarity, structure, and execution that actually compounds.
-            </p>
-            <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 mb-12 leading-relaxed max-w-2xl mx-auto">
-              Pure Consultive is a <strong>business operating layer</strong>—designed to connect strategy, systems, and growth into one cohesive flow. We don't just advise. We <strong>architect how your business runs.</strong>
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            </motion.p>
+            <motion.p 
+              className="text-lg md:text-xl text-gray-600 dark:text-gray-300 mb-12 leading-relaxed max-w-2xl mx-auto"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ 
+                duration: 1,
+                delay: 1.2,
+                ease: [0.6, 0.05, -0.01, 0.9]
+              }}
+            >
+              Unfiltered Consulting is a <strong>business operating layer</strong>—designed to connect strategy, systems, and growth into one cohesive flow. We don't just advise. We <strong>architect how your business runs.</strong>
+            </motion.p>
+            <motion.div 
+              className="flex flex-col sm:flex-row gap-4 justify-center"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ 
+                duration: 1,
+                delay: 1.4,
+                ease: [0.6, 0.05, -0.01, 0.9]
+              }}
+            >
               <Link
                 href="/questionnaire"
-                className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold hover:shadow-xl hover:shadow-blue-500/30 transition-all transform hover:-translate-y-0.5 outline-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold hover:shadow-xl hover:shadow-blue-500/30 transition-all transform hover:-translate-y-0.5 outline-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
               >
                 Build Your Business Operating System
               </Link>
               <Link
                 href="/services"
-                className="px-8 py-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full font-semibold border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 transition-all outline-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                className="px-8 py-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white font-semibold border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 transition-all outline-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
               >
                 View Services
               </Link>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>
@@ -164,7 +224,7 @@ export default function Home() {
             >
               <div className="space-y-6">
                 <div className="flex items-start">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">
+                  <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">
                     ✓
                   </div>
                   <div>
@@ -178,7 +238,7 @@ export default function Home() {
                 </div>
                 
                 <div className="flex items-start">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">
+                  <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">
                     ✓
                   </div>
                   <div>
@@ -192,7 +252,7 @@ export default function Home() {
                 </div>
                 
                 <div className="flex items-start">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">
+                  <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">
                     ✓
                   </div>
                   <div>
@@ -206,7 +266,7 @@ export default function Home() {
                 </div>
                 
                 <div className="flex items-start">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">
+                  <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">
                     ✓
                   </div>
                   <div>
@@ -269,7 +329,7 @@ export default function Home() {
               transition={{ delay: 0.1 }}
               className="glass-card p-8"
             >
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-2xl mb-6">
+              <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-2xl mb-6">
                 🏗️
               </div>
               <h3 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">
@@ -287,7 +347,7 @@ export default function Home() {
               transition={{ delay: 0.2 }}
               className="glass-card p-8"
             >
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white text-2xl mb-6">
+              <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white text-2xl mb-6">
                 ⚡
               </div>
               <h3 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">
@@ -305,7 +365,7 @@ export default function Home() {
               transition={{ delay: 0.3 }}
               className="glass-card p-8"
             >
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white text-2xl mb-6">
+              <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white text-2xl mb-6">
                 📈
               </div>
               <h3 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">
@@ -323,7 +383,7 @@ export default function Home() {
               transition={{ delay: 0.4 }}
               className="glass-card p-8"
             >
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white text-2xl mb-6">
+              <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white text-2xl mb-6">
                 📊
               </div>
               <h3 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">
@@ -341,7 +401,7 @@ export default function Home() {
               transition={{ delay: 0.5 }}
               className="glass-card p-8"
             >
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center text-white text-2xl mb-6">
+              <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center text-white text-2xl mb-6">
                 💡
               </div>
               <h3 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">
@@ -392,7 +452,7 @@ export default function Home() {
               transition={{ delay: 0.1 }}
               className="text-center"
             >
-              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6">
+              <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6">
                 1
               </div>
               <h3 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">
@@ -410,7 +470,7 @@ export default function Home() {
               transition={{ delay: 0.2 }}
               className="text-center"
             >
-              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6">
+              <div className="w-20 h-20 bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6">
                 2
               </div>
               <h3 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">
@@ -428,7 +488,7 @@ export default function Home() {
               transition={{ delay: 0.3 }}
               className="text-center"
             >
-              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6">
+              <div className="w-20 h-20 bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6">
                 3
               </div>
               <h3 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">
@@ -479,7 +539,7 @@ export default function Home() {
               transition={{ delay: 0.1 }}
               className="glass-card p-8 text-center"
             >
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-2xl mb-6 mx-auto">
+              <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-2xl mb-6 mx-auto">
                 🚀
               </div>
               <h3 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">
@@ -497,7 +557,7 @@ export default function Home() {
               transition={{ delay: 0.2 }}
               className="glass-card p-8 text-center"
             >
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white text-2xl mb-6 mx-auto">
+              <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white text-2xl mb-6 mx-auto">
                 ⚡
               </div>
               <h3 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">
@@ -515,7 +575,7 @@ export default function Home() {
               transition={{ delay: 0.3 }}
               className="glass-card p-8 text-center"
             >
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white text-2xl mb-6 mx-auto">
+              <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white text-2xl mb-6 mx-auto">
                 👥
               </div>
               <h3 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">
@@ -533,7 +593,7 @@ export default function Home() {
               transition={{ delay: 0.4 }}
               className="glass-card p-8 text-center"
             >
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white text-2xl mb-6 mx-auto">
+              <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white text-2xl mb-6 mx-auto">
                 🎯
               </div>
               <h3 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">
@@ -584,7 +644,7 @@ export default function Home() {
             >
               <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
                 <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-                  Pure Consulting Communications Hub
+                  Unfiltered Consulting Communications Hub
                 </h1>
                 <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
                   Manage emails, direct messages, chatbot conversations, and customer orders all in one place.
@@ -592,13 +652,13 @@ export default function Home() {
                 <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
                   <Link
                     href="/communications"
-                    className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
+                    className="flex h-12 w-full items-center justify-center gap-2 bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
                   >
                     Open Communications Hub
                   </Link>
                   <Link
                     href="/communications/email"
-                    className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
+                    className="flex h-12 w-full items-center justify-center border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
                   >
                     Email Client
                   </Link>
@@ -611,7 +671,7 @@ export default function Home() {
               
               <div className="space-y-6">
                 <div className="flex items-start">
-                  <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-sm font-bold mr-4 flex-shrink-0 mt-1">
+                  <div className="w-8 h-8 bg-blue-600 flex items-center justify-center text-white text-sm font-bold mr-4 flex-shrink-0 mt-1">
                     ✓
                   </div>
                   <div>
@@ -622,7 +682,7 @@ export default function Home() {
                 </div>
                 
                 <div className="flex items-start">
-                  <div className="w-8 h-8 rounded-full bg-purple-600 flex items-center justify-center text-white text-sm font-bold mr-4 flex-shrink-0 mt-1">
+                  <div className="w-8 h-8 bg-purple-600 flex items-center justify-center text-white text-sm font-bold mr-4 flex-shrink-0 mt-1">
                     ✓
                   </div>
                   <div>
@@ -633,7 +693,7 @@ export default function Home() {
                 </div>
                 
                 <div className="flex items-start">
-                  <div className="w-8 h-8 rounded-full bg-green-600 flex items-center justify-center text-white text-sm font-bold mr-4 flex-shrink-0 mt-1">
+                  <div className="w-8 h-8 bg-green-600 flex items-center justify-center text-white text-sm font-bold mr-4 flex-shrink-0 mt-1">
                     ✓
                   </div>
                   <div>
@@ -654,8 +714,8 @@ export default function Home() {
               <p className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
                 This is consulting stripped down to what actually matters.
               </p>
-              <div className="w-24 h-24 rounded-full bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white text-4xl font-bold mx-auto">
-                PC
+              <div className="w-24 h-24 bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white text-4xl font-bold mx-auto">
+                UC
               </div>
             </motion.div>
           </div>
@@ -665,8 +725,8 @@ export default function Home() {
       {/* CTA Section */}
       <section className="py-24 pb-32 relative overflow-hidden bg-gradient-to-br from-blue-600 to-purple-600">
         <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+          <div className="absolute top-0 left-0 w-96 h-96 bg-white blur-3xl"></div>
+          <div className="absolute bottom-0 right-0 w-96 h-96 bg-white blur-3xl"></div>
         </div>
         
         <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
@@ -688,20 +748,20 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
               <Link
                 href="/book"
-                className="px-8 py-4 bg-white text-blue-600 rounded-full font-semibold hover:shadow-xl hover:shadow-white/30 transition-all transform hover:-translate-y-0.5 outline-none focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-600"
+                className="px-8 py-4 bg-white text-blue-600 font-semibold hover:shadow-xl hover:shadow-white/30 transition-all transform hover:-translate-y-0.5 outline-none focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-600"
               >
                 Book a Consultation
               </Link>
               <Link
                 href="/services"
-                className="px-8 py-4 bg-transparent text-white rounded-full font-semibold border-2 border-white hover:bg-white hover:text-blue-600 transition-all outline-none focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-transparent"
+                className="px-8 py-4 bg-transparent text-white font-semibold border-2 border-white hover:bg-white hover:text-blue-600 transition-all outline-none focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-transparent"
               >
                 View Case Studies
               </Link>
             </div>
             
             {/* Download One-Pager */}
-            <div className="p-6 max-w-md mx-auto bg-white/10 backdrop-blur-md rounded-2xl">
+            <div className="p-6 max-w-md mx-auto bg-white/10 backdrop-blur-md">
               <h3 className="text-xl font-semibold mb-4 text-white">Download Our One-Pager</h3>
               <p className="text-blue-100 mb-4">
                 Get a complete overview of our services and approach in a single document.
@@ -709,7 +769,7 @@ export default function Home() {
               <a
                 href="/pure-consulting-one-pager.pdf"
                 download
-                className="inline-flex items-center px-6 py-3 bg-white text-blue-600 rounded-full font-semibold hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center px-6 py-3 bg-white text-blue-600 font-semibold hover:bg-gray-100 transition-colors"
               >
                 <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />

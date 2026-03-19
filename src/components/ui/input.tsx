@@ -5,18 +5,19 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const inputVariants = cva(
-  'flex w-full rounded-full border border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-black/50 px-4 py-3 text-sm transition-all duration-300 file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-gray-500 dark:placeholder:text-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50',
+  'flex w-full border border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-black/50 px-3 py-2 text-sm transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-gray-500 dark:placeholder:text-gray-400 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50',
   {
     variants: {
       variant: {
         default: 'backdrop-blur-md',
         glass: 'glass-card backdrop-blur-lg',
         minimal: 'bg-transparent border-0 focus-visible:ring-1',
+        fresnel: 'fresnel-border backdrop-blur-md',
       },
       size: {
-        default: 'h-10',
-        sm: 'h-9 px-3',
-        lg: 'h-12 px-6',
+        default: 'h-8',
+        sm: 'h-7 px-2',
+        lg: 'h-10 px-4',
       },
     },
     defaultVariants: {

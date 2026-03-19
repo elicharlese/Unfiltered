@@ -1,7 +1,7 @@
-# Pure Consulting Portfolio Website - Implementation Summary
+# Unfiltered Consulting Portfolio Website - Implementation Summary
 
 ## Overview
-A comprehensive portfolio website for Pure Consulting offering website/application building, business development, and operations consulting services. The site features modern glassmorphic design, smooth animations, and a complete service booking flow.
+A comprehensive portfolio website for Unfiltered Consulting offering website/application building, business development, and operations consulting services. The site features modern glassmorphic design, smooth animations, and a complete service booking flow.
 
 ## ✅ Completed Features
 

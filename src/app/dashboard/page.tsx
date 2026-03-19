@@ -11,36 +11,14 @@ export default function Dashboard() {
   const [activeTab, setActiveTab] = useState('overview')
 
   const mockUser = {
-    name: 'John Doe',
-    email: 'john@example.com',
-    package: 'Small Team Operating System',
-    purchaseDate: '2024-03-19',
-    status: 'active'
+    name: 'Guest User',
+    email: 'guest@user.com',
+    package: 'No active package',
+    purchaseDate: 'N/A',
+    status: 'inactive'
   }
 
-  const mockSystems = [
-    {
-      id: 1,
-      name: 'Team Communication Hub',
-      status: 'active',
-      description: 'Centralized communication platform for team collaboration',
-      progress: 85
-    },
-    {
-      id: 2,
-      name: 'Project Management System',
-      status: 'setup',
-      description: 'Comprehensive project tracking and workflow management',
-      progress: 60
-    },
-    {
-      id: 3,
-      name: 'Performance Dashboard',
-      status: 'pending',
-      description: 'Real-time metrics and KPI tracking system',
-      progress: 25
-    }
-  ]
+  const mockSystems: any[] = []
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900">

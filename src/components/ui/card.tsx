@@ -5,28 +5,30 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const cardVariants = cva(
-  'glass-card rounded-xl transition-all duration-300',
+  'glass-card transition-all duration-300 font-body',
   {
     variants: {
       variant: {
-        default: 'bg-white/5 dark:bg-black/20',
-        elevated: 'bg-white/10 dark:bg-black/30',
-        minimal: 'bg-white/0 dark:bg-black/0',
+        default: 'bg-apple-gray-50 dark:bg-apple-gray-900 border border-apple-gray-200 dark:border-apple-gray-700',
+        elevated: 'bg-white dark:bg-apple-gray-800 shadow-apple border border-apple-gray-100 dark:border-apple-gray-700',
+        minimal: 'bg-transparent border-0',
+        glass: 'glass-card',
+        apple: 'bg-white dark:bg-black border border-apple-gray-200 dark:border-apple-gray-800 rounded-apple-xl',
       },
-      cardSize: {
+      size: {
         default: 'p-6',
         sm: 'p-4',
         lg: 'p-8',
         xl: 'p-10',
       },
       interactive: {
-        true: 'cursor-pointer hover:scale-[1.02] active:scale-[0.98]',
+        true: 'cursor-pointer hover:shadow-apple-lg hover:-translate-y-1 active:translate-y-0 active:scale-[0.98] click-animation',
         false: '',
       },
     },
     defaultVariants: {
       variant: 'default',
-      cardSize: 'default',
+      size: 'default',
       interactive: false,
     },
   }
@@ -39,10 +41,10 @@ export interface CardProps
 }
 
 const Card = forwardRef<HTMLDivElement, CardProps>(
-  ({ className, variant, cardSize, interactive, ...props }, ref) => (
+  ({ className, variant, size, interactive, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn(cardVariants({ variant, cardSize, interactive }), className)}
+      className={cn(cardVariants({ variant, size, interactive }), className)}
       {...props}
     />
   )
@@ -55,7 +57,7 @@ const CardHeader = forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn('flex flex-col space-y-1.5 pb-6', className)}
+    className={cn('flex flex-col space-y-1 pb-4', className)}
     {...props}
   />
 ))
@@ -68,7 +70,7 @@ const CardTitle = forwardRef<
   <h3
     ref={ref}
     className={cn(
-      'text-2xl font-semibold leading-none tracking-tight text-gray-900 dark:text-white',
+      'text-apple-2xl font-semibold leading-none tracking-tight text-apple-gray-900 dark:text-apple-gray-100 font-display',
       className
     )}
     {...props}
@@ -82,7 +84,7 @@ const CardDescription = forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn('text-sm text-gray-600 dark:text-gray-400', className)}
+    className={cn('text-apple-sm text-apple-gray-600 dark:text-apple-gray-400 font-body', className)}
     {...props}
   />
 ))
@@ -102,7 +104,7 @@ const CardFooter = forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn('flex items-center pt-6', className)}
+    className={cn('flex items-center pt-4', className)}
     {...props}
   />
 ))

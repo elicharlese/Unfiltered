@@ -1,4 +1,4 @@
-# Pure Consulting - Unified Application
+# Unfiltered - Unified Application
 
 A comprehensive unified application combining portfolio showcase, consulting services, booking system, data analytics, GIS services, and communication tools. Built with Next.js 16.2.0, TypeScript, and TailwindCSS featuring modern glassmorphic design with parallax animations.
 
@@ -82,14 +82,14 @@ cd pure-consulting
 npm install
 
 # Start development server
-npm run dev
+pnpm dev
 ```
 
 ### Available Scripts
-- `npm run dev` - Start development server at http://localhost:3000
-- `npm run build` - Build for production
-- `npm run start` - Start production server
-- `npm run lint` - Run ESLint
+- `pnpm dev` - Start development server at http://localhost:3000
+- `pnpm build` - Build for production
+- `pnpm start` - Start production server
+- `pnpm lint` - Run ESLint
 
 ## 🌐 Application Pages
 
@@ -155,11 +155,11 @@ npm run dev
 
 ## 📄 License
 
-This project is proprietary and confidential to Pure Consulting.
+This project is proprietary and confidential to Unfiltered.
 
 ---
 
-**Pure Consulting Unified Application** - Transforming businesses through innovative digital solutions.
+**Unfiltered Unified Application** - Transforming businesses through innovative digital solutions.
 
 ## 🎨 Design System
 
@@ -277,8 +277,8 @@ This project is proprietary and confidential to Pure Consulting.
 ### Installation
 ```bash
 # Clone the repository
-git clone https://github.com/elicharlese/pure-consulting.git
-cd pure-consulting
+git clone https://github.com/elicharlese/unfiltered-consulting.git
+cd unfiltered-consulting
 
 # Install dependencies
 pnpm install
@@ -373,9 +373,9 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## 📞 Contact
 
-- **Website**: [https://pure-consulting.com](https://pure-consulting.com)
-- **Email**: info@pure-consulting.com
-- **GitHub**: [https://github.com/elicharlese/pure-consulting](https://github.com/elicharlese/pure-consulting)
+- **Website**: [https://unfiltered-consulting.com](https://unfiltered-consulting.com)
+- **Email**: info@unfiltered-consulting.com
+- **GitHub**: [https://github.com/elicharlese/unfiltered-consulting](https://github.com/elicharlese/unfiltered-consulting)
 
 ---
 
@@ -391,4 +391,4 @@ Built with modern web technologies and best practices. Special thanks to the ope
 
 ---
 
-**Pure Consulting** - Transforming businesses through innovative digital solutions.
+**Unfiltered** - Transforming businesses through innovative digital solutions.

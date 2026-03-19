@@ -49,7 +49,7 @@ export default function Portfolio() {
             className="text-center max-w-4xl mx-auto"
           >
             <h1 className="text-5xl lg:text-6xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-6">
-              Pure Consulting Portfolio
+              Unfiltered Consulting Portfolio
             </h1>
             <p className="text-2xl text-gray-600 dark:text-gray-300 mb-8">
               Elevate Your Business to Excellence
@@ -210,7 +210,7 @@ export default function Portfolio() {
           >
             <h2 className="text-4xl font-bold text-white mb-6">Ready to Transform Your Business?</h2>
             <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-              Let's discuss how Pure Consulting can help you achieve your goals and unlock your full potential.
+              Let's discuss how Unfiltered Consulting can help you achieve your goals and unlock your full potential.
             </p>
             <button className="px-8 py-3 bg-white text-blue-600 rounded-full hover:bg-gray-50 transition-colors font-semibold">
               Get Started Today

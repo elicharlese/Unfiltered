@@ -362,7 +362,7 @@ const DataPage = () => {
                     onChange={handleInputChange}
                     required
                     className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-                    placeholder="John Doe"
+                    placeholder="Your Name"
                   />
                 </div>
                 
@@ -375,7 +375,7 @@ const DataPage = () => {
                     onChange={handleInputChange}
                     required
                     className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-                    placeholder="john@example.com"
+                    placeholder="your@email.com"
                   />
                 </div>
                 

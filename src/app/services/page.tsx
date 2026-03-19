@@ -228,7 +228,7 @@ export default function Services() {
                         </li>
                       ))}
                     </ul>
-                    <Link href={`/checkout?package=${encodeURIComponent(service.title)}`}>
+                    <Link href={`/checkout/billing?package=${encodeURIComponent(service.title)}`}>
                       <Button className="w-full">
                         Purchase Now
                       </Button>
