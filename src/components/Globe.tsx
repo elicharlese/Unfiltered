@@ -9,15 +9,17 @@ interface Location {
   lat: number
   lng: number
   description: string
+  population?: string
+  founded?: string
 }
 
 const locations: Location[] = [
-  { name: 'New York', lat: 40.7128, lng: -74.0060, description: 'Financial capital of the world' },
-  { name: 'London', lat: 51.5074, lng: -0.1278, description: 'Global business hub' },
-  { name: 'Tokyo', lat: 35.6762, lng: 139.6503, description: 'Asian financial center' },
-  { name: 'Singapore', lat: 1.3521, lng: 103.8198, description: 'Gateway to Southeast Asia' },
-  { name: 'Dubai', lat: 25.2048, lng: 55.2708, description: 'Middle East business hub' },
-  { name: 'Sydney', lat: -33.8688, lng: 151.2093, description: 'Australian financial center' },
+  { name: 'New York', lat: 40.7128, lng: -74.0060, description: 'Financial capital of the world', population: '8.8 million', founded: '1624' },
+  { name: 'London', lat: 51.5074, lng: -0.1278, description: 'Global business hub', population: '9.3 million', founded: '50 AD' },
+  { name: 'Tokyo', lat: 35.6762, lng: 139.6503, description: 'Asian financial center', population: '37.4 million', founded: '1457' },
+  { name: 'Singapore', lat: 1.3521, lng: 103.8198, description: 'Gateway to Southeast Asia', population: '5.7 million', founded: '1819' },
+  { name: 'Dubai', lat: 25.2048, lng: 55.2708, description: 'Middle East business hub', population: '3.4 million', founded: '1833' },
+  { name: 'Sydney', lat: -33.8688, lng: 151.2093, description: 'Australian financial center', population: '5.3 million', founded: '1788' },
 ]
 
 const Globe = () => {
@@ -28,8 +30,13 @@ const Globe = () => {
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null)
   const globeRef = useRef<THREE.Mesh | null>(null)
   const [hoveredLocation, setHoveredLocation] = useState<Location | null>(null)
+  const [selectedLocation, setSelectedLocation] = useState<Location | null>(null)
   const [isHovering, setIsHovering] = useState(false)
+  const [zoomLevel, setZoomLevel] = useState(2.5)
+  const [isDragging, setIsDragging] = useState(false)
+  const [previousMousePosition, setPreviousMousePosition] = useState({ x: 0, y: 0 })
   const animationIdRef = useRef<number | null>(null)
+  const markersRef = useRef<THREE.Mesh[]>([])
 
   useEffect(() => {
     if (!containerRef.current) return
@@ -39,7 +46,7 @@ const Globe = () => {
     sceneRef.current = scene
 
     const camera = new THREE.PerspectiveCamera(60, containerRef.current.clientWidth / containerRef.current.clientHeight, 0.1, 1000)
-    camera.position.z = 2.5
+    camera.position.z = zoomLevel
     cameraRef.current = camera
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
@@ -140,25 +147,57 @@ const Globe = () => {
     scene.add(globe)
     globeRef.current = globe
 
-    // Add location markers
-    const markerGeometry = new THREE.SphereGeometry(0.01, 8, 8)
-    const markerMaterial = new THREE.MeshBasicMaterial({ color: 0x22c55e })
-
+    // Add location markers with improved design
+    const markers: THREE.Mesh[] = []
     locations.forEach(location => {
+      // Create marker geometry with pulsing effect
+      const markerGeometry = new THREE.SphereGeometry(0.015, 16, 16)
+      const markerMaterial = new THREE.MeshBasicMaterial({ 
+        color: 0x3b82f6, // Blue color for markers
+        transparent: true,
+        opacity: 0.9
+      })
+      
       const position = latLngToVector3(location.lat, location.lng, 1.02)
       const marker = new THREE.Mesh(markerGeometry, markerMaterial)
       marker.position.copy(position)
+      marker.userData = location
       scene.add(marker)
+      markers.push(marker)
+
+      // Add pulsing ring effect
+      const ringGeometry = new THREE.RingGeometry(0.02, 0.04, 16)
+      const ringMaterial = new THREE.MeshBasicMaterial({
+        color: 0x3b82f6,
+        transparent: true,
+        opacity: 0.3,
+        side: THREE.DoubleSide
+      })
+      const ring = new THREE.Mesh(ringGeometry, ringMaterial)
+      
+      // Position and orient the ring
+      ring.position.copy(position)
+      ring.lookAt(0, 0, 0)
+      ring.rotation.x = Math.PI / 2
+      scene.add(ring)
     })
+    
+    markersRef.current = markers
 
     // Animation
     const animate = () => {
       animationIdRef.current = requestAnimationFrame(animate)
       
-      if (globeRef.current) {
+      if (globeRef.current && !isDragging) {
         const spinSpeed = isHovering ? 0.005 : 0.01
         globeRef.current.rotation.y += spinSpeed
       }
+
+      // Animate markers
+      markersRef.current.forEach((marker, index) => {
+        const pulseScale = 1 + Math.sin(Date.now() * 0.003 + index * 0.5) * 0.1
+        marker.scale.set(pulseScale, pulseScale, pulseScale)
+      })
 
       renderer.render(scene, camera)
     }
@@ -189,7 +228,7 @@ const Globe = () => {
         }
       }
     }
-  }, [isHovering, theme])
+  }, [isHovering, theme, isDragging])
 
   const latLngToVector3 = (lat: number, lng: number, radius: number) => {
     const phi = (90 - lat) * (Math.PI / 180)
@@ -203,6 +242,22 @@ const Globe = () => {
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!containerRef.current || !cameraRef.current || !sceneRef.current) return
+
+    if (isDragging) {
+      const deltaX = e.clientX - previousMousePosition.x
+      const deltaY = e.clientY - previousMousePosition.y
+
+      // Rotate the globe based on mouse movement
+      if (globeRef.current) {
+        globeRef.current.rotation.y += deltaX * 0.005
+        globeRef.current.rotation.x += deltaY * 0.005
+        
+        // Limit vertical rotation
+        globeRef.current.rotation.x = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, globeRef.current.rotation.x))
+      }
+
+      setPreviousMousePosition({ x: e.clientX, y: e.clientY })
+    }
 
     // Convert mouse position to normalized device coordinates
     const rect = containerRef.current.getBoundingClientRect()
@@ -221,7 +276,7 @@ const Globe = () => {
       const markerDistance = position.distanceTo(raycaster.ray.origin)
       
       // Calculate intersection with sphere around marker
-      const markerSphere = new THREE.Sphere(position, 0.03)
+      const markerSphere = new THREE.Sphere(position, 0.05)
       const intersection = new THREE.Vector3()
       if (raycaster.ray.intersectSphere(markerSphere, intersection)) {
         detectedLocation = location
@@ -231,24 +286,128 @@ const Globe = () => {
     setHoveredLocation(detectedLocation)
   }
 
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    setIsDragging(true)
+    setPreviousMousePosition({ x: e.clientX, y: e.clientY })
+  }
+
+  const handleMouseUp = () => {
+    setIsDragging(false)
+  }
+
+  const handleMouseLeave = () => {
+    setIsHovering(false)
+    setHoveredLocation(null)
+    setIsDragging(false)
+  }
+
+  const handleMouseWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    e.preventDefault()
+    
+    const zoomSpeed = 0.1
+    const newZoomLevel = Math.max(1.5, Math.min(5, zoomLevel - e.deltaY * 0.001 * zoomSpeed))
+    
+    setZoomLevel(newZoomLevel)
+    
+    if (cameraRef.current) {
+      cameraRef.current.position.z = newZoomLevel
+    }
+  }
+
+  const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (hoveredLocation) {
+      setSelectedLocation(hoveredLocation)
+    }
+  }
+
+  const handleCloseInfo = () => {
+    setSelectedLocation(null)
+  }
+
   return (
     <div 
       ref={containerRef} 
-      className="w-full h-full relative cursor-crosshair"
+      className="w-full h-full relative"
       onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => {
-        setIsHovering(false)
-        setHoveredLocation(null)
-      }}
+      onMouseLeave={() => handleMouseLeave()}
       onMouseMove={(e) => handleMouseMove(e)}
+      onMouseDown={(e) => handleMouseDown(e)}
+      onMouseUp={() => handleMouseUp()}
+      onWheel={(e) => handleMouseWheel(e)}
+      onClick={(e) => handleClick(e)}
+      style={{ cursor: isDragging ? 'grabbing' : (hoveredLocation ? 'pointer' : 'grab') }}
     >
       {/* Location Info Display */}
-      {hoveredLocation && (
-        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-background/90 backdrop-blur-sm border border-border rounded-lg p-3 shadow-lg text-center z-10">
-          <div className="font-bold text-foreground">{hoveredLocation.name}</div>
-          <div className="text-sm text-foreground/70">{hoveredLocation.description}</div>
+      {hoveredLocation && !selectedLocation && (
+        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-background/90 backdrop-blur-sm border border-border rounded-lg p-4 shadow-lg text-center z-10 min-w-[200px]">
+          <div className="font-bold text-foreground text-lg">{hoveredLocation.name}</div>
+          <div className="text-sm text-foreground/70 mt-1">{hoveredLocation.description}</div>
         </div>
       )}
+
+      {/* Detailed Location Information */}
+      {selectedLocation && (
+        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-background/95 backdrop-blur-sm border border-border rounded-lg p-6 shadow-lg max-w-md z-10">
+          <div className="flex justify-between items-start mb-4">
+            <div>
+              <div className="font-bold text-foreground text-xl">{selectedLocation.name}</div>
+              <div className="text-sm text-foreground/70">{selectedLocation.description}</div>
+            </div>
+            <button
+              onClick={handleCloseInfo}
+              className="text-foreground/50 hover:text-foreground transition-colors"
+            >
+              ×
+            </button>
+          </div>
+          
+          <div className="grid grid-cols-2 gap-4 text-sm">
+            <div>
+              <div className="text-foreground/50 mb-1">Population</div>
+              <div className="text-foreground font-medium">{selectedLocation.population}</div>
+            </div>
+            <div>
+              <div className="text-foreground/50 mb-1">Founded</div>
+              <div className="text-foreground font-medium">{selectedLocation.founded}</div>
+            </div>
+          </div>
+
+          <div className="mt-4 flex gap-2">
+            <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm">
+              View Details
+            </button>
+            <button className="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm">
+              Contact
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Zoom Controls */}
+      <div className="absolute top-4 right-4 flex flex-col gap-2 z-10">
+        <button
+          onClick={() => setZoomLevel(prev => Math.max(1.5, prev - 0.5))}
+          className="w-10 h-10 bg-background/80 backdrop-blur-sm border border-border rounded-lg flex items-center justify-center hover:bg-background/90 transition-colors text-foreground"
+          title="Zoom Out"
+        >
+          −
+        </button>
+        <button
+          onClick={() => setZoomLevel(prev => Math.min(5, prev + 0.5))}
+          className="w-10 h-10 bg-background/80 backdrop-blur-sm border border-border rounded-lg flex items-center justify-center hover:bg-background/90 transition-colors text-foreground"
+          title="Zoom In"
+        >
+          +
+        </button>
+      </div>
+
+      {/* Instructions */}
+      <div className="absolute bottom-4 left-4 bg-background/80 backdrop-blur-sm border border-border rounded-lg p-3 z-10">
+        <div className="text-xs text-foreground/70">
+          <div className="mb-1">🖱️ Drag to rotate | 🖱️ Wheel to zoom</div>
+          <div>📍 Click markers for details</div>
+        </div>
+      </div>
     </div>
   )
 }

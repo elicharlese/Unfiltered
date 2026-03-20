@@ -143,7 +143,7 @@ export default function SupportCenter() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-xl text-gray-800 dark:text-white/80 max-w-2xl mx-auto"
+            className="text-xl text-foreground dark:text-white/80 max-w-2xl mx-auto"
           >
             Find answers to common questions or get in touch with our support team
           </motion.p>
@@ -166,7 +166,7 @@ export default function SupportCenter() {
                 </div>
                 <h3 className="text-lg font-semibold text-black dark:text-white">Knowledge Base</h3>
               </div>
-              <p className="text-gray-700 dark:text-white/70 mb-4">Browse our comprehensive FAQ section to find quick answers.</p>
+              <p className="text-foreground/80 dark:text-white/70 mb-4">Browse our comprehensive FAQ section to find quick answers.</p>
               <Link href="#faq" className="text-blue-400 hover:text-blue-300 transition-colors">
                 Browse FAQs →
               </Link>
@@ -184,7 +184,7 @@ export default function SupportCenter() {
                 </div>
                 <h3 className="text-lg font-semibold text-black dark:text-white">Live Chat</h3>
               </div>
-              <p className="text-gray-700 dark:text-white/70 mb-4">Chat with our support team in real-time during business hours.</p>
+              <p className="text-foreground/80 dark:text-white/70 mb-4">Chat with our support team in real-time during business hours.</p>
               <button className="text-green-400 hover:text-green-300 transition-colors">
                 Start Chat →
               </button>
@@ -202,7 +202,7 @@ export default function SupportCenter() {
                 </div>
                 <h3 className="text-lg font-semibold text-black dark:text-white">Email Support</h3>
               </div>
-              <p className="text-gray-700 dark:text-white/70 mb-4">Send us a detailed message and we'll respond within 24 hours.</p>
+              <p className="text-foreground/80 dark:text-white/70 mb-4">Send us a detailed message and we'll respond within 24 hours.</p>
               <Link href="#contact" className="text-purple-400 hover:text-purple-300 transition-colors">
                 Send Email →
               </Link>
@@ -220,7 +220,7 @@ export default function SupportCenter() {
             className="text-center mb-12"
           >
             <h2 className="text-3xl font-bold text-black dark:text-white mb-4">Frequently Asked Questions</h2>
-            <p className="text-gray-700 dark:text-white/70">Find quick answers to common questions</p>
+            <p className="text-foreground/80 dark:text-white/70">Find quick answers to common questions</p>
           </motion.div>
 
           {/* Search and Filter */}
@@ -292,7 +292,7 @@ export default function SupportCenter() {
                     animate={{ opacity: 1, height: 'auto' }}
                     className="px-6 pb-4 border-t border-white/10"
                   >
-                    <p className="text-gray-800 dark:text-white/80 mt-4">{faq.answer}</p>
+                    <p className="text-foreground dark:text-white/80 mt-4">{faq.answer}</p>
                     <div className="mt-4 pt-4 border-t border-white/10">
                       <p className="text-sm text-white/50 mb-2">Was this helpful?</p>
                       <div className="flex space-x-2">
@@ -322,7 +322,7 @@ export default function SupportCenter() {
             <div className="text-center py-12">
               <AlertCircle className="w-16 h-16 text-white/30 mx-auto mb-4" />
               <h3 className="text-xl font-medium text-black dark:text-white mb-2">No FAQs found</h3>
-              <p className="text-gray-700 dark:text-white/60">Try adjusting your search or filter criteria</p>
+              <p className="text-foreground/70 dark:text-white/60">Try adjusting your search or filter criteria</p>
             </div>
           )}
         </div>
@@ -349,8 +349,8 @@ export default function SupportCenter() {
                   </div>
                   <div>
                     <h4 className="text-black dark:text-white font-medium">Email</h4>
-                    <p className="text-gray-700 dark:text-white/70">support@unfiltered.com</p>
-                    <p className="text-gray-600 dark:text-white/50 text-sm mt-1">We respond within 24 hours</p>
+                    <p className="text-foreground/80 dark:text-white/70">support@unfiltered.com</p>
+                    <p className="text-foreground/70 dark:text-white/50 text-sm mt-1">We respond within 24 hours</p>
                   </div>
                 </div>
 
@@ -360,8 +360,8 @@ export default function SupportCenter() {
                   </div>
                   <div>
                     <h4 className="text-black dark:text-white font-medium">Phone</h4>
-                    <p className="text-gray-700 dark:text-white/70">+1 (555) 123-4567</p>
-                    <p className="text-gray-600 dark:text-white/50 text-sm mt-1">Mon-Fri, 9AM-6PM EST</p>
+                    <p className="text-foreground/80 dark:text-white/70">+1 (555) 123-4567</p>
+                    <p className="text-foreground/70 dark:text-white/50 text-sm mt-1">Mon-Fri, 9AM-6PM EST</p>
                   </div>
                 </div>
 
@@ -371,9 +371,9 @@ export default function SupportCenter() {
                   </div>
                   <div>
                     <h4 className="text-black dark:text-white font-medium">Response Time</h4>
-                    <p className="text-gray-700 dark:text-white/70">Email: 24 hours</p>
-                    <p className="text-gray-700 dark:text-white/70">Chat: Immediate (business hours)</p>
-                    <p className="text-gray-700 dark:text-white/70">Phone: Immediate (business hours)</p>
+                    <p className="text-foreground/80 dark:text-white/70">Email: 24 hours</p>
+                    <p className="text-foreground/80 dark:text-white/70">Chat: Immediate (business hours)</p>
+                    <p className="text-foreground/80 dark:text-white/70">Phone: Immediate (business hours)</p>
                   </div>
                 </div>
               </div>

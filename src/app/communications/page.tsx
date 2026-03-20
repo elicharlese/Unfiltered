@@ -49,34 +49,34 @@ export default function CommunicationsHub() {
 
   const getStatusColor = (status: Message['status']) => {
     switch (status) {
-      case 'unread': return 'bg-blue-100 text-blue-800'
-      case 'read': return 'bg-gray-100 text-gray-800'
-      case 'replied': return 'bg-green-100 text-green-800'
-      case 'pending': return 'bg-yellow-100 text-yellow-800'
-      default: return 'bg-gray-100 text-gray-800'
+      case 'unread': return 'bg-primary/10 text-primary'
+      case 'read': return 'bg-muted text-muted-foreground'
+      case 'replied': return 'bg-accent/20 text-accent-foreground'
+      case 'pending': return 'bg-secondary/20 text-secondary-foreground'
+      default: return 'bg-muted text-muted-foreground'
     }
   }
 
   const getPriorityColor = (priority: Message['priority']) => {
     switch (priority) {
-      case 'high': return 'text-red-600'
-      case 'medium': return 'text-yellow-600'
-      case 'low': return 'text-green-600'
-      default: return 'text-gray-600'
+      case 'high': return 'text-destructive'
+      case 'medium': return 'text-yellow-600 dark:text-yellow-400'
+      case 'low': return 'text-green-600 dark:text-green-400'
+      default: return 'text-muted-foreground'
     }
   }
 
   return (
-    <div className="flex h-screen bg-gray-50">
+    <div className="flex h-screen bg-background">
       {/* Sidebar */}
-      <div className="w-80 bg-white border-r border-gray-200 flex flex-col">
-        <div className="p-6 border-b border-gray-200">
-          <h1 className="text-2xl font-bold text-gray-900">Communications Hub</h1>
-          <p className="text-sm text-gray-600 mt-1">Manage all customer interactions</p>
+      <div className="w-80 bg-card border-r border-border flex flex-col">
+        <div className="p-6 border-b border-border">
+          <h1 className="text-2xl font-bold text-foreground">Communications Hub</h1>
+          <p className="text-sm text-muted-foreground mt-1">Manage all customer interactions</p>
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-gray-200">
+        <div className="flex border-b border-border">
           {[
             { id: 'all', label: 'All', count: mockMessages.length },
             { id: 'email', label: 'Email', count: mockMessages.filter(m => m.type === 'email').length },
@@ -89,13 +89,13 @@ export default function CommunicationsHub() {
               onClick={() => setActiveTab(tab.id as any)}
               className={`flex-1 px-3 py-2 text-sm font-medium border-b-2 transition-colors ${
                 activeTab === tab.id
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700'
+                  ? 'border-primary text-primary'
+                  : 'border-transparent text-muted-foreground hover:text-foreground'
               }`}
             >
               {tab.label}
               {tab.count > 0 && (
-                <span className="ml-1 px-2 py-0.5 text-xs bg-gray-100 text-gray-600 rounded-full">
+                <span className="ml-1 px-2 py-0.5 text-xs bg-muted text-muted-foreground rounded-full">
                   {tab.count}
                 </span>
               )}
@@ -104,15 +104,15 @@ export default function CommunicationsHub() {
         </div>
 
         {/* Search */}
-        <div className="p-4 border-b border-gray-200">
+        <div className="p-4 border-b border-border">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
             <input
               type="text"
               placeholder="Search messages..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-3 py-1.5 border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full pl-10 pr-3 py-1.5 border border-input bg-background focus:ring-2 focus:ring-ring focus:border-transparent text-foreground placeholder-muted-foreground"
             />
           </div>
         </div>
@@ -123,8 +123,8 @@ export default function CommunicationsHub() {
             <div
               key={message.id}
               onClick={() => setSelectedMessage(message)}
-              className={`p-4 border-b border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors ${
-                selectedMessage?.id === message.id ? 'bg-blue-50' : ''
+              className={`p-4 border-b border-border cursor-pointer hover:bg-accent/20 transition-colors ${
+                selectedMessage?.id === message.id ? 'bg-accent/30' : ''
               }`}
             >
               <div className="flex items-start space-x-3">
@@ -133,17 +133,17 @@ export default function CommunicationsHub() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
-                    <p className="text-sm font-medium text-gray-900 truncate">
+                    <p className="text-sm font-medium text-foreground truncate">
                       {message.sender}
                     </p>
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-muted-foreground">
                       {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </span>
                   </div>
-                  <p className="text-sm text-gray-900 truncate mt-1">
+                  <p className="text-sm text-foreground truncate mt-1">
                     {message.subject}
                   </p>
-                  <p className="text-xs text-gray-600 truncate mt-1">
+                  <p className="text-xs text-muted-foreground truncate mt-1">
                     {message.content}
                   </p>
                   <div className="flex items-center space-x-2 mt-2">
@@ -166,15 +166,15 @@ export default function CommunicationsHub() {
         {selectedMessage ? (
           <>
             {/* Message Header */}
-            <div className="bg-white border-b border-gray-200 p-6">
+            <div className="bg-card border-b border-border p-6">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
                   {getTypeIcon(selectedMessage.type)}
                   <div>
-                    <h2 className="text-lg font-semibold text-gray-900">
+                    <h2 className="text-lg font-semibold text-foreground">
                       {selectedMessage.subject}
                     </h2>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-muted-foreground">
                       From: {selectedMessage.sender} • {selectedMessage.timestamp.toLocaleString()}
                     </p>
                   </div>
@@ -191,25 +191,25 @@ export default function CommunicationsHub() {
             </div>
 
             {/* Message Content */}
-            <div className="flex-1 overflow-y-auto p-6 bg-white">
+            <div className="flex-1 overflow-y-auto p-6 bg-card">
               <div className="max-w-3xl">
-                <p className="text-gray-800 whitespace-pre-wrap">
+                <p className="text-foreground whitespace-pre-wrap">
                   {selectedMessage.content}
                 </p>
               </div>
             </div>
 
             {/* Reply Section */}
-            <div className="bg-white border-t border-gray-200 p-6">
+            <div className="bg-card border-t border-border p-6">
               <div className="max-w-3xl">
-                <h3 className="text-sm font-medium text-gray-900 mb-3">Quick Reply</h3>
+                <h3 className="text-sm font-medium text-foreground mb-3">Quick Reply</h3>
                 <div className="flex space-x-3">
                   <textarea
                     placeholder="Type your response..."
-                    className="flex-1 p-2 border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                    className="flex-1 p-2 border border-input bg-background focus:ring-2 focus:ring-ring focus:border-transparent resize-none text-foreground placeholder-muted-foreground"
                     rows={3}
                   />
-                  <button className="px-3 py-1.5 bg-blue-600 text-white hover:bg-blue-700 transition-colors flex items-center space-x-2">
+                  <button className="px-3 py-1.5 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors flex items-center space-x-2">
                     <Send className="w-4 h-4" />
                     <span>Send</span>
                   </button>
@@ -218,11 +218,11 @@ export default function CommunicationsHub() {
             </div>
           </>
         ) : (
-          <div className="flex-1 flex items-center justify-center bg-gray-50">
+          <div className="flex-1 flex items-center justify-center bg-muted">
             <div className="text-center">
-              <Mail className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-gray-900 mb-2">Select a message</h3>
-              <p className="text-gray-600">Choose a message from the sidebar to view and respond</p>
+              <Mail className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+              <h3 className="text-lg font-medium text-foreground mb-2">Select a message</h3>
+              <p className="text-muted-foreground">Choose a message from the sidebar to view and respond</p>
             </div>
           </div>
         )}

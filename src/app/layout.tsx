@@ -25,7 +25,12 @@ export const metadata: Metadata = {
   title: "Unfiltered | Professional consulting without hesitation",
   description: "Transforming businesses through innovative digital solutions. We help you build, grow, and operate with excellence.",
   icons: {
-    icon: '/favicon.ico',
+    icon: [
+      { url: '/favicon.ico', media: '(prefers-color-scheme: light)' },
+      { url: '/favicon.ico', media: '(prefers-color-scheme: dark)' }
+    ],
+    shortcut: '/favicon.ico',
+    apple: '/favicon.ico',
   },
 };
 

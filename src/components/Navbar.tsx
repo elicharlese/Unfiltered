@@ -93,9 +93,14 @@ const Navbar = () => {
             <div className="flex-1 lg:flex-none lg:absolute lg:left-1/2 lg:transform lg:-translate-x-1/2 lg:-translate-x-[65px]">
               <Link href="/" className="flex items-center justify-center lg:justify-start">
                 <img 
-                  src="/logo.svg" 
+                  src="/light-logo.svg" 
                   alt="Unfiltered Logo" 
-                  className="w-8 h-8 mr-2 dark:invert"
+                  className="w-8 h-8 mr-2 dark:hidden"
+                />
+                <img 
+                  src="/dark-logo.svg" 
+                  alt="Unfiltered Logo" 
+                  className="w-8 h-8 mr-2 hidden dark:block"
                 />
                 <span className="text-2xl font-obra-letra text-foreground">
                   Unfiltered

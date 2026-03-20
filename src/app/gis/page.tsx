@@ -11,7 +11,7 @@ export default function GIS() {
     {
       tab: 'analysis',
       title: 'Data Analysis',
-      description: 'Advanced geospatial data analysis using cutting-edge tools and techniques',
+      description: 'Advanced geospatial data analysis using cutting-edge tools and techniques. Our services include spatial modeling, statistical analysis, predictive modeling, cluster analysis, hotspot detection, and trend analysis. We help you extract meaningful insights from complex geospatial datasets.',
       icon: '📊',
       features: [
         'Spatial analysis and modeling',
@@ -22,11 +22,70 @@ export default function GIS() {
         'Trend analysis',
       ],
       price: '$300 - $1,200 per project',
+      detailedFeatures: [
+        'Spatial interpolation (Kriging, IDW)',
+        'Network analysis (shortest path, service areas)',
+        'Spatial regression',
+        'Time series analysis',
+        'Pattern recognition',
+        'Decision tree analysis',
+      ],
+      codeExamples: [
+        {
+          title: 'Python Spatial Analysis',
+          language: 'python',
+          code: `import geopandas as gpd
+from shapely.geometry import Point
+from scipy.spatial import distance
+
+# Load spatial data
+data = gpd.read_file('spatial_data.shp')
+
+# Calculate distance matrix
+coords = list(zip(data['X'], data['Y']))
+dist_matrix = distance.cdist(coords, coords, 'euclidean')
+
+# Find nearest neighbors
+nearest = []
+for i in range(len(data)):
+    distances = dist_matrix[i]
+    nearest_i = distances.argsort()[1:6]
+    nearest.append(nearest_i)
+
+# Spatial statistics
+from esda.moran import Moran
+moran = Moran(data['value'], data.spatial_weights)
+print(f"Moran's I: {moran.I}")`,
+        },
+        {
+          title: 'R Spatial Analysis',
+          language: 'r',
+          code: `library(sp)
+library(spdep)
+
+# Load spatial data
+data <- readOGR(dsn = ".", layer = "spatial_data")
+
+# Create spatial weights matrix
+nb <- poly2nb(data)
+weights <- nb2listw(nb)
+
+# Calculate Moran's I
+moran <- moran.test(data$value, weights)
+print(moran)
+
+# Local Moran's I
+local_moran <- localmoran(data$value, weights)
+data$lisa <- ifelse(local_moran[, 4] < 0.05, 
+                     ifelse(local_moran[, 1] > 0, "High-High", "Low-Low"),
+                     "Not Significant")`,
+        },
+      ],
     },
     {
       tab: 'mapping',
       title: 'Data Modeling & Mapping',
-      description: 'Professional mapping and geospatial visualization services using R & Python',
+      description: 'Professional mapping and geospatial visualization services using R & Python. We create interactive maps, static map production, data visualization, custom symbology, 3D visualization, and web mapping solutions.',
       icon: '🗺️',
       features: [
         'Interactive maps',
@@ -37,11 +96,76 @@ export default function GIS() {
         'Web mapping',
       ],
       price: '$250 - $1,000 per map',
+      detailedFeatures: [
+        'Interactive dashboards with Plotly and Bokeh',
+        'Web map integration with Leaflet and Mapbox',
+        '3D visualization with Three.js and Cesium',
+        'Custom legend and map element design',
+        'Automated map generation',
+      ],
+      codeExamples: [
+        {
+          title: 'Python Interactive Map',
+          language: 'python',
+          code: `import folium
+from folium.plugins import MarkerCluster
+
+# Create map centered on NY
+m = folium.Map(location=[40.7128, -74.0060], zoom_start=10)
+
+# Add marker cluster
+marker_cluster = MarkerCluster().add_to(m)
+
+# Add markers from data
+for idx, row in data.iterrows():
+    folium.Marker(
+        location=[row['lat'], row['lon']],
+        popup=folium.Popup(f"<strong>{row['name']}</strong><br>{row['description']}", 
+                        max_width=300),
+        tooltip=row['name']
+    ).add_to(marker_cluster)
+
+# Save map
+m.save('interactive_map.html')`,
+        },
+        {
+          title: 'R Static Map',
+          language: 'r',
+          code: `library(ggplot2)
+library(sf)
+
+# Load spatial data
+map_data <- st_read("map_data.shp")
+points <- st_read("points.shp")
+
+# Create static map
+ggplot() +
+  geom_sf(data = map_data, aes(fill = value)) +
+  geom_sf(data = points, aes(color = category), size = 2) +
+  scale_fill_viridis_c() +
+  scale_color_brewer(palette = "Set2") +
+  theme_minimal() +
+  theme(
+    legend.position = "bottom",
+    panel.grid = element_blank(),
+    axis.text = element_blank(),
+    axis.title = element_blank()
+  ) +
+  labs(
+    title = "Spatial Distribution Analysis",
+    fill = "Value",
+    color = "Category"
+  )
+
+# Save plot
+ggsave("static_map.png", width = 12, height = 8, dpi = 300)`,
+        },
+      ],
     },
     {
       tab: 'cartography',
       title: 'Cartography',
-      description: 'Professional cartographic design and map production services',
+      description: 'Professional cartographic design and map production services. We specialize in map design and layout, custom symbology, color theory and design, legend creation, map projection selection, and data classification.',
       icon: '🎨',
       features: [
         'Map design and layout',
@@ -52,11 +176,49 @@ export default function GIS() {
         'Data classification',
       ],
       price: '$400 - $1,500 per map',
+      detailedFeatures: [
+        'Custom color ramp development',
+        'Map layout and composition',
+        'Typography and label placement',
+        'Georeferencing and coordinate system handling',
+        'Map production workflows',
+      ],
+      codeExamples: [
+        {
+          title: 'QGIS Cartography Styles',
+          language: 'qgis',
+          code: `# Style definition for QGIS
+# Create custom color ramp for temperature
+import qgis
+from qgis.core import QgsGraduatedSymbolRenderer
+
+# Load layer
+layer = iface.activeLayer()
+
+# Create renderer
+renderer = QgsGraduatedSymbolRenderer()
+renderer.setClassAttribute('temperature')
+
+# Create color ramp
+ramp = QgsGradientColorRamp()
+ramp.setColor1(QColor(0, 0, 255))  # Blue
+ramp.setColor2(QColor(255, 0, 0))  # Red
+ramp.setStops([
+    QgsGradientStop(0, QColor(0, 0, 255)),
+    QgsGradientStop(0.5, QColor(255, 255, 0)),
+    QgsGradientStop(1, QColor(255, 0, 0))
+])
+
+# Apply renderer
+layer.setRenderer(renderer)
+layer.triggerRepaint()`,
+        },
+      ],
     },
     {
       tab: 'bathymetry',
       title: 'Bathymetry',
-      description: 'Marine and underwater mapping services for oceanographic applications',
+      description: 'Marine and underwater mapping services for oceanographic applications. Our services include bathymetric data processing, seafloor mapping, depth analysis, hydrographic surveying, submarine topography, and marine resource assessment.',
       icon: '🌊',
       features: [
         'Bathymetric data processing',
@@ -67,11 +229,48 @@ export default function GIS() {
         'Marine resource assessment',
       ],
       price: '$500 - $2,000 per survey',
+      detailedFeatures: [
+        'Sonar data processing and cleanup',
+        'Digital elevation model (DEM) creation',
+        'Tidal correction',
+        'Seafloor classification',
+        'Marine habitat mapping',
+      ],
+      codeExamples: [
+        {
+          title: 'Bathymetry Data Processing',
+          language: 'python',
+          code: `import numpy as np
+import matplotlib.pyplot as plt
+
+# Load bathymetry data
+bathymetry = np.genfromtxt('bathymetry.txt', delimiter=',')
+
+# Apply tidal correction
+tidal_offset = 1.2  # meters
+corrected_bathymetry = bathymetry - tidal_offset
+
+# Create grid
+x = np.linspace(0, 1000, bathymetry.shape[1])
+y = np.linspace(0, 1000, bathymetry.shape[0])
+X, Y = np.meshgrid(x, y)
+
+# Plot bathymetry
+plt.figure(figsize=(12, 8))
+plt.contourf(X, Y, corrected_bathymetry, cmap='viridis')
+plt.colorbar(label='Depth (m)')
+plt.title('Bathymetric Map')
+plt.xlabel('Easting (m)')
+plt.ylabel('Northing (m)')
+plt.grid(True, alpha=0.3)
+plt.show()`,
+        },
+      ],
     },
     {
       tab: 'scientific',
       title: 'Scientific Data Analysis',
-      description: 'Advanced scientific data analysis and visualization for research purposes',
+      description: 'Advanced scientific data analysis and visualization for research purposes. We specialize in environmental data analysis, climate and weather data, remote sensing analysis, satellite imagery processing, lidar data analysis, and scientific visualization.',
       icon: '🔬',
       features: [
         'Environmental data analysis',
@@ -82,6 +281,51 @@ export default function GIS() {
         'Scientific visualization',
       ],
       price: '$600 - $2,500 per analysis',
+      detailedFeatures: [
+        'MODIS, Landsat, and Sentinel satellite image processing',
+        'NDVI and vegetation index calculation',
+        'Change detection',
+        'Atmospheric correction',
+        'LiDAR point cloud processing',
+        'DEM and DSM creation',
+      ],
+      codeExamples: [
+        {
+          title: 'Remote Sensing Analysis',
+          language: 'python',
+          code: `import rasterio
+from rasterio.plot import show
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Open satellite image
+with rasterio.open('landsat_image.tif') as src:
+    red = src.read(4)
+    nir = src.read(5)
+    
+# Calculate NDVI
+ndvi = (nir - red) / (nir + red + 1e-8)
+
+# Create NDVI mask
+ndvi_mask = np.where(ndvi > 0.3, 1, 0)
+
+# Plot results
+fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+show(red, ax=axes[0], cmap='gray', title='Red Band')
+show(nir, ax=axes[1], cmap='gray', title='NIR Band')
+show(ndvi, ax=axes[2], cmap='RdYlGn', title='NDVI')
+plt.tight_layout()
+plt.show()
+
+# Calculate statistics
+mean_ndvi = np.mean(ndvi[ndvi > -1])
+max_ndvi = np.max(ndvi[ndvi > -1])
+min_ndvi = np.min(ndvi[ndvi > -1])
+print(f"Mean NDVI: {mean_ndvi:.3f}")
+print(f"Max NDVI: {max_ndvi:.3f}")
+print(f"Min NDVI: {min_ndvi:.3f}")`,
+        },
+      ],
     },
   ]
 
@@ -181,6 +425,45 @@ export default function GIS() {
                 </ul>
               </div>
             </div>
+
+            {/* Detailed Features */}
+            {currentService.detailedFeatures && (
+              <div className="mt-12">
+                <h3 className="text-xl font-bold mb-6 text-gray-900 dark:text-white">
+                  Detailed Capabilities
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {currentService.detailedFeatures.map((feature, index) => (
+                    <div key={index} className="flex items-center p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                      <div className="w-4 h-4 rounded-full bg-blue-500 mr-3 flex-shrink-0"></div>
+                      <span className="text-gray-700 dark:text-gray-300 text-sm">{feature}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Code Examples */}
+            {currentService.codeExamples && currentService.codeExamples.length > 0 && (
+              <div className="mt-12">
+                <h3 className="text-xl font-bold mb-6 text-gray-900 dark:text-white">
+                  Code Examples
+                </h3>
+                <div className="space-y-6">
+                  {currentService.codeExamples.map((example, index) => (
+                    <div key={index} className="bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden">
+                      <div className="bg-gray-200 dark:bg-gray-700 px-4 py-2 flex justify-between items-center">
+                        <span className="font-medium text-gray-700 dark:text-gray-300 text-sm">{example.title}</span>
+                        <span className="text-xs text-gray-600 dark:text-gray-400">{example.language}</span>
+                      </div>
+                      <pre className="p-4 overflow-x-auto text-sm text-gray-800 dark:text-gray-200">
+                        <code>{example.code}</code>
+                      </pre>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </motion.div>
         </div>
       </section>
