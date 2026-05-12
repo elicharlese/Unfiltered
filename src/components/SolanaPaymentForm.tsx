@@ -32,10 +32,10 @@ export default function SolanaPaymentForm({
     setIsLoading(true)
     setSignature(null)
 
-    try {
-      const txSignature = await sendPayment(recipient, amount)
-      setSignature(txSignature)
-      onSuccess?.(txSignature)
+try {
+       const txSignature = await sendPayment(recipient, amount)
+       setSignature(txSignature)
+       if (txSignature) onSuccess?.(txSignature)
     } catch (error) {
       onError?.(error as Error)
     } finally {

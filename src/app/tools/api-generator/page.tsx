@@ -3,8 +3,25 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 
+interface Endpoint {
+  id?: number
+  method: string
+  path: string
+  description: string
+  parameters: { name: string }[]
+  responses: Record<string, unknown>
+}
+
+interface ApiConfig {
+  name: string
+  version: string
+  baseUrl: string
+  authentication: string
+  endpoints: Endpoint[]
+}
+
 export default function APIGeneratorTool() {
-  const [apiConfig, setApiConfig] = useState({
+  const [apiConfig, setApiConfig] = useState<ApiConfig>({
     name: '',
     version: 'v1',
     baseUrl: 'https://api.example.com',

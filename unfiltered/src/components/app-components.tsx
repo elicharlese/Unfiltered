@@ -1,7 +1,10 @@
+"use client"
+
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { sections, templates } from '@/lib/app-data'
+import type { Section } from '@/types/app'
 
 export default function HeroSection() {
   return (
@@ -35,7 +38,7 @@ interface NavigationTabsProps {
 export function NavigationTabs({ activeSection, onSectionChange }: NavigationTabsProps) {
   return (
     <div className="flex flex-wrap justify-center gap-4 mb-12">
-      {sections.map((section) => (
+      {sections                      .map((section: Section) => (
         <button
           key={section.value}
           onClick={() => onSectionChange(section.value)}

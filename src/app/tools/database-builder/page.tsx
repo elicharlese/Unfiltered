@@ -3,25 +3,39 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 
+type Field = {
+  id?: number
+  name: string
+  type: string
+  primary: boolean
+  nullable: boolean
+}
+
+type Table = {
+  id: number
+  name: string
+  fields: Field[]
+}
+
 export default function DatabaseSchemaBuilder() {
-  const [tables, setTables] = useState([
+  const [tables, setTables] = useState<Table[]>([
     {
       id: 1,
       name: 'users',
       fields: [
-        { name: 'id', type: 'INTEGER', primary: true, nullable: false },
-        { name: 'email', type: 'VARCHAR', primary: false, nullable: false },
-        { name: 'created_at', type: 'TIMESTAMP', primary: false, nullable: false }
+        { id: 1, name: 'id', type: 'INTEGER', primary: true, nullable: false },
+        { id: 2, name: 'email', type: 'VARCHAR', primary: false, nullable: false },
+        { id: 3, name: 'created_at', type: 'TIMESTAMP', primary: false, nullable: false }
       ]
     }
   ])
 
-  const [newTable, setNewTable] = useState({ name: '' })
-  const [newField, setNewField] = useState({ 
-    name: '', 
-    type: 'VARCHAR', 
-    primary: false, 
-    nullable: true 
+  const [newTable, setNewTable] = useState<{ name: string }>({ name: '' })
+  const [newField, setNewField] = useState<Field>({
+    name: '',
+    type: 'VARCHAR',
+    primary: false,
+    nullable: true
   })
 
   const addTable = () => {
@@ -37,8 +51,8 @@ export default function DatabaseSchemaBuilder() {
 
   const addField = (tableId: number) => {
     if (newField.name) {
-      setTables(prev => prev.map(table => 
-        table.id === tableId 
+      setTables(prev => prev.map(table =>
+        table.id === tableId
           ? { ...table, fields: [...table.fields, { ...newField, id: Date.now() }] }
           : table
       ))
@@ -63,7 +77,7 @@ export default function DatabaseSchemaBuilder() {
     return tables.map(table => {
       const fields = table.fields.map(field => {
         let fieldDef = `  ${field.name} `
-        
+
         const typeMap: { [key: string]: string } = {
           'INTEGER': 'Int',
           'VARCHAR': 'String',
@@ -72,12 +86,12 @@ export default function DatabaseSchemaBuilder() {
           'TIMESTAMP': 'DateTime',
           'DECIMAL': 'Float'
         }
-        
+
         fieldDef += typeMap[field.type] || 'String'
         if (field.primary) fieldDef += ' @id'
         if (!field.nullable) fieldDef += ''
         else fieldDef += '?'
-        
+
         return fieldDef
       }).join('\n')
 
@@ -132,7 +146,7 @@ export default function DatabaseSchemaBuilder() {
                   <h3 className="text-lg font-semibold text-white mb-4">
                     📋 {table.name}
                   </h3>
-                  
+
                   {/* Add Field */}
                   <div className="space-y-2 mb-4">
                     <div className="grid grid-cols-2 gap-2">
