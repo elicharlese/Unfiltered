@@ -1,536 +1,754 @@
 'use client'
 
-import { useState } from 'react'
-import { motion } from 'framer-motion'
-import Link from 'next/link'
+import { useState, useRef, useMemo } from 'react'
 
-export default function GIS() {
-  const [activeTab, setActiveTab] = useState('analysis')
+/* ────────────────────────────────── helpers ─────────────────── */
+function cn(...classes: (string | false | null | undefined)[]) {
+  return classes.filter(Boolean).join(' ')
+}
 
-  const services = [
-    {
-      tab: 'analysis',
-      title: 'Data Analysis',
-      description: 'Advanced geospatial data analysis using cutting-edge tools and techniques. Our services include spatial modeling, statistical analysis, predictive modeling, cluster analysis, hotspot detection, and trend analysis. We help you extract meaningful insights from complex geospatial datasets.',
-      icon: '📊',
-      features: [
-        'Spatial analysis and modeling',
-        'Statistical analysis',
-        'Predictive modeling',
-        'Cluster analysis',
-        'Hotspot detection',
-        'Trend analysis',
-      ],
-      price: '$300 - $1,200 per project',
-      detailedFeatures: [
-        'Spatial interpolation (Kriging, IDW)',
-        'Network analysis (shortest path, service areas)',
-        'Spatial regression',
-        'Time series analysis',
-        'Pattern recognition',
-        'Decision tree analysis',
-      ],
-      codeExamples: [
-        {
-          title: 'Python Spatial Analysis',
-          language: 'python',
-          code: `import geopandas as gpd
-from shapely.geometry import Point
-from scipy.spatial import distance
+/* ───────────────────────────────── mock data ───────────────── */
+const LAYERS = [
+  { id: 'base-map',   label: 'Base Map',       icon: '🗺️',  visible: true,  locked: true  },
+  { id: 'route-1',    label: 'Route A - North', icon: '🛤️',  visible: true,  locked: false, route: true },
+  { id: 'route-2',    label: 'Route B - South', icon: '🛤️',  visible: false, locked: false, route: true },
+  { id: 'waypoints',  label: 'Waypoints',       icon: '📍',  visible: true,  locked: false },
+  { id: 'heat-map',   label: 'Traffic Density', icon: '🔥', visible: true,  locked: false },
+  { id: 'boundaries', label: 'Territory Lines', icon: '📐',  visible: false, locked: false },
+  { id: 'buildings',  label: 'Building Footprints', icon: '🏢', visible: true, locked: false },
+  { id: 'satellite',  label: 'Satellite Imagery', icon: '🛰️', visible: false, locked: true },
+]
 
-# Load spatial data
-data = gpd.read_file('spatial_data.shp')
+const TOOLS = [
+  { id: 'select',   label: 'Select',   icon: '🖱️', shortcut: 'V' },
+  { id: 'pan',      label: 'Pan',      icon: '✋', shortcut: 'H' },
+  { id: 'zoom-in',  label: 'Zoom In',  icon: '🔍+', shortcut: 'Z' },
+  { id: 'zoom-out', label: 'Zoom Out', icon: '🔍−', shortcut: 'X' },
+  { id: 'measure',  label: 'Measure',  icon: '📏', shortcut: 'M' },
+  { id: 'routing',  label: 'Routing',  icon: '🛤️', shortcut: 'R' },
+  { id: 'point',    label: 'Add Point',    icon: '📍', shortcut: 'P' },
+  { id: 'line',     label: 'Draw Line',    icon: '📐', shortcut: 'L' },
+  { id: 'polygon',  label: 'Draw Polygon', icon: '⬡', shortcut: 'G' },
+  { id: 'buffer',   label: 'Buffer Zone',  icon: '◎', shortcut: 'B' },
+]
 
-# Calculate distance matrix
-coords = list(zip(data['X'], data['Y']))
-dist_matrix = distance.cdist(coords, coords, 'euclidean')
+/* ─────────────────────── drawing simulation state ──────────── */
+const MOCK_VERTICES: { x: number; y: number }[] = [
+  { x: 0.20, y: 0.38 }, { x: 0.30, y: 0.22 }, { x: 0.48, y: 0.18 },
+  { x: 0.62, y: 0.28 }, { x: 0.70, y: 0.45 }, { x: 0.58, y: 0.64 },
+  { x: 0.40, y: 0.72 }, { x: 0.28, y: 0.58 }, { x: 0.20, y: 0.38 },
+]
 
-# Find nearest neighbors
-nearest = []
-for i in range(len(data)):
-    distances = dist_matrix[i]
-    nearest_i = distances.argsort()[1:6]
-    nearest.append(nearest_i)
+export default function GISRoute() {
+  /* preview overlay state */
+  const [activeTool, setActiveTool] = useState('routing')
+  const [layers, setLayers] = useState(LAYERS)
+  const [routeOpacity, setRouteOpacity] = useState(0.8)
+  const [waypointList, setWaypointList] = useState([
+    { id: 1, name: 'Depot Alpha',  x: 22, y: 38 },
+    { id: 2, name: 'Warehouse B',  x: 30, y: 22 },
+    { id: 3, name: 'Distribution', x: 70, y: 45 },
+  ])
+  const [newWpName, setNewWpName] = useState('')
+  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 })
+  const [scale, setScale] = useState('1 : 25 000')
+  const [panelCollapsed, setPanelCollapsed] = useState<'layers' | 'props' | null>(null)
 
-# Spatial statistics
-from esda.moran import Moran
-moran = Moran(data['value'], data.spatial_weights)
-print(f"Moran's I: {moran.I}")`,
-        },
-        {
-          title: 'R Spatial Analysis',
-          language: 'r',
-          code: `library(sp)
-library(spdep)
+  const canvasRef = useRef<HTMLDivElement>(null)
 
-# Load spatial data
-data <- readOGR(dsn = ".", layer = "spatial_data")
+  /* ── active route layer ── */
+  const routeLayer = useMemo(() => layers.find(l => l.id === 'route-1'), [layers])
 
-# Create spatial weights matrix
-nb <- poly2nb(data)
-weights <- nb2listw(nb)
+  /* ── layer toggles ── */
+  const toggleLayer = (id: string) => {
+    setLayers(prev => prev.map(l =>
+      l.id === id && !l.locked ? { ...l, visible: !l.visible } : l
+    ))
+  }
 
-# Calculate Moran's I
-moran <- moran.test(data$value, weights)
-print(moran)
+  /* ── waypoint add ── */
+  const addWaypoint = () => {
+    if (!newWpName.trim()) return
+    setWaypointList(wps => [
+      ...wps,
+      { id: wps.length + 1, name: newWpName, x: 50, y: 50 },
+    ])
+    setNewWpName('')
+  }
 
-# Local Moran's I
-local_moran <- localmoran(data$value, weights)
-data$lisa <- ifelse(local_moran[, 4] < 0.05, 
-                     ifelse(local_moran[, 1] > 0, "High-High", "Low-Low"),
-                     "Not Significant")`,
-        },
-      ],
-    },
-    {
-      tab: 'mapping',
-      title: 'Data Modeling & Mapping',
-      description: 'Professional mapping and geospatial visualization services using R & Python. We create interactive maps, static map production, data visualization, custom symbology, 3D visualization, and web mapping solutions.',
-      icon: '🗺️',
-      features: [
-        'Interactive maps',
-        'Static map production',
-        'Data visualization',
-        'Custom symbology',
-        '3D visualization',
-        'Web mapping',
-      ],
-      price: '$250 - $1,000 per map',
-      detailedFeatures: [
-        'Interactive dashboards with Plotly and Bokeh',
-        'Web map integration with Leaflet and Mapbox',
-        '3D visualization with Three.js and Cesium',
-        'Custom legend and map element design',
-        'Automated map generation',
-      ],
-      codeExamples: [
-        {
-          title: 'Python Interactive Map',
-          language: 'python',
-          code: `import folium
-from folium.plugins import MarkerCluster
+  /* ── mouse tracking on canvas ── */
+  const handleCanvasMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const r = canvasRef.current?.getBoundingClientRect()
+    if (!r) return
+    setCursorPos({
+      x: Math.round(((e.clientX - r.left) / r.width)  * 100) / 100,
+      y: Math.round(((e.clientY - r.top ) / r.height) * 100) / 100,
+    })
+  }
 
-# Create map centered on NY
-m = folium.Map(location=[40.7128, -74.0060], zoom_start=10)
+  /* ═══════════════════════════════════════════════════════════
+     SVG computations – polygon points into %-coords
+  ═══════════════════════════════════════════════════════════ */
+  const polygonPoints = MOCK_VERTICES.map(v => `${v.x * 100}% ${v.y * 100}%`).join(' ')
+  const routeLinePoints = MOCK_VERTICES
+    .slice(0, 5)
+    .map(v => `${v.x * 100}% ${v.y * 100}%`)
+    .join(', ')
 
-# Add marker cluster
-marker_cluster = MarkerCluster().add_to(m)
-
-# Add markers from data
-for idx, row in data.iterrows():
-    folium.Marker(
-        location=[row['lat'], row['lon']],
-        popup=folium.Popup(f"<strong>{row['name']}</strong><br>{row['description']}", 
-                        max_width=300),
-        tooltip=row['name']
-    ).add_to(marker_cluster)
-
-# Save map
-m.save('interactive_map.html')`,
-        },
-        {
-          title: 'R Static Map',
-          language: 'r',
-          code: `library(ggplot2)
-library(sf)
-
-# Load spatial data
-map_data <- st_read("map_data.shp")
-points <- st_read("points.shp")
-
-# Create static map
-ggplot() +
-  geom_sf(data = map_data, aes(fill = value)) +
-  geom_sf(data = points, aes(color = category), size = 2) +
-  scale_fill_viridis_c() +
-  scale_color_brewer(palette = "Set2") +
-  theme_minimal() +
-  theme(
-    legend.position = "bottom",
-    panel.grid = element_blank(),
-    axis.text = element_blank(),
-    axis.title = element_blank()
-  ) +
-  labs(
-    title = "Spatial Distribution Analysis",
-    fill = "Value",
-    color = "Category"
-  )
-
-# Save plot
-ggsave("static_map.png", width = 12, height = 8, dpi = 300)`,
-        },
-      ],
-    },
-    {
-      tab: 'cartography',
-      title: 'Cartography',
-      description: 'Professional cartographic design and map production services. We specialize in map design and layout, custom symbology, color theory and design, legend creation, map projection selection, and data classification.',
-      icon: '🎨',
-      features: [
-        'Map design and layout',
-        'Custom symbology',
-        'Color theory and design',
-        'Legend creation',
-        'Map projection selection',
-        'Data classification',
-      ],
-      price: '$400 - $1,500 per map',
-      detailedFeatures: [
-        'Custom color ramp development',
-        'Map layout and composition',
-        'Typography and label placement',
-        'Georeferencing and coordinate system handling',
-        'Map production workflows',
-      ],
-      codeExamples: [
-        {
-          title: 'QGIS Cartography Styles',
-          language: 'qgis',
-          code: `# Style definition for QGIS
-# Create custom color ramp for temperature
-import qgis
-from qgis.core import QgsGraduatedSymbolRenderer
-
-# Load layer
-layer = iface.activeLayer()
-
-# Create renderer
-renderer = QgsGraduatedSymbolRenderer()
-renderer.setClassAttribute('temperature')
-
-# Create color ramp
-ramp = QgsGradientColorRamp()
-ramp.setColor1(QColor(0, 0, 255))  # Blue
-ramp.setColor2(QColor(255, 0, 0))  # Red
-ramp.setStops([
-    QgsGradientStop(0, QColor(0, 0, 255)),
-    QgsGradientStop(0.5, QColor(255, 255, 0)),
-    QgsGradientStop(1, QColor(255, 0, 0))
-])
-
-# Apply renderer
-layer.setRenderer(renderer)
-layer.triggerRepaint()`,
-        },
-      ],
-    },
-    {
-      tab: 'bathymetry',
-      title: 'Bathymetry',
-      description: 'Marine and underwater mapping services for oceanographic applications. Our services include bathymetric data processing, seafloor mapping, depth analysis, hydrographic surveying, submarine topography, and marine resource assessment.',
-      icon: '🌊',
-      features: [
-        'Bathymetric data processing',
-        'Seafloor mapping',
-        'Depth analysis',
-        'Hydrographic surveying',
-        'Submarine topography',
-        'Marine resource assessment',
-      ],
-      price: '$500 - $2,000 per survey',
-      detailedFeatures: [
-        'Sonar data processing and cleanup',
-        'Digital elevation model (DEM) creation',
-        'Tidal correction',
-        'Seafloor classification',
-        'Marine habitat mapping',
-      ],
-      codeExamples: [
-        {
-          title: 'Bathymetry Data Processing',
-          language: 'python',
-          code: `import numpy as np
-import matplotlib.pyplot as plt
-
-# Load bathymetry data
-bathymetry = np.genfromtxt('bathymetry.txt', delimiter=',')
-
-# Apply tidal correction
-tidal_offset = 1.2  # meters
-corrected_bathymetry = bathymetry - tidal_offset
-
-# Create grid
-x = np.linspace(0, 1000, bathymetry.shape[1])
-y = np.linspace(0, 1000, bathymetry.shape[0])
-X, Y = np.meshgrid(x, y)
-
-# Plot bathymetry
-plt.figure(figsize=(12, 8))
-plt.contourf(X, Y, corrected_bathymetry, cmap='viridis')
-plt.colorbar(label='Depth (m)')
-plt.title('Bathymetric Map')
-plt.xlabel('Easting (m)')
-plt.ylabel('Northing (m)')
-plt.grid(True, alpha=0.3)
-plt.show()`,
-        },
-      ],
-    },
-    {
-      tab: 'scientific',
-      title: 'Scientific Data Analysis',
-      description: 'Advanced scientific data analysis and visualization for research purposes. We specialize in environmental data analysis, climate and weather data, remote sensing analysis, satellite imagery processing, lidar data analysis, and scientific visualization.',
-      icon: '🔬',
-      features: [
-        'Environmental data analysis',
-        'Climate and weather data',
-        'Remote sensing analysis',
-        'Satellite imagery processing',
-        'Lidar data analysis',
-        'Scientific visualization',
-      ],
-      price: '$600 - $2,500 per analysis',
-      detailedFeatures: [
-        'MODIS, Landsat, and Sentinel satellite image processing',
-        'NDVI and vegetation index calculation',
-        'Change detection',
-        'Atmospheric correction',
-        'LiDAR point cloud processing',
-        'DEM and DSM creation',
-      ],
-      codeExamples: [
-        {
-          title: 'Remote Sensing Analysis',
-          language: 'python',
-          code: `import rasterio
-from rasterio.plot import show
-import numpy as np
-import matplotlib.pyplot as plt
-
-# Open satellite image
-with rasterio.open('landsat_image.tif') as src:
-    red = src.read(4)
-    nir = src.read(5)
-    
-# Calculate NDVI
-ndvi = (nir - red) / (nir + red + 1e-8)
-
-# Create NDVI mask
-ndvi_mask = np.where(ndvi > 0.3, 1, 0)
-
-# Plot results
-fig, axes = plt.subplots(1, 3, figsize=(15, 5))
-show(red, ax=axes[0], cmap='gray', title='Red Band')
-show(nir, ax=axes[1], cmap='gray', title='NIR Band')
-show(ndvi, ax=axes[2], cmap='RdYlGn', title='NDVI')
-plt.tight_layout()
-plt.show()
-
-# Calculate statistics
-mean_ndvi = np.mean(ndvi[ndvi > -1])
-max_ndvi = np.max(ndvi[ndvi > -1])
-min_ndvi = np.min(ndvi[ndvi > -1])
-print(f"Mean NDVI: {mean_ndvi:.3f}")
-print(f"Max NDVI: {max_ndvi:.3f}")
-print(f"Min NDVI: {min_ndvi:.3f}")`,
-        },
-      ],
-    },
-  ]
-
-  const currentService = services.find(s => s.tab === activeTab) || services[0]
-
+  /* ═══════════════════════════════════════════════════════════
+     render
+  ═══════════════════════════════════════════════════════════ */
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-      {/* Hero Section */}
-      <section className="py-20 px-6">
-        <div className="max-w-7xl mx-auto text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
-          >
-            GIS & Geospatial Services
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto"
-          >
-            Comprehensive GIS and geospatial services including data analysis, modeling, mapping, cartography, bathymetry, and scientific data analysis using R, Python, and other advanced tools.
-          </motion.p>
-        </div>
-      </section>
+    <div className="flex flex-col h-screen overflow-hidden bg-background">
 
-      {/* Service Tabs */}
-      <section className="py-8 px-6 border-t border-gray-200 dark:border-gray-800">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-wrap justify-center gap-4 mb-12">
-            {services.map((service) => (
-              <button
-                key={service.tab}
-                onClick={() => setActiveTab(service.tab)}
-                className={`flex items-center px-4 py-2 font-medium transition-all ${
-                  activeTab === service.tab
-                    ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
-                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500'
-                }`}
-              >
-                <span className="text-2xl mr-3">{service.icon}</span>
-                {service.title}
-              </button>
+      {/* ══ TOP TITLE BAR ══════════════════════════════════ */}
+      <div className="flex items-center justify-between px-4 h-9 shrink-0
+                      bg-secondary/60 border-b border-border select-none">
+        <div className="flex items-center gap-2">
+          <span className="text-base">🗺️</span>
+          <span className="text-sm font-medium text-foreground">
+            GeoRoute Pro — Unfiltered GIS
+          </span>
+        </div>
+        <div className="flex items-center gap-3 text-xs text-muted-foreground">
+          <button
+            onClick={() => setPanelCollapsed(p =>
+              p !== 'layers' ? 'layers' : null
+            )}
+            className={`hover:text-foreground ${panelCollapsed === 'layers' ? 'text-primary' : ''}`}
+          >
+            {panelCollapsed === 'layers' ? '▸ Layers' : '◂ Layers'}
+          </button>
+          <button
+            onClick={() => setPanelCollapsed(p =>
+              p !== 'props' ? 'props' : null
+            )}
+            className={`hover:text-foreground ${panelCollapsed === 'props' ? 'text-primary' : ''}`}
+          >
+            {panelCollapsed === 'props' ? '▸ Props' : '◂ Properties'}
+          </button>
+          <span className="opacity-50">|</span>
+          <span>v 2.4.1</span>
+        </div>
+      </div>
+
+      {/* ══ TOOL BAR ═══════════════════════════════════════ */}
+      <div className="flex items-center gap-1 px-3 h-11 shrink-0 border-b border-border
+                      bg-card/70 backdrop-blur-sm select-none">
+
+        {/* ── navigation group ── */}
+        <div className="flex items-center gap-0.5 pr-2 mr-2 border-r border-border/50">
+          {TOOLS.slice(0, 5).map(t => (
+            <button
+              key={t.id}
+              onClick={() => setActiveTool(t.id)}
+              title={`${t.label} (${t.shortcut})`}
+              className={cn(
+                'flex flex-col items-center justify-center gap-0.5 px-2.5 py-1 rounded-apple text-[10px]',
+                'transition-colors duration-150 w-12 h-[38px]',
+                activeTool === t.id
+                  ? 'bg-primary/20 text-primary'
+                  : 'text-muted-foreground hover:bg-border/40 hover:text-foreground',
+              )}
+            >
+              <span className="text-sm leading-none">{t.icon}</span>
+              <span className="leading-none">{t.label}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* ── draw group ── */}
+        <div className="flex items-center gap-0.5 pr-2 mr-2 border-r border-border/50">
+          {TOOLS.slice(5, 10).map(t => (
+            <button
+              key={t.id}
+              onClick={() => setActiveTool(t.id)}
+              title={`${t.label} (${t.shortcut})`}
+              className={cn(
+                'flex flex-col items-center justify-center gap-0.5 px-2.5 py-1 rounded-apple text-[10px]',
+                'transition-colors duration-150 w-12 h-[38px]',
+                activeTool === t.id
+                  ? 'bg-primary/20 text-primary'
+                  : 'text-muted-foreground hover:bg-border/40 hover:text-foreground',
+              )}
+            >
+              <span className="text-sm leading-none">{t.icon}</span>
+              <span className="leading-none">{t.label}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* ── active tool indicator ── */}
+        <div className="ml-auto flex items-center gap-2">
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+            {TOOLS.find(t => t.id === activeTool)?.label}
+          </div>
+        </div>
+      </div>
+
+      {/* ══ MAIN AREA ════════════════════════════════════════ */}
+      <div className="flex flex-1 overflow-hidden">
+
+        {/* ── LAYERS PANEL (left) ── */}
+        <div
+          className={cn(
+            'flex flex-col border-r border-border bg-card/40 backdrop-blur-sm select-none',
+            'transition-[width] duration-200 ease-in-out',
+            panelCollapsed === 'layers' ? 'w-0 overflow-hidden !border-r-0' : 'w-56 shrink-0',
+          )}
+        >
+          {/* panel header */}
+          <div className="flex items-center justify-between px-3 h-9 shrink-0
+                          border-b border-border bg-secondary/30 text-xs font-medium text-muted-foreground uppercase tracking-wider">
+            <span>Layers &amp; Routing</span>
+            <button
+              onClick={() => setLayers(l => l.map(l =>
+                l.id === 'route-1' || l.id === 'waypoints' || l.id === 'heat-map'
+                  ? { ...l, visible: true }
+                  : l
+              ))}
+              className="hover:text-foreground transition-colors"
+              title="Show routing components"
+            >
+              ▶
+            </button>
+          </div>
+
+          {/* layer tree */}
+          <div className="flex-1 overflow-y-auto py-1">
+            {layers.map(layer => (
+              <LayerRow key={layer.id} layer={layer} onToggle={toggleLayer} />
             ))}
           </div>
 
-          {/* Service Details */}
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
-            className="glass-card p-8"
-          >
-            <div className="flex flex-col md:flex-row gap-8">
-              <div className="md:w-1/2">
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-3xl mb-6">
-                  {currentService.icon}
-                </div>
-                <h2 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">
-                  {currentService.title}
-                </h2>
-                <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
-                  {currentService.description}
-                </p>
-                <div className="mb-6">
-                  <div className="text-2xl font-bold text-blue-600 dark:text-blue-400 mb-2">
-                    {currentService.price}
-                  </div>
-                  <div className="text-sm text-gray-500 dark:text-gray-500">
-                    Starting from
-                  </div>
-                </div>
-                <Link
-                  href="/auth"
-                  className="inline-flex items-center px-6 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all"
-                >
-                  Get Started
-                </Link>
-              </div>
-
-              <div className="md:w-1/2">
-                <h3 className="text-xl font-bold mb-6 text-gray-900 dark:text-white">
-                  Key Features
-                </h3>
-                <ul className="space-y-4">
-                  {currentService.features.map((feature, index) => (
-                    <li key={index} className="flex items-start">
-                      <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center text-white text-xs font-bold mr-3 mt-1 flex-shrink-0">
-                        ✓
-                      </div>
-                      <span className="text-gray-700 dark:text-gray-300">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          {/* routing card */}
+          <div className="mx-2 mb-2 p-2.5 rounded-lg bg-primary/8 border border-primary/20 text-xs">
+            <div className="flex items-center gap-1.5 mb-2">
+              <span>🛤️</span>
+              <span className="font-medium text-foreground">Route A — Active</span>
+              <span className="ml-auto w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse shrink-0" />
+            </div>
+            <div className="flex gap-2 mb-2">
+              <button
+                onClick={() => {
+                  setLayers(l => l.map(l =>
+                    l.id === 'route-1' ? { ...l, visible: !l.visible } : l
+                  ))
+                  setRouteOpacity(o => o === 0 ? 0.8 : 0)
+                }}
+                className="flex-1 h-6 rounded border border-border text-xs
+                           hover:bg-border/40 transition-colors"
+              >
+                {routeOpacity === 0 ? 'Show Route' : 'Hide Route'}
+              </button>
+              <button className="flex-1 h-6 rounded border border-border text-xs
+                                 hover:bg-border/40 transition-colors">
+                Edit
+              </button>
             </div>
 
-            {/* Detailed Features */}
-            {currentService.detailedFeatures && (
-              <div className="mt-12">
-                <h3 className="text-xl font-bold mb-6 text-gray-900 dark:text-white">
-                  Detailed Capabilities
-                </h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {currentService.detailedFeatures.map((feature, index) => (
-                    <div key={index} className="flex items-center p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                      <div className="w-4 h-4 rounded-full bg-blue-500 mr-3 flex-shrink-0"></div>
-                      <span className="text-gray-700 dark:text-gray-300 text-sm">{feature}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+            <div className="space-y-1">
+              {waypointList.map(wp => (
+                <WpRow
+                  key={wp.id}
+                  wp={wp}
+                  onRemove={id =>
+                    setWaypointList(wps => wps.filter(w => w.id !== id))
+                  }
+                />
+              ))}
+            </div>
 
-            {/* Code Examples */}
-            {currentService.codeExamples && currentService.codeExamples.length > 0 && (
-              <div className="mt-12">
-                <h3 className="text-xl font-bold mb-6 text-gray-900 dark:text-white">
-                  Code Examples
-                </h3>
-                <div className="space-y-6">
-                  {currentService.codeExamples.map((example, index) => (
-                    <div key={index} className="bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden">
-                      <div className="bg-gray-200 dark:bg-gray-700 px-4 py-2 flex justify-between items-center">
-                        <span className="font-medium text-gray-700 dark:text-gray-300 text-sm">{example.title}</span>
-                        <span className="text-xs text-gray-600 dark:text-gray-400">{example.language}</span>
-                      </div>
-                      <pre className="p-4 overflow-x-auto text-sm text-gray-800 dark:text-gray-200">
-                        <code>{example.code}</code>
-                      </pre>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </motion.div>
+            <div className="mt-2 flex gap-1">
+              <input
+                value={newWpName}
+                onChange={e => setNewWpName(e.target.value)}
+                onKeyDown={e => e.key === 'Enter' && addWaypoint()}
+                placeholder="Add waypoint…"
+                className="flex-1 min-w-0 h-6 px-2 rounded border border-border
+                           bg-background text-xs text-foreground
+                           focus:outline-none focus:ring-1 focus:ring-primary/40"
+              />
+              <button
+                onClick={addWaypoint}
+                className="h-6 px-2.5 rounded bg-primary text-white text-xs
+                           font-medium hover:bg-primary/80 transition-colors shrink-0"
+              >
+                + Add
+              </button>
+            </div>
+          </div>
         </div>
-      </section>
 
-      {/* GIS Technologies */}
-      <section className="py-24 px-6 bg-gray-50 dark:bg-gray-950">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Technologies We Use
-            </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              Our GIS services are powered by state-of-the-art tools and technologies
-            </p>
+        {/* ── CANVAS ── */}
+        <div
+          ref={canvasRef}
+          onMouseMove={handleCanvasMove}
+          className="flex-1 relative bg-[url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><line x1=%22200%22 y1=%220%22 x2=%220%22 y2=%220%22 stroke=%22%23e5e7eb%22 stroke-width=%220.5%22 stroke-dasharray=%224%204%22/><line x1=%220%22 y1=%22200%22 x2=%220%22 y2=%220%22 stroke=%22%23e5e7eb%22 stroke-width=%220.5%22 stroke-dasharray=%224%204%22/></svg>')] dark:bg-[url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><line x1=%22200%22 y1=%220%22 x2=%220%22 y2=%220%22 stroke=%22%23234d2b%22 stroke-width=%220.5%22 stroke-dasharray=%224%204%22/><line x1=%220%22 y1=%22200%22 x2=%220%22 y2=%220%22 stroke=%22%23234d2b%22 stroke-width=%220.5%22 stroke-dasharray=%224%204%22/></svg>')] bg-[length:160px_160px] cursor-crosshair overflow-hidden">
+
+          {/* ── simulated map context ── */}
+          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+
+            {/* land masses – dark green-ish blocks */}
+            {[
+              'M10 20 Q18 12,28 18 T48 22 Q60 20,72 28 T88 24 Q92 30,88 40 T80 55 Q90 65,80 72 T65 78 Q56 85,48 78 T32 82 Q22 85,18 76 T8 62 Q4 50,10 40 T10 20Z',
+              'M30 55 Q36 50,42 54 T58 52 Q65 56,62 65 T52 72 Q44 76,36 70 T30 55Z',
+            ].map((d, i) => (
+              <path key={i} d={d} fill="var(--muted)" opacity="0.12" />
+            ))}
+
+            {/* water bodies */}
+            <path d="M2 68 Q12 72,22 66 T40 72 Q50 70,58 74 T78 68 Q84 64,80 56 T88 50 Q72 62,58 56 T38 58 Q22 62,10 56 T2 68Z"
+                  fill="var(--accent)" opacity="0.06" />
+
+            {/* heatmap grid */}
+            {[...Array(12)].map((_, i) => (
+              [...Array(8)].map((_, j) => {
+                const intensity = Math.random() * 0.3
+                return (
+                  <rect
+                    key={`hm-${i}-${j}`}
+                    x={8 + i * 7}
+                    y={15 + j * 9}
+                    width="6.5"
+                    height="8"
+                    rx="1"
+                    fill={intensity > 0.2 ? 'var(--accent)' : 'var(--border)'}
+                    opacity={intensity}
+                  />
+                )
+              })
+            ))}
+
+            {/* building blocks */}
+            {[
+              [14,30,3,2],[20,28,1,3],[65,48,3,2],[72,42,1,2],[25,60,2,2],[68,65,2,1],
+            ].map(([bx,by,bw,bh], i) => (
+              <rect
+                key={`bld-${i}`}
+                x={bx - bw / 2}
+                y={by}
+                width={bw}
+                height={bh}
+                rx="0.4"
+                fill="var(--muted)"
+                opacity="0.35"
+              />
+            ))}
+
+            {/* ── ACTIVE ROUTE polygon (filled) ── */}
+            {routeOpacity > 0 && (
+              <>
+                <polygon
+                  points={polygonPoints}
+                  fill="var(--primary)"
+                  opacity={routeOpacity * 0.18}
+                  stroke="var(--primary)"
+                  strokeWidth="0.4"
+                  strokeDasharray="0"
+                  vectorEffect="non-scaling-stroke"
+                />
+                {/* route line (first 5 vertices) */}
+                <polyline
+                  points={polygonPoints
+                    .split(' ')
+                    .slice(0, 5)
+                    .join(' ')
+                  }
+                  fill="none"
+                  stroke="var(--primary)"
+                  strokeWidth="0.7"
+                  strokeLinejoin="round"
+                  opacity={routeOpacity}
+                  vectorEffect="non-scaling-stroke"
+                />
+                {/* direction arrows */}
+                {MOCK_VERTICES.slice(0, 4).map((v, i) => {
+                  const nxt = MOCK_VERTICES[i + 1]
+                  if (!nxt) return null
+                  const mx = (v.x + nxt.x) / 2
+                  const my = (v.y + nxt.y) / 2
+                  const angle = Math.atan2((nxt.y - v.y), (nxt.x - v.x)) * 180 / Math.PI
+                  return (
+                    <polygon
+                      key={`arr-${i}`}
+                      points={`${mx*100-0.6}%,${my*100-0.3}% ${mx*100}%,${my*100+0.3}% ${mx*100+0.6}%,${my*100-0.3}%`}
+                      fill="var(--primary)"
+                      opacity={routeOpacity}
+                      transform={`rotate(${angle}, ${mx*100}%, ${my*100}%) translate(0, -50%) scale(1.4)`}
+                    />
+                  )
+                })}
+                {/* vertices */}
+                {MOCK_VERTICES.map((v, i) => (
+                  <circle
+                    key={`vtx-${i}`}
+                    cx={v.x * 100}
+                    cy={v.y * 100}
+                    r="0.7"
+                    fill="var(--primary)"
+                    opacity={routeOpacity * 0.9}
+                  />
+                ))}
+              </>
+            )}
+
+            {/* ── waypoint markers ── */}
+            {layers.find(l => l.id === 'waypoints')?.visible && waypointList.map(wp => (
+              <g key={`wp-${wp.id}`} transform={`translate(${wp.x}, ${wp.y})`}>
+                <circle r="1.3" fill="var(--accent)" opacity="0.8" />
+                <circle r="0.6" fill="white" />
+                {/* ring on hover */}
+                <circle r="2" fill="none" stroke="var(--accent)" strokeWidth="0.2"
+                  opacity="0.4"
+                  className="animate-[ping_1.5s_ease-in-out_infinite]" />
+              </g>
+            ))}
+          </svg>
+
+          {/* ── compass rose ── */}
+          <div className="absolute top-4 right-4 w-14 h-14 rounded-full
+                          bg-card/80 backdrop-blur-md border border-border
+                          flex items-center justify-center shadow-apple">
+            <svg viewBox="0 0 40 40" className="w-10 h-10 text-muted-foreground">
+              <path d="M20 4 L23 16 L20 14 L17 16 Z" fill="var(--foreground)" />
+              <path d="M20 36 L23 24 L20 26 L17 24 Z" fill="var(--border)" />
+              <path d="M4 20 L16 17 L14 20 L16 23 Z" fill="var(--border)" />
+              <path d="M36 20 L24 17 L26 20 L24 23 Z" fill="var(--border)" />
+              <circle cx="20" cy="20" r="1.5" fill="var(--primary)" />
+              <text x="20" y="9" textAnchor="middle" fontSize="5" fill="var(--foreground)" fontWeight="bold">N</text>
+            </svg>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          {/* ── scale bar ── */}
+          <div className="absolute bottom-4 right-4 flex flex-col items-end gap-1">
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md
+                            bg-card/80 backdrop-blur-md border border-border text-[11px] text-muted-foreground">
+              <div className="flex items-center gap-0.5">
+                {[0,1,2,3,4].map(i => (
+                  <span
+                    key={i}
+                    className="w-[18px] h-1.5 bg-foreground/40"
+                    style={{ opacity: i === 4 ? 0 : undefined }}
+                  />
+                ))}
+              </div>
+              <span>≈ 500 m</span>
+            </div>
+          </div>
+
+          {/* ── coordinate HUD (top-left) ── */}
+          <div className="absolute top-3 left-3 flex flex-col gap-1">
+            <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md
+                            bg-card/85 backdrop-blur-md border border-border text-[11px] text-muted-foreground font-mono">
+              <svg className="w-3 h-3 text-muted-foreground" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M8 1A4 4 0 0 0 4 5c0 2.5 1.5 4.5 4 6.09V14H6a1 1 0 100 2h4a1 1 0 100-2H12v-2.91C16.5 9.5 18 7.5 18 5a4 4 0 0 0-4-4" />
+              </svg>
+              <span>EPSG:3857</span>
+            </div>
+            <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md
+                            bg-card/85 backdrop-blur-md border border-border text-[11px] font-mono">
+              <span className="text-muted-foreground">COORD</span>
+              <span className="text-foreground">{cursorPos.x.toFixed(4)}°E</span>
+              <span className="text-foreground">{cursorPos.y.toFixed(4)}°N</span>
+            </div>
+          </div>
+
+          {/* ── zoom controls (right) ── */}
+          <div className="absolute right-3 top-1/2 -translate-y-1/2 flex flex-col gap-0.5">
             {[
-              { name: 'R', icon: '📊', color: 'blue' },
-              { name: 'Python', icon: '🐍', color: 'orange' },
-              { name: 'QGIS', icon: '🗺️', color: 'green' },
-              { name: 'ArcGIS', icon: '🏛️', color: 'red' },
-              { name: 'PostGIS', icon: '🗄️', color: 'blue' },
-              { name: 'Leaflet', icon: '🍃', color: 'green' },
-              { name: 'Mapbox', icon: '🗺️', color: 'blue' },
-              { name: 'GDAL', icon: '🌍', color: 'orange' },
-            ].map((tech, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="glass-card p-6 text-center"
+              { label: '+', action: () => {} },
+              { label: '−', action: () => {} },
+            ].map((btn, i) => (
+              <button
+                key={i}
+                onClick={btn.action}
+                className="w-8 h-8 rounded-md bg-card/85 backdrop-blur-md border border-border
+                           flex items-center justify-center text-sm text-muted-foreground
+                           hover:text-foreground hover:bg-card transition-colors"
               >
-                <div className="text-4xl mb-4">{tech.icon}</div>
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white">
-                  {tech.name}
-                </h3>
-              </motion.div>
+                {btn.label}
+              </button>
+            ))}
+            <button className="w-8 h-8 rounded-md bg-card/85 backdrop-blur-md border border-border
+                              flex items-center justify-center text-xs text-muted-foreground
+                              hover:text-foreground hover:bg-card transition-colors font-mono">
+              ⊙
+            </button>
+          </div>
+
+          {/* ── empty-state overlay when no routing layer ── */}
+          {!routeLayer?.visible && (
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="px-8 py-4 rounded-xl bg-card/80 backdrop-blur-md border border-border shadow-apple">
+                <p className="text-sm text-muted-foreground">
+                  Showing layer preview — enable an active route in the Layers panel to begin routing
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* ── PROPERTIES PANEL (right) ── */}
+        <div
+          className={cn(
+            'flex flex-col border-l border-border bg-card/40 backdrop-blur-sm transition-[width] duration-200 ease-in-out',
+            panelCollapsed === 'props' ? 'w-0 overflow-hidden !border-l-0' : 'w-60 shrink-0',
+          )}
+        >
+          {/* panel header */}
+          <div className="flex items-center justify-between px-3 h-9 shrink-0
+                          border-b border-border bg-secondary/30 text-xs font-medium text-muted-foreground uppercase tracking-wider">
+            <span>Properties</span>
+            <button
+              onClick={() => setLayers(l => l.map(l =>
+                l.id === 'waypoints' || l.id === 'buildings' || l.id === 'boundaries'
+                  ? { ...l, visible: true }
+                  : l
+              ))}
+              className="hover:text-foreground transition-colors"
+              title="Show layer components"
+            >
+              ▶
+            </button>
+          </div>
+
+          {/* ── route a properties ── */}
+          <div className="p-3 border-b border-border/60">
+            <h3 className="text-xs font-semibold text-foreground uppercase tracking-wider mb-2">Route A – North</h3>
+            <PropRow label="Status" value="Active"   ok />
+            <PropRow label="Distance" value="24.3 km" />
+            <PropRow label="Est. Duration" value="18 min" />
+            <PropRow label="Efficiency" value="87 %"   ok />
+            <PropSlider label="Opacity" value={routeOpacity}
+                        onChange={setRouteOpacity} />
+            <PropSelect label="Routing Profile" options={['Car', 'Cycling', 'Walk', 'Heavy Truck']} />
+            <PropSelect label="Avoid" options={['Tolls', 'Ferries', 'Traffic']} />
+          </div>
+
+          {/* ── waypoint properties ── */}
+          <div className="p-3 border-b border-border/60">
+            <h3 className="text-xs font-semibold text-foreground uppercase tracking-wider mb-2">Waypoints</h3>
+            {waypointList.map(wp => (
+              <div key={wp.id} className="flex items-center justify-between py-1 px-1 rounded
+                                           hover:bg-border/30 transition-colors group">
+                <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <span className="w-5 h-5 rounded-full bg-primary/20 text-primary flex items-center justify-center text-[10px] font-bold">
+                    {wp.id}
+                  </span>
+                  <span className="text-foreground">{wp.name}</span>
+                </div>
+                <button
+                  onClick={() => setWaypointList(wps => wps.filter(w => w.id !== wp.id))}
+                  className="text-muted-foreground hover:text-destructive opacity-0 group-hover:opacity-100 transition-[opacity] text-[10px] leading-none"
+                >
+                  ✕
+                </button>
+              </div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* CTA Section */}
-      <section className="py-20 px-6 relative overflow-hidden bg-gradient-to-br from-blue-600 to-purple-600">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+          {/* ── visible layers info ── */}
+          <div className="p-3 flex-1 overflow-y-auto">
+            <h3 className="text-xs font-semibold text-foreground uppercase tracking-wider mb-2">Layer Visibility</h3>
+            <div className="space-y-1">
+              {layers.filter(l => l.visible).map(l => (
+                <div key={l.id} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <span>{l.icon}</span>
+                  <span>{l.label}</span>
+                </div>
+              ))}
+            </div>
+            <div className="mt-3 pt-2 border-t border-border/60 space-y-1">
+              <div className="flex justify-between text-xs">
+                <span className="text-muted-foreground">Total Layers</span>
+                <span className="text-foreground font-mono">{layers.length}</span>
+              </div>
+              <div className="flex justify-between text-xs">
+                <span className="text-muted-foreground">Visible</span>
+                <span className="text-foreground font-mono">
+                  {layers.filter(l => l.visible).length}
+                </span>
+              </div>
+              <div className="flex justify-between text-xs">
+                <span className="text-muted-foreground">Scale</span>
+                <span className="text-foreground font-mono">{scale}</span>
+              </div>
+            </div>
+          </div>
         </div>
-        
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
-            Ready to Leverage GIS for Your Project?
-          </h2>
-          <p className="text-xl text-blue-100 mb-12 max-w-2xl mx-auto">
-            Contact us today to discuss how our GIS services can help you with your geospatial projects
-          </p>
-          <Link
-            href="/book"
-            className="px-8 py-4 bg-white text-blue-600 rounded-full font-semibold hover:shadow-2xl hover:shadow-white/50 transition-all transform hover:-translate-y-1"
-          >
-            Book a Consultation
-          </Link>
+      </div>
+
+      {/* ══ STATUS BAR ════════════════════════════════════════ */}
+      <div className="flex items-center justify-between h-7 shrink-0 px-4
+                      bg-secondary/80 border-t border-border text-[11px]
+                      text-muted-foreground select-none">
+        <div className="flex items-center gap-5">
+          <StatusTag icon="🔋" label="Online" green />
+          <StatusTag icon="📡" label="GPS OK" green />
+          <span>EPSG:3857</span>
+          <span>Scale — {scale}</span>
+          <span>Canvas — 1920 × 1080</span>
+          <span className="font-mono">
+            Cursor 📍 {cursorPos.x.toFixed(4)}°E, {cursorPos.y.toFixed(4)}°N
+          </span>
         </div>
-      </section>
+        <div className="flex items-center gap-3">
+          <span className="flex items-center gap-1">
+            Layers: {layers.filter(l => l.visible).length} / {layers.length}
+          </span>
+          <span>
+            Waypoints: {waypointList.length}
+          </span>
+          <span className={routeLayer?.visible ? 'text-green-500' : 'text-muted-foreground'}>
+            ● Routing {routeLayer?.visible ? 'Active' : 'Idle'}
+          </span>
+        </div>
+      </div>
     </div>
+  )
+}
+
+/* ───────────────────────────────── sub-components ──────────────────────────── */
+
+function LayerRow({
+                     layer,
+                     onToggle,
+                   }: {
+  layer: typeof LAYERS[number]
+  onToggle: (id: string) => void
+}) {
+  return (
+    <button
+      onClick={() => onToggle(layer.id)}
+      disabled={layer.locked}
+      className={cn(
+        'flex items-center gap-2 w-full px-3 py-1.5 text-xs transition-colors',
+        layer.visible
+          ? 'text-foreground'
+          : 'text-muted-foreground opacity-55',
+        layer.locked
+          ? 'cursor-not-allowed opacity-80'
+          : 'cursor-pointer hover:bg-border/30',
+        layer.route && 'bg-primary/5 border-l-2 border-primary pl-2',
+      )}
+    >
+      <span className="text-sm opacity-70 pointer-events-none">{layer.icon}</span>
+      <span className="flex-1 text-left truncate pointer-events-none">{layer.label}</span>
+      <span className="pointer-events-none">
+        {layer.visible
+          ? (layer.locked
+            ? '◎'
+            : <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 text-foreground" fill="currentColor">
+              <path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 13A6 6 0 112 8a6 6 0 018 0z" />
+              <path d="M8 4a1 1 0 011 1v4.586l2.707 2.707a1 1 0 01-1.414 1.414l-3-3A1 1 0 018 9V5a1 1 0 011-1z" />
+            </svg>
+          )
+          : <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 text-muted-foreground" fill="currentColor">
+            <path d="M2 4.5A3.5 3.5 0 015.5 1h5A3.5 3.5 0 0114 4.5v7a3.5 3.5 0 01-3.5 3.5h-5A3.5 3.5 0 012 11.5v-7z" />
+            <path d="M8 1C4.134 1 1 4.134 1 8s3.134 7 7 7 7-3.134 7-7-3.134-7-7-7zm0 13C5.238 14 2 10.762 2 7S5.238 0 8 0s6 3.238 6 7-3.238 7-6 7z" opacity=".3" />
+            <path d="M8 4a1 1 0 011 1v3.586l2.707 2.707a1 1 0 01-1.414 1.414l-3-3A1 1 0 018 8V5a1 1 0 011-1z" />
+          </svg>
+        }
+      </span>
+    </button>
+  )
+}
+
+function PropRow({ label, value, ok }: { label: string; value: string; ok?: boolean }) {
+  return (
+    <div className="flex items-center justify-between py-0.5 text-[11px]">
+      <span className="text-muted-foreground">{label}</span>
+      <span className={cn(
+        'font-mono',
+        ok ? 'text-green-500' : 'text-foreground',
+      )}>
+        {value}
+      </span>
+    </div>
+  )
+}
+
+function PropSlider({
+                      label,
+                      value,
+                      onChange,
+                    }: {
+  label: string
+  value: number
+  onChange: (v: number) => void
+}) {
+  return (
+    <div className="flex flex-col gap-1 py-1">
+      <div className="flex justify-between text-[11px]">
+        <span className="text-muted-foreground">{label}</span>
+        <span className="font-mono text-foreground">{Math.round(value * 100)}%</span>
+      </div>
+      <input
+        type="range"
+        min="0" max="1" step="0.05"
+        value={value}
+        onChange={e => onChange(parseFloat(e.target.value))}
+        className="w-full h-1 rounded appearance-none accent-primary cursor-pointer bg-border"
+      />
+    </div>
+  )
+}
+
+function PropSelect({
+                      label,
+                      options,
+                    }: {
+  label: string
+  options: string[]
+}) {
+  return (
+    <div className="flex flex-col gap-1 py-0.5">
+      <label className="text-[11px] text-muted-foreground">{label}</label>
+      <select
+        className="h-6 px-2 rounded border border-border bg-background text-xs text-foreground
+                   focus:outline-none focus:ring-1 focus:ring-primary/40 cursor-pointer"
+      >
+        {options.map(o => <option key={o}>{o}</option>)}
+      </select>
+    </div>
+  )
+}
+
+function WpRow({
+                 wp,
+                 onRemove,
+               }: {
+  wp: { id: number; name: string; x: number; y: number }
+  onRemove: (id: number) => void
+}) {
+  return (
+    <div className="flex items-center gap-1.5 py-0.5 px-1 rounded
+                    hover:bg-border/30 transition-colors group cursor-default">
+      <span className="w-4 h-4 rounded-full bg-primary/20 text-primary flex items-center justify-center text-[9px] font-bold">
+        {wp.id}
+      </span>
+      <span className="flex-1 text-xs text-foreground truncate">{wp.name}</span>
+      <span className="text-[10px] text-muted-foreground font-mono">
+        {wp.x},{wp.y}
+      </span>
+      <button
+        onClick={() => onRemove(wp.id)}
+        className="text-muted-foreground hover:text-destructive opacity-0 group-hover:opacity-100
+                   transition-[opacity] text-[10px] leading-none"
+      >
+        ✕
+      </button>
+    </div>
+  )
+}
+
+function StatusTag({ icon, label, green }: { icon: string; label: string; green?: boolean }) {
+  return (
+    <span className="flex items-center gap-1">
+      <span>{icon}</span>
+      <span className={green ? 'text-green-500' : ''}>{label}</span>
+    </span>
   )
 }
