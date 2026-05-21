@@ -58,7 +58,7 @@ export default function About() {
     {
       year: '2021',
       title: 'Founded',
-      description: 'Flex was founded with a mission to revolutionize business and personal banking.'
+      description: 'Unfiltered was founded with a mission to revolutionize business and personal banking.'
     },
     {
       year: '2022',
@@ -78,7 +78,7 @@ export default function About() {
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-blue-900 dark:to-indigo-900">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-green-50 to-emerald-50 dark:from-slate-900 dark:via-emerald-900 dark:to-emerald-900">
       {/* Hero Section */}
       <section className="py-24 px-6">
         <div className="max-w-7xl mx-auto">
@@ -90,7 +90,7 @@ export default function About() {
           >
             <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6">
               About
-              <span className="text-primary"> Flex</span>
+              <span className="text-primary"> Unfiltered</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
               We're on a mission to revolutionize how businesses and individuals manage their finances, 
@@ -197,7 +197,7 @@ export default function About() {
               Leadership Team
             </h2>
             <p className="text-lg text-muted-foreground">
-              The experts behind Flex's innovation
+              The experts behind Unfiltered's innovation
             </p>
           </motion.div>
 

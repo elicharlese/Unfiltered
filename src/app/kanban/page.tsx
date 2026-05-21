@@ -86,7 +86,7 @@ const KanbanBoard = () => {
 
   const getStageColor = (color: string) => {
     switch (color) {
-      case 'blue': return 'bg-blue-50 border-blue-200 dark:bg-blue-900/20 dark:border-blue-700'
+      case 'blue': return 'bg-green-50 border-blue-200 dark:bg-emerald-900/20 dark:border-blue-700'
       case 'green': return 'bg-green-50 border-green-200 dark:bg-green-900/20 dark:border-green-700'
       case 'yellow': return 'bg-yellow-50 border-yellow-200 dark:bg-yellow-900/20 dark:border-yellow-700'
       case 'orange': return 'bg-orange-50 border-orange-200 dark:bg-orange-900/20 dark:border-orange-700'
@@ -111,7 +111,7 @@ const KanbanBoard = () => {
               </p>
             </div>
             <div className="flex gap-3">
-              <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+              <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
                 + Add Pitch
               </button>
               <button className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
@@ -165,7 +165,7 @@ const KanbanBoard = () => {
             {/* Stats */}
             <div className="flex gap-6">
               <div className="text-center">
-                <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
+                <div className="text-2xl font-bold text-green-600 dark:text-green-400">
                   {filteredPitches.length}
                 </div>
                 <div className="text-sm text-gray-600 dark:text-gray-400">Total Pitches</div>
@@ -288,7 +288,7 @@ const KanbanBoard = () => {
                   <span className={`px-3 py-1 rounded-full border ${getPriorityColor(selectedPitch.priority)}`}>
                     {selectedPitch.priority} priority
                   </span>
-                  <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full">
+                  <span className="px-3 py-1 bg-blue-100 dark:bg-emerald-900 text-green-700 dark:text-green-300 rounded-full">
                     {selectedPitch.sector}
                   </span>
                   {selectedPitch.safeSigned && (
@@ -389,7 +389,7 @@ const KanbanBoard = () => {
             )}
 
             <div className="mt-6 flex gap-3">
-              <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+              <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
                 Edit Pitch
               </button>
               <button className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">

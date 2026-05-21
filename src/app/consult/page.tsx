@@ -1,680 +1,559 @@
 'use client'
 
-import { useState, useEffect, useRef, useCallback } from 'react'
-import * as THREE from 'three'
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import Link from 'next/link'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { useECommerce } from '@/contexts/ECommerceContext'
 
-interface SceneObject {
-  id: string
-  name: string
-  type: 'camera' | 'light' | 'mesh'
-  visible: boolean
-  locked: boolean
-  data?: any
-}
+export default function Consult() {
+  const [activeTab, setActiveTab] = useState('overview')
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    company: '',
+    service: '',
+    message: '',
+    phone: '',
+  })
+  const [submitted, setSubmitted] = useState(false)
+  const { addToCart } = useECommerce()
+  const [addedToCart, setAddedToCart] = useState<string | null>(null)
 
-const Builder3D = () => {
-  const mountRef = useRef<HTMLDivElement>(null)
-  const sceneRef = useRef<THREE.Scene | null>(null)
-  const rendererRef = useRef<THREE.WebGLRenderer | null>(null)
-  const cameraRef = useRef<THREE.PerspectiveCamera | null>(null)
-  const frameRef = useRef<number>(0)
-  
-  const [activeTab, setActiveTab] = useState<'objects' | 'assets'>('objects')
-  const [selectedObject, setSelectedObject] = useState<string | null>(null)
-  const [viewportMode, setViewportMode] = useState<'perspective' | 'orthographic'>('perspective')
-  const [bgColor, setBgColor] = useState('#FAFAFA')
-  const [gridPlane, setGridPlane] = useState<'floor' | 'wall' | 'off'>('floor')
-  const [snapping, setSnapping] = useState<'object' | 'grid' | 'off'>('off')
-  const [autoZoom, setAutoZoom] = useState(false)
-  const [lightEnabled, setLightEnabled] = useState(true)
-  const [simulationEnabled, setSimulationEnabled] = useState(false)
-  const [effectsEnabled, setEffectsEnabled] = useState(false)
-  const [fogEnabled, setFogEnabled] = useState(false)
-  const [ambientShadows, setAmbientShadows] = useState(false)
-  
-  const [sceneObjects, setSceneObjects] = useState<SceneObject[]>([
-    { id: '1', name: 'Camera', type: 'camera', visible: true, locked: false },
-    { id: '2', name: 'Directional Light 2-6', type: 'light', visible: true, locked: false },
-    { id: 'cube', name: 'Cube', type: 'mesh', visible: true, locked: false },
-    { id: 'sphere', name: 'Sphere', type: 'mesh', visible: true, locked: false },
-    { id: 'cylinder', name: 'Cylinder', type: 'mesh', visible: true, locked: false },
-  ])
-
-  const [activeTool, setActiveTool] = useState('select')
-  const [objects, setObjects] = useState<THREE.Mesh[]>([])
-  const [isDragging, setIsDragging] = useState<boolean>(false)
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
-  const [selectedMesh, setSelectedMesh] = useState<THREE.Mesh | null>(null)
-  const [outlinePass, setOutlinePass] = useState<any>(null)
-
-  // Wrapper function to workaround TypeScript issue
-  const updateIsDragging = (value: boolean) => {
-    setIsDragging(value)
-  }
-
-  const handleMouseMove = useCallback((event: MouseEvent) => {
-    if (!mountRef.current || !rendererRef.current || !cameraRef.current) return
-    
-    const rect = mountRef.current.getBoundingClientRect()
-    const mouse = new THREE.Vector2()
-    mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1
-    mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1
-    setMousePosition({ x: event.clientX, y: event.clientY })
-
-    if (isDragging && selectedMesh) {
-      const raycaster = new THREE.Raycaster()
-      raycaster.setFromCamera(mouse, cameraRef.current)
-      const intersects = raycaster.intersectObject(new THREE.Mesh(new THREE.PlaneGeometry(100, 100), new THREE.MeshBasicMaterial({ visible: false })))
-      
-      if (intersects.length > 0) {
-        selectedMesh.position.copy(intersects[0].point)
-      }
-    }
-  }, [isDragging, selectedMesh, setMousePosition])
-
-  const handleMouseDown = useCallback((event: MouseEvent) => {
-    if (!mountRef.current || !rendererRef.current || !cameraRef.current) return
-    
-    const rect = mountRef.current.getBoundingClientRect()
-    const mouse = new THREE.Vector2()
-    mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1
-    mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1
-
-    const raycaster = new THREE.Raycaster()
-    raycaster.setFromCamera(mouse, cameraRef.current)
-    
-    // Get objects from scene
-    const objects: THREE.Mesh[] = []
-    sceneRef.current?.traverse((child) => {
-      if (child instanceof THREE.Mesh && child.userData.id) {
-        objects.push(child)
-      }
-    })
-    
-    const intersects = raycaster.intersectObjects(objects)
-
-    if (intersects.length > 0) {
-      // Reset previous selection
-      if (selectedMesh) {
-        (selectedMesh.material as THREE.MeshPhongMaterial).emissive = new THREE.Color(0x000000)
-      }
-      
-      const newSelection = intersects[0].object as THREE.Mesh
-      // setSelectedMesh(newSelection) // Temporarily commented out for build
-      // updateIsDragging(true) // Temporarily commented out for build
-      
-      // Highlight new selection
-      (newSelection.material as THREE.MeshPhongMaterial).emissive = new THREE.Color(0x444444)
-      
-      // Update scene objects selection
-      const objectId = intersects[0].object.userData.id
-      // setSelectedObject(objectId) // Temporarily commented out for build
-    } else {
-      // Reset selection if clicking on empty space
-      if (selectedMesh) {
-        (selectedMesh.material as THREE.MeshPhongMaterial).emissive = new THREE.Color(0x000000)
-      }
-      // setSelectedMesh(null) // Temporarily commented out for build
-      // setSelectedObject(null) // Temporarily commented out for build
-    }
-  }, [selectedMesh, setSelectedMesh, updateIsDragging, setSelectedObject])
-
-  const handleMouseUp = useCallback(() => {
-    // updateIsDragging(false) // Temporarily commented out for build
-  }, [])
-
-  useEffect(() => {
-    if (!mountRef.current) return
-
-    // Scene setup
-    const scene = new THREE.Scene()
-    scene.background = new THREE.Color(bgColor)
-    sceneRef.current = scene
-
-    // Camera setup
-    const camera = new THREE.PerspectiveCamera(
-      75,
-      mountRef.current.clientWidth / mountRef.current.clientHeight,
-      0.1,
-      1000
-    )
-    camera.position.set(5, 5, 5)
-    camera.lookAt(0, 0, 0)
-    cameraRef.current = camera
-
-    // Renderer setup
-    const renderer = new THREE.WebGLRenderer({ antialias: true })
-    renderer.setSize(mountRef.current.clientWidth, mountRef.current.clientHeight)
-    renderer.shadowMap.enabled = true
-    mountRef.current.appendChild(renderer.domElement)
-    rendererRef.current = renderer
-
-    // Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6)
-    scene.add(ambientLight)
-
-    const directionalLight = new THREE.DirectionalLight(0xffffff, 0.4)
-    directionalLight.position.set(5, 10, 5)
-    directionalLight.castShadow = true
-    scene.add(directionalLight)
-
-    // Grid
-    if (gridPlane !== 'off') {
-      const gridHelper = new THREE.GridHelper(20, 20)
-      scene.add(gridHelper)
-    }
-
-    // Sample geometry
-    const geometry = new THREE.BoxGeometry(2, 2, 2)
-    const material = new THREE.MeshPhongMaterial({ color: 0x44aa88 })
-    const cube = new THREE.Mesh(geometry, material)
-    cube.castShadow = true
-    cube.receiveShadow = true
-    cube.userData = { id: 'cube', type: 'mesh' }
-    scene.add(cube)
-    setObjects([cube])
-
-    // Add more geometries for demonstration
-    const sphereGeometry = new THREE.SphereGeometry(1, 32, 32)
-    const sphereMaterial = new THREE.MeshPhongMaterial({ color: 0xff6b6b })
-    const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial)
-    sphere.position.set(3, 0, 0)
-    sphere.castShadow = true
-    sphere.receiveShadow = true
-    sphere.userData = { id: 'sphere', type: 'mesh' }
-    scene.add(sphere)
-    setObjects(prev => [...prev, sphere])
-
-    const cylinderGeometry = new THREE.CylinderGeometry(0.5, 0.5, 2, 32)
-    const cylinderMaterial = new THREE.MeshPhongMaterial({ color: 0x4ecdc4 })
-    const cylinder = new THREE.Mesh(cylinderGeometry, cylinderMaterial)
-    cylinder.position.set(-3, 0, 0)
-    cylinder.castShadow = true
-    cylinder.receiveShadow = true
-    cylinder.userData = { id: 'cylinder', type: 'mesh' }
-    scene.add(cylinder)
-    setObjects(prev => [...prev, cylinder])
-
-    // Raycaster for object selection
-    const raycaster = new THREE.Raycaster()
-    const mouse = new THREE.Vector2()
-
-    renderer.domElement.addEventListener('mousemove', handleMouseMove)
-    renderer.domElement.addEventListener('mousedown', handleMouseDown)
-    renderer.domElement.addEventListener('mouseup', handleMouseUp)
-
-    // Animation loop
-    const animate = () => {
-      frameRef.current = requestAnimationFrame(animate)
-      cube.rotation.x += 0.01
-      cube.rotation.y += 0.01
-      renderer.render(scene, camera)
-    }
-    animate()
-
-    // Handle resize
-    const handleResize = () => {
-      if (!mountRef.current) return
-      camera.aspect = mountRef.current.clientWidth / mountRef.current.clientHeight
-      camera.updateProjectionMatrix()
-      renderer.setSize(mountRef.current.clientWidth, mountRef.current.clientHeight)
-    }
-    window.addEventListener('resize', handleResize)
-
-    return () => {
-      if (frameRef.current) {
-        cancelAnimationFrame(frameRef.current)
-      }
-      window.removeEventListener('resize', handleResize)
-      renderer.domElement.removeEventListener('mousemove', handleMouseMove)
-      renderer.domElement.removeEventListener('mousedown', handleMouseDown)
-      renderer.domElement.removeEventListener('mouseup', handleMouseUp)
-      if (mountRef.current && renderer.domElement) {
-        mountRef.current.removeChild(renderer.domElement)
-      }
-      renderer.dispose()
-    }
-  }, [handleMouseMove, handleMouseDown, handleMouseUp])
-
-  useEffect(() => {
-    if (sceneRef.current) {
-      sceneRef.current.background = new THREE.Color(bgColor)
-    }
-  }, [bgColor])
-
-  const createObject = (toolType: string) => {
-    if (!sceneRef.current) return
-    
-    let geometry: THREE.BufferGeometry
-    let material: THREE.MeshPhongMaterial
-    let mesh: THREE.Mesh
-    const objectId = `${toolType}_${Date.now()}`
-    
-    switch (toolType) {
-      case 'cube':
-        geometry = new THREE.BoxGeometry(1, 1, 1)
-        material = new THREE.MeshPhongMaterial({ color: Math.random() * 0xffffff })
-        mesh = new THREE.Mesh(geometry, material)
-        mesh.position.set(
-          (Math.random() - 0.5) * 5,
-          0.5,
-          (Math.random() - 0.5) * 5
-        )
-        break
-      case 'sphere':
-        geometry = new THREE.SphereGeometry(0.5, 32, 32)
-        material = new THREE.MeshPhongMaterial({ color: Math.random() * 0xffffff })
-        mesh = new THREE.Mesh(geometry, material)
-        mesh.position.set(
-          (Math.random() - 0.5) * 5,
-          0.5,
-          (Math.random() - 0.5) * 5
-        )
-        break
-      case 'cylinder':
-        geometry = new THREE.CylinderGeometry(0.3, 0.3, 1, 32)
-        material = new THREE.MeshPhongMaterial({ color: Math.random() * 0xffffff })
-        mesh = new THREE.Mesh(geometry, material)
-        mesh.position.set(
-          (Math.random() - 0.5) * 5,
-          0.5,
-          (Math.random() - 0.5) * 5
-        )
-        break
-      default:
-        return
-    }
-    
-    mesh.castShadow = true
-    mesh.receiveShadow = true
-    mesh.userData = { id: objectId, type: 'mesh' }
-    
-    sceneRef.current.add(mesh)
-    setObjects(prev => [...prev, mesh])
-    setSceneObjects(prev => [...prev, {
-      id: objectId,
-      name: `${toolType.charAt(0).toUpperCase() + toolType.slice(1)} ${prev.filter(o => o.type === 'mesh').length + 1}`,
-      type: 'mesh',
-      visible: true,
-      locked: false
-    }])
-  }
-
-  const tools = [
-    { id: 'select', icon: '↖️', name: 'Select' },
-    { id: 'move', icon: '✋', name: 'Move' },
-    { id: 'rotate', icon: '🔄', name: 'Rotate' },
-    { id: 'scale', icon: '⬜', name: 'Scale' },
-    { id: 'cube', icon: '⬛', name: 'Cube' },
-    { id: 'sphere', icon: '⚪', name: 'Sphere' },
-    { id: 'cylinder', icon: '🥤', name: 'Cylinder' },
-    { id: 'text', icon: 'T', name: 'Text' },
-    { id: 'pen', icon: '✏️', name: 'Pen' },
-    { id: 'play', icon: '▶️', name: 'Play' },
+  const consultationServices = [
+    {
+      icon: '🎯',
+      title: 'Business Strategy',
+      description: 'Align your business goals with actionable strategies tailored to your industry',
+      duration: '60 min',
+      price: '$250',
+      features: [
+        'Market analysis',
+        'Competitive positioning',
+        'Growth roadmap',
+        'Risk assessment',
+      ],
+    },
+    {
+      icon: '💼',
+      title: 'Financial Planning',
+      description: 'Comprehensive financial planning and cash flow optimization solutions',
+      duration: '90 min',
+      price: '$350',
+      features: [
+        'Budget planning',
+        'Cash flow analysis',
+        'Investment strategy',
+        'Tax optimization',
+      ],
+    },
+    {
+      icon: '🚀',
+      title: 'Growth Acceleration',
+      description: 'Scale your business with proven growth strategies and implementation support',
+      duration: '120 min',
+      price: '$500',
+      features: [
+        'Growth audit',
+        'Market expansion',
+        'Sales strategy',
+        'Operational scaling',
+      ],
+    },
+    {
+      icon: '🔄',
+      title: 'Digital Transformation',
+      description: 'Modernize your business operations with technology and process optimization',
+      duration: '120 min',
+      price: '$500',
+      features: [
+        'Technology audit',
+        'Process automation',
+        'System integration',
+        'Change management',
+      ],
+    },
+    {
+      icon: '👥',
+      title: 'Leadership Coaching',
+      description: 'Develop leadership skills and organizational effectiveness through expert coaching',
+      duration: '60 min',
+      price: '$300',
+      features: [
+        'Executive coaching',
+        'Team building',
+        'Communication skills',
+        'Decision-making',
+      ],
+    },
+    {
+      icon: '📊',
+      title: 'Data & Analytics',
+      description: 'Leverage data to make informed business decisions with comprehensive analytics',
+      duration: '90 min',
+      price: '$400',
+      features: [
+        'Data strategy',
+        'KPI development',
+        'Analytics setup',
+        'Reporting dashboards',
+      ],
+    },
   ]
 
+  const serviceTypes = [
+    { id: '', label: 'Select a service' },
+    { id: 'strategy', label: 'Business Strategy' },
+    { id: 'financial', label: 'Financial Planning' },
+    { id: 'growth', label: 'Growth Acceleration' },
+    { id: 'digital', label: 'Digital Transformation' },
+    { id: 'leadership', label: 'Leadership Coaching' },
+    { id: 'data', label: 'Data & Analytics' },
+  ]
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value } = e.target
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }))
+  }
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    // Handle form submission
+    console.log('Form submitted:', formData)
+    setSubmitted(true)
+    setTimeout(() => {
+      setSubmitted(false)
+      setFormData({
+        name: '',
+        email: '',
+        company: '',
+        service: '',
+        message: '',
+        phone: '',
+      })
+    }, 3000)
+  }
+
+  const handleAddToCart = (service: typeof consultationServices[0]) => {
+    const price = parseInt(service.price.replace('$', ''))
+    addToCart({
+      id: service.title.toLowerCase().replace(/\s+/g, '-'),
+      name: service.title,
+      price: price,
+      description: service.description,
+      duration: parseInt(service.duration),
+    })
+    setAddedToCart(service.title)
+    setTimeout(() => setAddedToCart(null), 2000)
+  }
+
   return (
-    <div className="h-screen w-full bg-gray-100 flex flex-col overflow-hidden">
-      {/* Top Toolbar */}
-      <div className="h-14 bg-white border-b border-gray-200 flex items-center px-4 gap-2">
-        {tools.map((tool) => (
-          <button
-            key={tool.id}
-            onClick={() => {
-              setActiveTool(tool.id)
-              if (['cube', 'sphere', 'cylinder'].includes(tool.id)) {
-                createObject(tool.id)
-              }
-            }}
-            className={`w-10 h-10 flex items-center justify-center transition-colors ${
-              activeTool === tool.id 
-                ? 'bg-blue-500 text-white' 
-                : 'hover:bg-gray-100 text-gray-700'
-            }`}
-            title={tool.name}
+    <div className="min-h-screen bg-white dark:bg-[#051F13]">
+      {/* Hero Section */}
+      <section className="py-20 px-6 bg-white dark:bg-[#051F13]">
+        <div className="max-w-7xl mx-auto text-center">
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent"
           >
-            <span className="text-lg">{tool.icon}</span>
-          </button>
-        ))}
-        <div className="flex-1" />
-        <div className="text-sm text-gray-600 mr-4">16%</div>
-        <button className="px-4 py-2 bg-blue-500 text-white hover:bg-blue-600 transition-colors">
-          Share
-        </button>
-        <button className="px-4 py-2 bg-gray-800 text-white hover:bg-gray-900 transition-colors">
-          Export
-        </button>
-      </div>
+            Expert Consultation Services
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto"
+          >
+            Get expert guidance from industry leaders to transform your business and achieve your strategic goals.
+          </motion.p>
+        </div>
+      </section>
 
-      <div className="flex-1 flex overflow-hidden">
-        {/* Left Sidebar */}
-        <div className="w-64 bg-white border-r border-gray-200 flex flex-col">
-          {/* Project Header */}
-          <div className="p-4 border-b border-gray-200">
-            <h2 className="font-semibold text-gray-900">ECE - Flat Wave</h2>
+      {/* Navigation Tabs */}
+      <section className="sticky top-16 z-40 bg-white dark:bg-[#051F13] border-b border-gray-200 dark:border-gray-800">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex gap-8">
+            {[
+              { id: 'overview', label: 'Services' },
+              { id: 'consultation', label: 'Book Consultation' },
+              { id: 'process', label: 'Our Process' },
+              { id: 'faq', label: 'FAQs' },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`py-4 px-2 font-medium border-b-2 transition-all ${
+                  activeTab === tab.id
+                    ? 'border-green-600 text-green-600'
+                    : 'border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
+        </div>
+      </section>
 
-          {/* Tabs */}
-          <div className="flex border-b border-gray-200">
-            <button
-              onClick={() => setActiveTab('objects')}
-              className={`flex-1 py-2 text-sm font-medium transition-colors ${
-                activeTab === 'objects'
-                  ? 'text-blue-600 border-b-2 border-blue-600'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
+      {/* Services Overview Tab */}
+      {activeTab === 'overview' && (
+        <section className="py-20 px-6 bg-white dark:bg-[#051F13]">
+          <div className="max-w-7xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6 }}
             >
-              Objects
-            </button>
-            <button
-              onClick={() => setActiveTab('assets')}
-              className={`flex-1 py-2 text-sm font-medium transition-colors ${
-                activeTab === 'assets'
-                  ? 'text-blue-600 border-b-2 border-blue-600'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
-            >
-              Assets
-            </button>
-          </div>
-
-          {/* Objects Panel */}
-          {activeTab === 'objects' && (
-            <div className="flex-1 flex flex-col">
-              {/* Scene Dropdown */}
-              <div className="p-3 border-b border-gray-200">
-                <select className="w-full px-3 py-1 text-sm border border-gray-300">
-                  <option>Scene 1</option>
-                </select>
-              </div>
-
-              {/* Search */}
-              <div className="p-3 border-b border-gray-200">
-                <input
-                  type="text"
-                  placeholder="Search objects..."
-                  className="w-full px-3 py-1 text-sm border border-gray-300"
-                />
-              </div>
-
-              {/* Objects List */}
-              <div className="flex-1 overflow-y-auto p-3">
-                {sceneObjects.map((obj) => (
-                  <div
-                    key={obj.id}
-                    onClick={() => setSelectedObject(obj.id)}
-                    className={`flex items-center justify-between p-2 cursor-pointer mb-1 ${
-                      selectedObject === obj.id
-                        ? 'bg-blue-100 text-blue-700'
-                        : 'hover:bg-gray-100'
-                    }`}
+              <h2 className="text-4xl font-bold mb-12 text-gray-900 dark:text-white">Consultation Services</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {consultationServices.map((service, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: index * 0.1 }}
                   >
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="checkbox"
-                        checked={obj.visible}
-                        onChange={(e) => {
-                          e.stopPropagation()
-                          setSceneObjects(prev =>
-                            prev.map(o => o.id === obj.id ? { ...o, visible: e.target.checked } : o)
-                          )
-                        }}
-                        className="w-4 h-4"
-                      />
-                      <span className="text-sm">{obj.name}</span>
-                    </div>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        setSceneObjects(prev =>
-                          prev.map(o => o.id === obj.id ? { ...o, locked: !o.locked } : o)
-                        )
-                      }}
-                      className="text-gray-400 hover:text-gray-600"
-                    >
-                      {obj.locked ? '🔒' : '🔓'}
-                    </button>
-                  </div>
+                    <Card className="h-full hover:shadow-lg transition-all dark:bg-[#0A2818] dark:border-gray-800">
+                      <CardHeader>
+                        <div className="text-4xl mb-3">{service.icon}</div>
+                        <CardTitle className="text-gray-900 dark:text-white">{service.title}</CardTitle>
+                        <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">{service.duration}</p>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-gray-600 dark:text-gray-300 mb-6">{service.description}</p>
+                        <ul className="space-y-2 mb-6">
+                          {service.features.map((feature, idx) => (
+                            <li key={idx} className="flex items-center gap-2 text-gray-700 dark:text-gray-300">
+                              <span className="text-green-600">✓</span>
+                              {feature}
+                            </li>
+                          ))}
+                        </ul>
+                        <div className="flex flex-col gap-3 pt-4 border-t border-gray-200 dark:border-gray-800">
+                          <span className="text-2xl font-bold text-green-600">{service.price}</span>
+                          <div className="flex gap-2">
+                            <Button 
+                              onClick={() => setActiveTab('consultation')}
+                              className="flex-1 bg-green-600 hover:bg-green-700 text-white"
+                            >
+                              Book Now
+                            </Button>
+                            <Button 
+                              onClick={() => handleAddToCart(service)}
+                              className={`flex-1 transition-all ${
+                                addedToCart === service.title
+                                  ? 'bg-emerald-600 hover:bg-emerald-700'
+                                  : 'bg-slate-700 hover:bg-slate-800'
+                              } text-white`}
+                            >
+                              {addedToCart === service.title ? '✓ Added' : 'Add to Cart'}
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
                 ))}
               </div>
-            </div>
-          )}
-
-          {/* Bottom Actions */}
-          <div className="p-3 border-t border-gray-200 space-y-2">
-            <button className="w-full py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors">
-              Templates
-            </button>
-            <button className="w-full py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors">
-              Import
-            </button>
-            <button className="w-full py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors">
-              Help & Feedback
-            </button>
+            </motion.div>
           </div>
-        </div>
+        </section>
+      )}
 
-        {/* Main Canvas */}
-        <div className="flex-1 relative bg-gray-50">
-          <div ref={mountRef} className="w-full h-full" />
-          
-          {/* View Controls */}
-          <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white shadow-lg p-2 flex gap-2">
-            <button
-              onClick={() => setViewportMode('perspective')}
-              className={`px-3 py-1 text-sm ${
-                viewportMode === 'perspective' ? 'bg-blue-500 text-white' : 'hover:bg-gray-100'
-              }`}
+      {/* Book Consultation Tab */}
+      {activeTab === 'consultation' && (
+        <section className="py-20 px-6 bg-gray-50 dark:bg-[#0A2818]">
+          <div className="max-w-4xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6 }}
             >
-              Perspective
-            </button>
-            <button
-              onClick={() => setViewportMode('orthographic')}
-              className={`px-3 py-1 text-sm ${
-                viewportMode === 'orthographic' ? 'bg-blue-500 text-white' : 'hover:bg-gray-100'
-              }`}
+              <h2 className="text-4xl font-bold mb-2 text-gray-900 dark:text-white">Schedule Your Consultation</h2>
+              <p className="text-gray-600 dark:text-gray-300 mb-12">
+                Fill out the form below and our team will get back to you within 24 hours to confirm your consultation.
+              </p>
+
+              <Card className="dark:bg-[#051F13] dark:border-gray-800">
+                <CardContent className="p-8">
+                  {submitted ? (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      className="text-center py-12"
+                    >
+                      <div className="text-5xl mb-4">✓</div>
+                      <h3 className="text-2xl font-bold text-green-600 mb-2">Consultation Requested!</h3>
+                      <p className="text-gray-600 dark:text-gray-300">
+                        We'll be in touch shortly with available time slots.
+                      </p>
+                    </motion.div>
+                  ) : (
+                    <form onSubmit={handleSubmit} className="space-y-6">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Full Name *
+                          </label>
+                          <input
+                            type="text"
+                            name="name"
+                            value={formData.name}
+                            onChange={handleInputChange}
+                            required
+                            className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-[#0A2818] text-gray-900 dark:text-white focus:ring-2 focus:ring-green-600 focus:border-transparent"
+                            placeholder="John Doe"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Email Address *
+                          </label>
+                          <input
+                            type="email"
+                            name="email"
+                            value={formData.email}
+                            onChange={handleInputChange}
+                            required
+                            className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-[#0A2818] text-gray-900 dark:text-white focus:ring-2 focus:ring-green-600 focus:border-transparent"
+                            placeholder="john@example.com"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Company
+                          </label>
+                          <input
+                            type="text"
+                            name="company"
+                            value={formData.company}
+                            onChange={handleInputChange}
+                            className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-[#0A2818] text-gray-900 dark:text-white focus:ring-2 focus:ring-green-600 focus:border-transparent"
+                            placeholder="Your Company"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Phone Number
+                          </label>
+                          <input
+                            type="tel"
+                            name="phone"
+                            value={formData.phone}
+                            onChange={handleInputChange}
+                            className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-[#0A2818] text-gray-900 dark:text-white focus:ring-2 focus:ring-green-600 focus:border-transparent"
+                            placeholder="(555) 123-4567"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                          Service Type *
+                        </label>
+                        <select
+                          name="service"
+                          value={formData.service}
+                          onChange={handleInputChange}
+                          required
+                          className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-[#0A2818] text-gray-900 dark:text-white focus:ring-2 focus:ring-green-600 focus:border-transparent"
+                        >
+                          {serviceTypes.map((service) => (
+                            <option key={service.id} value={service.id}>
+                              {service.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                          Tell Us About Your Needs *
+                        </label>
+                        <textarea
+                          name="message"
+                          value={formData.message}
+                          onChange={handleInputChange}
+                          required
+                          rows={5}
+                          className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-[#0A2818] text-gray-900 dark:text-white focus:ring-2 focus:ring-green-600 focus:border-transparent resize-none"
+                          placeholder="Describe what you're looking to accomplish and any specific challenges you're facing..."
+                        />
+                      </div>
+
+                      <div className="flex gap-4 pt-4">
+                        <Button
+                          type="submit"
+                          className="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 font-semibold"
+                        >
+                          Request Consultation
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={() => setActiveTab('overview')}
+                          className="flex-1 dark:text-white dark:border-gray-700"
+                        >
+                          Back to Services
+                        </Button>
+                      </div>
+                    </form>
+                  )}
+                </CardContent>
+              </Card>
+            </motion.div>
+          </div>
+        </section>
+      )}
+
+      {/* Process Tab */}
+      {activeTab === 'process' && (
+        <section className="py-20 px-6 bg-white dark:bg-[#051F13]">
+          <div className="max-w-4xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6 }}
             >
-              Orthographic
-            </button>
-          </div>
-
-          {/* Axis Widget */}
-          <div className="absolute bottom-4 right-4 w-16 h-16 bg-white shadow-lg flex items-center justify-center">
-            <div className="relative w-12 h-12">
-              <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-red-500" />
-              <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-green-500" />
-              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 border border-blue-500" />
-            </div>
-          </div>
-        </div>
-
-        {/* Right Sidebar */}
-        <div className="w-64 bg-white border-l border-gray-200 flex flex-col">
-          <div className="flex-1 overflow-y-auto">
-            {/* Viewport Settings */}
-            <div className="p-4 border-b border-gray-200">
-              <h3 className="font-medium text-sm mb-3">Viewport</h3>
-              <select className="w-full px-3 py-1 text-sm border border-gray-300 mb-3">
-                <option>Personal Camera</option>
-              </select>
-            </div>
-
-            {/* Frame Settings */}
-            <div className="p-4 border-b border-gray-200">
-              <h3 className="font-medium text-sm mb-3">Frame</h3>
-              <div className="space-y-3">
-                <div>
-                  <label className="text-xs text-gray-600">Size</label>
-                  <select className="w-full px-3 py-1 text-sm border border-gray-300">
-                    <option>Responsive</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="text-xs text-gray-600">Auto Zoom</label>
-                  <div className="flex gap-2">
-                    <button
-                      onClick={() => setAutoZoom(true)}
-                      className={`flex-1 py-1 text-xs ${
-                        autoZoom ? 'bg-blue-500 text-white' : 'border border-gray-300'
-                      }`}
-                    >
-                      Yes
-                    </button>
-                    <button
-                      onClick={() => setAutoZoom(false)}
-                      className={`flex-1 py-1 text-xs ${
-                        !autoZoom ? 'bg-blue-500 text-white' : 'border border-gray-300'
-                      }`}
-                    >
-                      No
-                    </button>
-                  </div>
-                </div>
-                <div>
-                  <label className="text-xs text-gray-600">Screen UI</label>
-                  <select className="w-full px-3 py-1 text-sm border border-gray-300">
-                    <option>None</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            {/* Scene Settings */}
-            <div className="p-4 border-b border-gray-200">
-              <h3 className="font-medium text-sm mb-3">Scene</h3>
-              <div className="space-y-3">
-                <div>
-                  <label className="text-xs text-gray-600">BG Color</label>
-                  <div className="flex gap-2">
-                    <input
-                      type="color"
-                      value={bgColor}
-                      onChange={(e) => setBgColor(e.target.value)}
-                      className="w-8 h-8 border border-gray-300"
-                    />
-                    <input
-                      type="text"
-                      value={bgColor}
-                      onChange={(e) => setBgColor(e.target.value)}
-                      className="flex-1 px-2 py-1 text-sm border border-gray-300"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label className="text-xs text-gray-600">Play Camera</label>
-                  <select className="w-full px-3 py-1 text-sm border border-gray-300">
-                    <option>Camera</option>
-                  </select>
-                </div>
-                <div className="space-y-2">
-                  <label className="flex items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      checked={lightEnabled}
-                      onChange={(e) => setLightEnabled(e.target.checked)}
-                      className="w-4 h-4"
-                    />
-                    Light
-                  </label>
-                  <label className="flex items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      checked={simulationEnabled}
-                      onChange={(e) => setSimulationEnabled(e.target.checked)}
-                      className="w-4 h-4"
-                    />
-                    Simulation
-                  </label>
-                  <label className="flex items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      checked={effectsEnabled}
-                      onChange={(e) => setEffectsEnabled(e.target.checked)}
-                      className="w-4 h-4"
-                    />
-                    Effects
-                  </label>
-                  <label className="flex items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      checked={fogEnabled}
-                      onChange={(e) => setFogEnabled(e.target.checked)}
-                      className="w-4 h-4"
-                    />
-                    Fog
-                  </label>
-                  <label className="flex items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      checked={ambientShadows}
-                      onChange={(e) => setAmbientShadows(e.target.checked)}
-                      className="w-4 h-4"
-                    />
-                    Ambient Shadows
-                  </label>
-                </div>
-              </div>
-            </div>
-
-            {/* Global Settings */}
-            <div className="p-4 border-b border-gray-200">
-              <h3 className="font-medium text-sm mb-3">Global</h3>
-              <div className="space-y-3">
-                <div>
-                  <label className="text-xs text-gray-600">Grid Plane</label>
-                  <select 
-                    value={gridPlane}
-                    onChange={(e) => setGridPlane(e.target.value as any)}
-                    className="w-full px-3 py-1 text-sm border border-gray-300 rounded"
+              <h2 className="text-4xl font-bold mb-12 text-gray-900 dark:text-white">Our Consultation Process</h2>
+              <div className="space-y-8">
+                {[
+                  {
+                    step: '01',
+                    title: 'Initial Consultation',
+                    description: 'Schedule a brief discovery call to understand your business, challenges, and goals.',
+                  },
+                  {
+                    step: '02',
+                    title: 'Preparation & Analysis',
+                    description: 'Our team reviews your materials and conducts preliminary analysis specific to your industry.',
+                  },
+                  {
+                    step: '03',
+                    title: 'Deep-Dive Session',
+                    description: 'Attend your scheduled consultation with expert advisors who will explore solutions in detail.',
+                  },
+                  {
+                    step: '04',
+                    title: 'Action Plan Delivery',
+                    description: 'Receive a customized action plan with recommendations, timelines, and next steps.',
+                  },
+                  {
+                    step: '05',
+                    title: 'Follow-up Support',
+                    description: 'We provide ongoing support and guidance to help you implement your action plan successfully.',
+                  },
+                ].map((item, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.4, delay: index * 0.1 }}
+                    className="flex gap-6"
                   >
-                    <option value="floor">Floor (XZ)</option>
-                    <option value="wall">Wall (YZ)</option>
-                    <option value="off">Off</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="text-xs text-gray-600">Snapping</label>
-                  <div className="flex gap-2">
-                    <button
-                      onClick={() => setSnapping('object')}
-                      className={`flex-1 py-1 text-xs ${
-                        snapping === 'object' ? 'bg-blue-500 text-white' : 'border border-gray-300'
-                      }`}
-                    >
-                      Object
-                    </button>
-                    <button
-                      onClick={() => setSnapping('grid')}
-                      className={`flex-1 py-1 text-xs ${
-                        snapping === 'grid' ? 'bg-blue-500 text-white' : 'border border-gray-300'
-                      }`}
-                    >
-                      Grid
-                    </button>
-                    <button
-                      onClick={() => setSnapping('off')}
-                      className={`flex-1 py-1 text-xs ${
-                        snapping === 'off' ? 'bg-blue-500 text-white' : 'border border-gray-300'
-                      }`}
-                    >
-                      Off
-                    </button>
-                  </div>
-                </div>
+                    <div className="flex-shrink-0">
+                      <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center text-white text-2xl font-bold">
+                        {item.step}
+                      </div>
+                    </div>
+                    <div className="flex-1 pt-2">
+                      <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                        {item.title}
+                      </h3>
+                      <p className="text-gray-600 dark:text-gray-300">
+                        {item.description}
+                      </p>
+                    </div>
+                  </motion.div>
+                ))}
               </div>
-            </div>
+            </motion.div>
           </div>
+        </section>
+      )}
 
-          {/* Variables & Data */}
-          <div className="p-3 border-t border-gray-200">
-            <button className="w-full py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors">
-              Variables & Data
-            </button>
+      {/* FAQ Tab */}
+      {activeTab === 'faq' && (
+        <section className="py-20 px-6 bg-gray-50 dark:bg-[#0A2818]">
+          <div className="max-w-4xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6 }}
+            >
+              <h2 className="text-4xl font-bold mb-12 text-gray-900 dark:text-white">Frequently Asked Questions</h2>
+              <div className="space-y-6">
+                {[
+                  {
+                    q: 'How long does a consultation typically last?',
+                    a: 'Consultations typically range from 60 to 120 minutes depending on the service type and complexity of your needs.',
+                  },
+                  {
+                    q: 'What should I prepare before my consultation?',
+                    a: 'Prepare any relevant business documents, metrics, or questions you have. Our team will provide a detailed preparation guide after you book.',
+                  },
+                  {
+                    q: 'Can consultations be conducted virtually?',
+                    a: 'Yes, all consultations can be conducted via video conference, phone, or in-person depending on your preference.',
+                  },
+                  {
+                    q: 'Do you offer follow-up sessions?',
+                    a: 'Absolutely. We include follow-up support to help you implement recommendations and achieve your goals.',
+                  },
+                  {
+                    q: 'What is your rescheduling policy?',
+                    a: 'You can reschedule up to 48 hours before your consultation at no charge. Cancellations within 48 hours may be subject to a fee.',
+                  },
+                  {
+                    q: 'Are consultations confidential?',
+                    a: 'Yes, all consultations are fully confidential under our standard consulting agreement.',
+                  },
+                ].map((faq, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: index * 0.05 }}
+                    className="bg-white dark:bg-[#051F13] p-6 rounded-lg border border-gray-200 dark:border-gray-800"
+                  >
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
+                      {faq.q}
+                    </h3>
+                    <p className="text-gray-600 dark:text-gray-300">
+                      {faq.a}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
           </div>
+        </section>
+      )}
+
+      {/* CTA Section */}
+      <section className="py-20 px-6 bg-gradient-to-br from-green-600 to-emerald-600">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl font-bold text-white mb-6">Ready to Transform Your Business?</h2>
+          <p className="text-xl text-green-100 mb-8 max-w-2xl mx-auto">
+            Schedule your consultation today and start your journey toward achieving your strategic goals.
+          </p>
+          <Button
+            onClick={() => setActiveTab('consultation')}
+            className="bg-white text-green-600 hover:bg-gray-100 text-lg px-8 py-3"
+          >
+            Book Your Consultation
+          </Button>
         </div>
-      </div>
+      </section>
     </div>
   )
 }
-
-export default Builder3D

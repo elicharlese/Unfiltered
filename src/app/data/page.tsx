@@ -86,7 +86,7 @@ const DataPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       {/* Hero Section */}
       <section className="py-20 px-6">
         <div className="max-w-4xl mx-auto text-center">
@@ -94,7 +94,7 @@ const DataPage = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
+            className="text-5xl font-bold mb-6 bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent"
           >
             Data Services & Analytics
           </motion.h1>
@@ -125,7 +125,7 @@ const DataPage = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-6 py-3 rounded-full transition-all ${
                   activeTab === tab.id
-                    ? 'bg-blue-600 text-white shadow-lg'
+                    ? 'bg-green-600 text-white shadow-lg'
                     : 'glass-card hover:bg-white/10'
                 }`}
               >
@@ -151,7 +151,7 @@ const DataPage = () => {
                 >
                   <div className="text-5xl mb-4">{service.icon}</div>
                   
-                  <h3 className="text-2xl font-bold mb-3 group-hover:text-blue-600 transition-colors">
+                  <h3 className="text-2xl font-bold mb-3 group-hover:text-green-600 transition-colors">
                     {service.title}
                   </h3>
                   
@@ -174,10 +174,10 @@ const DataPage = () => {
                   </div>
                   
                   <div className="flex justify-between items-center">
-                    <span className="text-blue-600 font-semibold">{service.price}</span>
+                    <span className="text-green-600 font-semibold">{service.price}</span>
                     <Link
                       href="/consult"
-                      className="px-4 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors"
+                      className="px-4 py-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition-colors"
                     >
                       Learn More
                     </Link>
@@ -215,7 +215,7 @@ const DataPage = () => {
                   className="glass-card p-6 text-center group"
                 >
                   <div className="text-4xl mb-4">{db.icon}</div>
-                  <h3 className="text-xl font-bold mb-2 group-hover:text-blue-600 transition-colors">
+                  <h3 className="text-xl font-bold mb-2 group-hover:text-green-600 transition-colors">
                     {db.name}
                   </h3>
                   <p className="text-gray-600 dark:text-gray-300 text-sm">
@@ -234,7 +234,7 @@ const DataPage = () => {
               <h3 className="text-2xl font-bold mb-6">Database Services Include:</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <h4 className="font-semibold mb-3 text-blue-600">Design & Architecture</h4>
+                  <h4 className="font-semibold mb-3 text-green-600">Design & Architecture</h4>
                   <ul className="space-y-2 text-gray-600 dark:text-gray-300">
                     <li>• Schema design and optimization</li>
                     <li>• Data modeling and normalization</li>
@@ -243,7 +243,7 @@ const DataPage = () => {
                   </ul>
                 </div>
                 <div>
-                  <h4 className="font-semibold mb-3 text-blue-600">Maintenance & Support</h4>
+                  <h4 className="font-semibold mb-3 text-green-600">Maintenance & Support</h4>
                   <ul className="space-y-2 text-gray-600 dark:text-gray-300">
                     <li>• Regular backups and recovery</li>
                     <li>• Security hardening</li>
@@ -283,7 +283,7 @@ const DataPage = () => {
                   className="glass-card p-6 text-center group"
                 >
                   <div className="text-4xl mb-4">{tool.icon}</div>
-                  <h3 className="text-xl font-bold mb-2 group-hover:text-blue-600 transition-colors">
+                  <h3 className="text-xl font-bold mb-2 group-hover:text-green-600 transition-colors">
                     {tool.name}
                   </h3>
                   <p className="text-gray-600 dark:text-gray-300 text-sm">
@@ -302,28 +302,28 @@ const DataPage = () => {
               <h3 className="text-2xl font-bold mb-6">Our Data Process</h3>
               <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <div className="text-center">
-                  <div className="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 bg-green-600 text-white rounded-full flex items-center justify-center mx-auto mb-4">
                     <span className="text-2xl font-bold">1</span>
                   </div>
                   <h4 className="font-semibold mb-2">Data Collection</h4>
                   <p className="text-sm text-gray-600 dark:text-gray-300">Gather and consolidate data from various sources</p>
                 </div>
                 <div className="text-center">
-                  <div className="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 bg-green-600 text-white rounded-full flex items-center justify-center mx-auto mb-4">
                     <span className="text-2xl font-bold">2</span>
                   </div>
                   <h4 className="font-semibold mb-2">Data Cleaning</h4>
                   <p className="text-sm text-gray-600 dark:text-gray-300">Process and clean data for analysis</p>
                 </div>
                 <div className="text-center">
-                  <div className="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 bg-green-600 text-white rounded-full flex items-center justify-center mx-auto mb-4">
                     <span className="text-2xl font-bold">3</span>
                   </div>
                   <h4 className="font-semibold mb-2">Analysis</h4>
                   <p className="text-sm text-gray-600 dark:text-gray-300">Apply analytical techniques and models</p>
                 </div>
                 <div className="text-center">
-                  <div className="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 bg-green-600 text-white rounded-full flex items-center justify-center mx-auto mb-4">
                     <span className="text-2xl font-bold">4</span>
                   </div>
                   <h4 className="font-semibold mb-2">Visualization</h4>
@@ -361,7 +361,7 @@ const DataPage = () => {
                     value={formData.name}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-blue-200"
                     placeholder="Your Name"
                   />
                 </div>
@@ -374,7 +374,7 @@ const DataPage = () => {
                     value={formData.email}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-blue-200"
                     placeholder="your@email.com"
                   />
                 </div>
@@ -386,7 +386,7 @@ const DataPage = () => {
                     name="company"
                     value={formData.company}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-blue-200"
                     placeholder="Acme Corporation"
                   />
                 </div>
@@ -398,7 +398,7 @@ const DataPage = () => {
                     value={formData.serviceType}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-blue-200"
                   >
                     <option value="">Select a service</option>
                     {dataServices.map((service) => (
@@ -415,7 +415,7 @@ const DataPage = () => {
                     name="dataVolume"
                     value={formData.dataVolume}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-blue-200"
                   >
                     <option value="">Select data volume</option>
                     <option value="small">Small (GB scale)</option>
@@ -432,7 +432,7 @@ const DataPage = () => {
                     name="dataTypes"
                     value={formData.dataTypes}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-blue-200"
                     placeholder="e.g., Customer data, Sales data, Sensor data"
                   />
                 </div>
@@ -445,7 +445,7 @@ const DataPage = () => {
                   value={formData.currentSystems}
                   onChange={handleInputChange}
                   rows={3}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-blue-200"
                   placeholder="Describe your current data systems and infrastructure..."
                 />
               </div>
@@ -458,7 +458,7 @@ const DataPage = () => {
                   onChange={handleInputChange}
                   required
                   rows={4}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-blue-200"
                   placeholder="What do you hope to achieve with your data project?"
                 />
               </div>
@@ -470,7 +470,7 @@ const DataPage = () => {
                     name="timeline"
                     value={formData.timeline}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-blue-200"
                   >
                     <option value="">Select timeline</option>
                     <option value="urgent">Urgent (within 1 month)</option>
@@ -486,7 +486,7 @@ const DataPage = () => {
                     name="budget"
                     value={formData.budget}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-blue-200"
                   >
                     <option value="">Select budget range</option>
                     <option value="5k-10k">$5,000 - $10,000</option>
@@ -500,7 +500,7 @@ const DataPage = () => {
               <div className="mt-8 text-center">
                 <button
                   type="submit"
-                  className="px-8 py-4 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-all transform hover:scale-105"
+                  className="px-8 py-4 bg-green-600 text-white rounded-full hover:bg-green-700 transition-all transform hover:scale-105"
                 >
                   Submit Consultation Request
                 </button>

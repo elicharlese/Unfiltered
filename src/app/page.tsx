@@ -20,15 +20,15 @@ export default function Home() {
   ]
 
   return (
-    <div className="relative overflow-hidden min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-blue-900 dark:to-indigo-900">
+    <div className="relative overflow-hidden min-h-screen bg-white dark:bg-[#051F13]">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-white dark:bg-[#051F13]">
         {/* Background Gradient */}
         <motion.div 
           className="absolute inset-0"
           style={{ y: heroY }}
         >
-          <div className="absolute inset-0 bg-slate-100 dark:bg-[#061F13]"></div>
+          <div className="absolute inset-0 bg-white dark:bg-[#051F13]"></div>
         </motion.div>
         
         <div className="relative z-10 max-w-7xl mx-auto px-6 py-24">

@@ -8,7 +8,7 @@ export default function Customers() {
     {
       company: 'TechCorp Industries',
       industry: 'Technology',
-      quote: 'Flex has transformed how we manage our finances. The integration between business and personal accounts is seamless.',
+      quote: 'Unfiltered has transformed how we manage our finances. The integration between business and personal accounts is seamless.',
       results: '40% reduction in administrative overhead',
       logo: 'TC'
     },
@@ -51,7 +51,7 @@ export default function Customers() {
               <span className="text-primary"> Businesses</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Join the growing community of businesses and individuals who have transformed their financial management with Flex.
+              Join the growing community of businesses and individuals who have transformed their financial management with Unfiltered.
             </p>
           </motion.div>
 
@@ -89,7 +89,7 @@ export default function Customers() {
               Customer Success Stories
             </h2>
             <p className="text-lg text-muted-foreground">
-              Hear from our customers about their experience with Flex
+              Hear from our customers about their experience with Unfiltered
             </p>
           </motion.div>
 
@@ -139,7 +139,7 @@ export default function Customers() {
               Ready to Join Our Community?
             </h2>
             <p className="text-lg text-muted-foreground mb-8">
-              Start your journey with Flex today and experience the future of banking.
+              Start your journey with Unfiltered today and experience the future of banking.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link

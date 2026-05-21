@@ -96,7 +96,7 @@ const Megamenu = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="fixed top-16 left-0 right-0 z-50 bg-background border-t border-border shadow-lg"
+            className="fixed left-0 right-0 z-50 bg-white dark:bg-[#051F13] border-t border-border shadow-lg" style={{ top: 'calc(4rem + 5px)' }}
             onMouseEnter={() => {
               if (timeoutRef.current) {
                 clearTimeout(timeoutRef.current)
@@ -120,7 +120,7 @@ const Megamenu = () => {
                         >
                           <Link
                             href={item.href}
-                            className="group flex items-start space-x-3 p-4 hover:bg-accent/20 transition-all duration-200"
+                            className="group flex items-start space-x-3 p-4 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200"
                           >
                             <div className="flex-1">
                               <h4 className="font-semibold text-sm text-muted-foreground group-hover:text-foreground transition-colors">
@@ -170,11 +170,11 @@ const Megamenu = () => {
 
                   {/* Quick Stats */}
                   <div className="grid grid-cols-2 gap-4 mt-6">
-                    <div className="text-center p-4 bg-accent/20">
+                    <div className="text-center p-4 bg-slate-100 dark:bg-slate-800">
                       <div className="text-2xl font-bold text-primary">500+</div>
                       <div className="text-xs text-muted-foreground">Projects Completed</div>
                     </div>
-                    <div className="text-center p-4 bg-accent/20">
+                    <div className="text-center p-4 bg-slate-100 dark:bg-slate-800">
                       <div className="text-2xl font-bold text-primary">98%</div>
                       <div className="text-xs text-muted-foreground">Client Satisfaction</div>
                     </div>

@@ -49,7 +49,7 @@ const AuthPage = () => {
             className="flex items-center space-x-4"
           >
             <div className="text-white">
-              <h1 className="text-3xl font-serif font-bold">Flex</h1>
+              <h1 className="text-3xl font-serif font-bold">Unfiltered</h1>
             </div>
           </motion.div>
           
@@ -71,7 +71,7 @@ const AuthPage = () => {
           transition={{ duration: 0.8 }}
           className="flex-1 max-w-md"
         >
-          <h2 className="text-4xl font-serif text-white mb-8">Log in to Flex</h2>
+          <h2 className="text-4xl font-serif text-white mb-8">Log in to Unfiltered</h2>
           
           {/* Login Method Tabs */}
           <div className="mb-8">

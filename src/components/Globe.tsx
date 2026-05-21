@@ -153,7 +153,7 @@ const Globe = () => {
       // Create marker geometry with pulsing effect
       const markerGeometry = new THREE.SphereGeometry(0.015, 16, 16)
       const markerMaterial = new THREE.MeshBasicMaterial({ 
-        color: 0x3b82f6, // Blue color for markers
+        color: 0x22c55e, // Green color for markers
         transparent: true,
         opacity: 0.9
       })
@@ -168,7 +168,7 @@ const Globe = () => {
       // Add pulsing ring effect
       const ringGeometry = new THREE.RingGeometry(0.02, 0.04, 16)
       const ringMaterial = new THREE.MeshBasicMaterial({
-        color: 0x3b82f6,
+        color: 0x22c55e,
         transparent: true,
         opacity: 0.3,
         side: THREE.DoubleSide
@@ -373,7 +373,7 @@ const Globe = () => {
           </div>
 
           <div className="mt-4 flex gap-2">
-            <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm">
+            <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm">
               View Details
             </button>
             <button className="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm">

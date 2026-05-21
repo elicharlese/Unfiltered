@@ -47,7 +47,7 @@ export default function EmailClient() {
         <div className="p-4 border-b border-gray-200">
           <button
             onClick={() => setComposeOpen(true)}
-            className="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2"
+            className="w-full px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center justify-center space-x-2"
           >
             <Mail className="w-4 h-4" />
             <span>Compose</span>
@@ -61,7 +61,7 @@ export default function EmailClient() {
               onClick={() => setActiveFolder(folder.id as any)}
               className={`w-full flex items-center justify-between px-3 py-2 rounded-lg transition-colors ${
                 activeFolder === folder.id
-                  ? 'bg-blue-50 text-blue-600'
+                  ? 'bg-green-50 text-green-600'
                   : 'text-gray-700 hover:bg-gray-100'
               }`}
             >
@@ -86,7 +86,7 @@ export default function EmailClient() {
               placeholder="Search emails..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
             />
           </div>
         </div>
@@ -97,8 +97,8 @@ export default function EmailClient() {
               key={email.id}
               onClick={() => setSelectedEmail(email)}
               className={`p-4 border-b border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors ${
-                selectedEmail?.id === email.id ? 'bg-blue-50' : ''
-              } ${!email.isRead ? 'bg-blue-50/30' : ''}`}
+                selectedEmail?.id === email.id ? 'bg-green-50' : ''
+              } ${!email.isRead ? 'bg-green-50/30' : ''}`}
             >
               <div className="flex items-start justify-between mb-1">
                 <span className={`text-sm ${!email.isRead ? 'font-semibold' : 'font-medium'} text-gray-900 truncate`}>
@@ -188,7 +188,7 @@ export default function EmailClient() {
                   <h3 className="text-sm font-medium text-gray-900 mb-2">Quick Reply</h3>
                   <textarea
                     placeholder="Type your reply..."
-                    className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                    className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent resize-none"
                     rows={4}
                   />
                 </div>
@@ -198,7 +198,7 @@ export default function EmailClient() {
                       <Paperclip className="w-4 h-4" />
                     </button>
                   </div>
-                  <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center space-x-2">
+                  <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center space-x-2">
                     <Send className="w-4 h-4" />
                     <span>Send Reply</span>
                   </button>
@@ -237,20 +237,20 @@ export default function EmailClient() {
                   <input
                     type="email"
                     placeholder="To"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                   />
                 </div>
                 <div>
                   <input
                     type="text"
                     placeholder="Subject"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                   />
                 </div>
                 <div>
                   <textarea
                     placeholder="Message"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent resize-none"
                     rows={10}
                   />
                 </div>
@@ -270,7 +270,7 @@ export default function EmailClient() {
                 >
                   Cancel
                 </button>
-                <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center space-x-2">
+                <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center space-x-2">
                   <Send className="w-4 h-4" />
                   <span>Send</span>
                 </button>

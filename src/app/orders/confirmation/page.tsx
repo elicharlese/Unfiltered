@@ -33,7 +33,7 @@ function OrderConfirmationContent() {
   }, [searchParams])
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900">
       <div className="max-w-4xl mx-auto px-6 py-24">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -52,7 +52,7 @@ function OrderConfirmationContent() {
             </svg>
           </motion.div>
           
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
             Thank You!
           </h1>
           
@@ -108,7 +108,7 @@ function OrderConfirmationContent() {
             <CardContent>
               <div className="space-y-4">
                 <div className="flex items-start">
-                  <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">
+                  <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">
                     1
                   </div>
                   <div>
@@ -122,7 +122,7 @@ function OrderConfirmationContent() {
                 </div>
                 
                 <div className="flex items-start">
-                  <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">
+                  <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">
                     2
                   </div>
                   <div>
@@ -136,7 +136,7 @@ function OrderConfirmationContent() {
                 </div>
                 
                 <div className="flex items-start">
-                  <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">
+                  <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">
                     3
                   </div>
                   <div>
@@ -169,7 +169,7 @@ function OrderConfirmationContent() {
             
             <div className="text-gray-600 dark:text-gray-300">
               <p>Need help? Contact us at{' '}
-                <a href="mailto:support@pureconsulting.com" className="text-blue-600 hover:text-blue-700">
+                <a href="mailto:support@pureconsulting.com" className="text-green-600 hover:text-green-700">
                   support@pureconsulting.com
                 </a>
               </p>
@@ -185,9 +185,9 @@ function OrderConfirmationContent() {
 export default function OrderConfirmation() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 flex items-center justify-center">
         <div className="text-center">
-          <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <div className="w-8 h-8 border-4 border-green-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
           <p className="text-gray-600 dark:text-gray-300">Loading order confirmation...</p>
         </div>
       </div>
