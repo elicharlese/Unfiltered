@@ -116,7 +116,7 @@ export default function ChatbotInterface() {
                 <span className="text-sm text-green-700">Bot Online</span>
               </div>
             </div>
-            <button className="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm">
+            <button className="px-3 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm">
               New Chat
             </button>
           </div>
@@ -128,7 +128,7 @@ export default function ChatbotInterface() {
               key={conversation.id}
               onClick={() => setSelectedConversation(conversation)}
               className={`p-4 border-b border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors ${
-                selectedConversation?.id === conversation.id ? 'bg-blue-50' : ''
+                selectedConversation?.id === conversation.id ? 'bg-green-50' : ''
               }`}
             >
               <div className="flex items-start justify-between mb-2">
@@ -171,7 +171,7 @@ export default function ChatbotInterface() {
             <div className="bg-white border-b border-gray-200 p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
-                  <Bot className="w-6 h-6 text-blue-600" />
+                  <Bot className="w-6 h-6 text-green-600" />
                   <div>
                     <h2 className="font-semibold text-gray-900">
                       {selectedConversation.customerName}
@@ -188,7 +188,7 @@ export default function ChatbotInterface() {
                     className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
                       isLiveChat
                         ? 'bg-gray-100 text-gray-600'
-                        : 'bg-blue-600 text-white hover:bg-blue-700'
+                        : 'bg-green-600 text-white hover:bg-green-700'
                     }`}
                   >
                     {isLiveChat ? 'Agent Connected' : 'Escalate to Human'}
@@ -213,7 +213,7 @@ export default function ChatbotInterface() {
                   <div className={`max-w-xs lg:max-w-md ${message.type === 'user' ? 'order-2' : 'order-1'}`}>
                     <div className="flex items-center space-x-2 mb-1">
                       {message.type === 'bot' ? (
-                        <Bot className="w-4 h-4 text-blue-600" />
+                        <Bot className="w-4 h-4 text-green-600" />
                       ) : (
                         <User className="w-4 h-4 text-gray-600" />
                       )}
@@ -228,7 +228,7 @@ export default function ChatbotInterface() {
                     <div
                       className={`px-4 py-2 rounded-lg ${
                         message.type === 'user'
-                          ? 'bg-blue-600 text-white'
+                          ? 'bg-green-600 text-white'
                           : 'bg-gray-100 text-gray-900'
                       }`}
                     >
@@ -262,11 +262,11 @@ export default function ChatbotInterface() {
                   value={agentMessage}
                   onChange={(e) => setAgentMessage(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && sendAgentMessage()}
-                  className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 />
                 <button
                   onClick={sendAgentMessage}
-                  className="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                  className="p-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
                 >
                   <Send className="w-5 h-5" />
                 </button>

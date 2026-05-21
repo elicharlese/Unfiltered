@@ -180,14 +180,14 @@ export default function Questionnaire() {
 
   if (showResults) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900">
+      <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900">
         <div className="max-w-4xl mx-auto px-6 py-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="text-center"
           >
-            <h1 className="text-4xl md:text-5xl font-bold mb-8 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            <h1 className="text-4xl md:text-5xl font-bold mb-8 bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
               Your Business Operating System
             </h1>
             
@@ -203,18 +203,18 @@ export default function Questionnaire() {
                 <ul className="space-y-2">
                   {results.components.map((component, index) => (
                     <li key={index} className="flex items-center text-gray-600 dark:text-gray-400">
-                      <div className="w-2 h-2 bg-blue-600 rounded-full mr-3"></div>
+                      <div className="w-2 h-2 bg-green-600 rounded-full mr-3"></div>
                       {component}
                     </li>
                   ))}
                 </ul>
               </div>
               
-              <div className="mb-8 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                <h3 className="text-lg font-semibold mb-2 text-blue-900 dark:text-blue-300">
+              <div className="mb-8 p-4 bg-green-50 dark:bg-emerald-900/20 rounded-lg">
+                <h3 className="text-lg font-semibold mb-2 text-blue-900 dark:text-green-300">
                   Priority Focus:
                 </h3>
-                <p className="text-blue-800 dark:text-blue-200">
+                <p className="text-blue-800 dark:text-green-200">
                   {results.priority}
                 </p>
               </div>
@@ -223,7 +223,7 @@ export default function Questionnaire() {
                 <p className="text-lg text-gray-600 dark:text-gray-300 mb-6">
                   Get the complete implementation guide and custom-built operating system for your business.
                 </p>
-                <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg p-6 mb-6">
+                <div className="bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-lg p-6 mb-6">
                   <h3 className="text-2xl font-bold mb-2">Complete Operating System Package</h3>
                   <p className="text-3xl font-bold mb-4">$997</p>
                   <ul className="text-left space-y-2 mb-6">
@@ -241,18 +241,18 @@ export default function Questionnaire() {
                     placeholder="Enter your email to continue"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full max-w-md mx-auto px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+                    className="w-full max-w-md mx-auto px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
                   />
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
                     <Link
                       href={`/checkout?email=${encodeURIComponent(email)}&package=${encodeURIComponent(results.primary)}`}
-                      className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold hover:shadow-xl transition-all"
+                      className="px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-full font-semibold hover:shadow-xl transition-all"
                     >
                       Get Full System Access
                     </Link>
                     <button
                       onClick={() => setShowResults(false)}
-                      className="px-8 py-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full font-semibold border border-gray-200 dark:border-gray-700 hover:border-blue-500 transition-all"
+                      className="px-8 py-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full font-semibold border border-gray-200 dark:border-gray-700 hover:border-green-500 transition-all"
                     >
                       Review Answers
                     </button>
@@ -269,7 +269,7 @@ export default function Questionnaire() {
   const question = questionnaire[currentQuestion]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900">
       <div className="max-w-2xl mx-auto px-6 py-24">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -283,7 +283,7 @@ export default function Questionnaire() {
             </div>
             <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
               <div 
-                className="bg-gradient-to-r from-blue-600 to-purple-600 h-2 rounded-full transition-all duration-300"
+                className="bg-gradient-to-r from-green-600 to-emerald-600 h-2 rounded-full transition-all duration-300"
                 style={{ width: `${((currentQuestion + 1) / questionnaire.length) * 100}%` }}
               ></div>
             </div>
@@ -300,7 +300,7 @@ export default function Questionnaire() {
               {question.options.map((option, index) => (
                 <label
                   key={index}
-                  className="flex items-center p-4 border border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer hover:border-blue-500 dark:hover:border-blue-500 transition-colors"
+                  className="flex items-center p-4 border border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer hover:border-green-500 dark:hover:border-green-500 transition-colors"
                 >
                   <input
                     type={question.type}
@@ -342,7 +342,7 @@ export default function Questionnaire() {
               <button
                 onClick={handleNext}
                 disabled={!answers[question.id]}
-                className="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-lg transition-all"
+                className="px-6 py-3 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-lg font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-lg transition-all"
               >
                 {currentQuestion === questionnaire.length - 1 ? 'See Results' : 'Next'}
               </button>

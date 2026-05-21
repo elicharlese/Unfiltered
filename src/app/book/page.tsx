@@ -79,14 +79,14 @@ export default function Book() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       {/* Hero Section */}
       <section className="py-20 px-6">
         <div className="max-w-7xl mx-auto text-center">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
+            className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent"
           >
             Book a Consultation
           </motion.h1>
@@ -111,7 +111,7 @@ export default function Book() {
                 <div
                   className={`w-12 h-12 rounded-full flex items-center justify-center font-bold ${
                     step === s
-                      ? 'bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-lg'
+                      ? 'bg-gradient-to-br from-green-600 to-emerald-600 text-white shadow-lg'
                       : step > s
                       ? 'bg-green-500 text-white'
                       : 'bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
@@ -126,7 +126,7 @@ export default function Book() {
                   )}
                 </div>
                 <div className={`text-sm font-medium mt-2 ${
-                  step === s ? 'text-blue-600 dark:text-blue-400' : 'text-gray-600 dark:text-gray-400'
+                  step === s ? 'text-green-600 dark:text-green-400' : 'text-gray-600 dark:text-gray-400'
                 }`}>
                   {s === 1 ? 'Select Service' : s === 2 ? 'Enter Details' : 'Payment'}
                 </div>
@@ -151,15 +151,15 @@ export default function Book() {
                     onClick={() => setSelectedService(service.value)}
                     className={`p-6 rounded-lg border-2 text-left transition-all ${
                       selectedService === service.value
-                        ? 'border-blue-600 bg-blue-50 dark:bg-gray-800'
-                        : 'border-gray-200 dark:border-gray-700 hover:border-blue-400'
+                        ? 'border-green-600 bg-green-50 dark:bg-gray-800'
+                        : 'border-gray-200 dark:border-gray-700 hover:border-green-400'
                     }`}
                   >
                     <div className="flex justify-between items-start mb-2">
                       <h4 className="font-bold text-lg text-gray-900 dark:text-white">
                         {service.label}
                       </h4>
-                      <div className="text-blue-600 dark:text-blue-400 font-bold">
+                      <div className="text-green-600 dark:text-green-400 font-bold">
                         {service.price}
                       </div>
                     </div>
@@ -172,7 +172,7 @@ export default function Book() {
               <div className="mt-8 text-center">
                 <button
                   onClick={() => setStep(2)}
-                  className="px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all"
+                  className="px-8 py-3 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-full font-semibold hover:shadow-lg hover:shadow-green-500/50 transition-all"
                 >
                   Continue to Details
                 </button>
@@ -201,7 +201,7 @@ export default function Book() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       required
-                      className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+                      className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500 dark:focus:ring-green-400"
                     />
                   </div>
                   <div>
@@ -213,7 +213,7 @@ export default function Book() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
-                      className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+                      className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500 dark:focus:ring-green-400"
                     />
                   </div>
                   <div>
@@ -224,7 +224,7 @@ export default function Book() {
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+                      className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500 dark:focus:ring-green-400"
                     />
                   </div>
                   <div>
@@ -235,7 +235,7 @@ export default function Book() {
                       type="text"
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
-                      className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+                      className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500 dark:focus:ring-green-400"
                     />
                   </div>
                 </div>
@@ -249,7 +249,7 @@ export default function Book() {
                     value={bookingDate}
                     onChange={(e) => setBookingDate(e.target.value)}
                     required
-                    className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+                    className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500 dark:focus:ring-green-400"
                   />
                 </div>
 
@@ -261,7 +261,7 @@ export default function Book() {
                     value={bookingTime}
                     onChange={(e) => setBookingTime(e.target.value)}
                     required
-                    className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+                    className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500 dark:focus:ring-green-400"
                   >
                     <option value="">Select a time slot</option>
                     {timeSlots.map((time) => (
@@ -280,7 +280,7 @@ export default function Book() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     rows={4}
-                    className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+                    className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500 dark:focus:ring-green-400"
                     placeholder="Tell us about your project and what you hope to achieve..."
                   />
                 </div>
@@ -295,7 +295,7 @@ export default function Book() {
                   </button>
                   <button
                     type="submit"
-                    className="px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all"
+                    className="px-8 py-3 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-full font-semibold hover:shadow-lg hover:shadow-green-500/50 transition-all"
                   >
                     Continue to Payment
                   </button>
@@ -350,7 +350,7 @@ export default function Book() {
                     onClick={() => setPaymentMethod('card')}
                     className={`p-4 border-2 rounded-lg transition-all ${
                       paymentMethod === 'card'
-                        ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
+                        ? 'border-green-500 bg-green-50 dark:bg-emerald-900/20'
                         : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
                     }`}
                   >
@@ -371,7 +371,7 @@ export default function Book() {
                     }`}
                   >
                     <div className="text-center">
-                      <div className="w-8 h-8 mx-auto mb-2 bg-gradient-to-br from-purple-600 to-blue-600 rounded-lg"></div>
+                      <div className="w-8 h-8 mx-auto mb-2 bg-gradient-to-br from-emerald-600 to-green-600 rounded-lg"></div>
                       <div className="font-medium text-gray-900 dark:text-white">Solana</div>
                       <div className="text-xs text-gray-500 dark:text-gray-400">Phantom, Solflare</div>
                     </div>
@@ -389,7 +389,7 @@ export default function Book() {
                       type="text"
                       required
                       placeholder="1234 5678 9010 1112"
-                      className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+                      className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500 dark:focus:ring-green-400"
                     />
                   </div>
 
@@ -402,7 +402,7 @@ export default function Book() {
                         type="text"
                         required
                         placeholder="MM/YY"
-                        className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+                        className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500 dark:focus:ring-green-400"
                       />
                     </div>
                     <div>
@@ -413,7 +413,7 @@ export default function Book() {
                         type="text"
                         required
                         placeholder="123"
-                        className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+                        className="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500 dark:focus:ring-green-400"
                       />
                     </div>
                   </div>
@@ -428,7 +428,7 @@ export default function Book() {
                     </button>
                     <button
                       type="submit"
-                      className="px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all"
+                      className="px-8 py-3 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-green-500/50 transition-all"
                     >
                       Complete Booking
                     </button>
@@ -457,7 +457,7 @@ export default function Book() {
                     {paymentCompleted && (
                       <button
                         onClick={() => setStep(4)}
-                        className="px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all"
+                        className="px-8 py-3 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-green-500/50 transition-all"
                       >
                         Complete Booking
                       </button>
@@ -511,7 +511,7 @@ export default function Book() {
               </div>
               <Link
                 href="/"
-                className="px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all"
+                className="px-8 py-3 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-full font-semibold hover:shadow-lg hover:shadow-green-500/50 transition-all"
               >
                 Return to Home
               </Link>

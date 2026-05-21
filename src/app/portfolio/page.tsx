@@ -39,7 +39,7 @@ export default function Portfolio() {
       <motion.section 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="relative bg-gradient-to-br from-blue-50 via-white to-purple-50 py-20 lg:py-32"
+        className="relative bg-gradient-to-br from-green-50 via-white to-emerald-50 py-20 lg:py-32"
       >
         <div className="max-w-7xl mx-auto px-6">
           <motion.div 
@@ -48,7 +48,7 @@ export default function Portfolio() {
             transition={{ delay: 0.2 }}
             className="text-center max-w-4xl mx-auto"
           >
-            <h1 className="text-5xl lg:text-6xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-6">
+            <h1 className="text-5xl lg:text-6xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent mb-6">
               Unfiltered Consulting Portfolio
             </h1>
             <p className="text-2xl text-gray-600 dark:text-gray-300 mb-8">
@@ -59,10 +59,10 @@ export default function Portfolio() {
               complexity into clarity, and potential into performance. Your success is our blueprint.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="px-8 py-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors">
+              <button className="px-8 py-3 bg-green-600 text-white rounded-full hover:bg-green-700 transition-colors">
                 Schedule Consultation
               </button>
-              <button className="px-8 py-3 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-50 transition-colors">
+              <button className="px-8 py-3 border border-green-600 text-green-600 rounded-full hover:bg-green-50 transition-colors">
                 View Our Work
               </button>
             </div>
@@ -96,7 +96,7 @@ export default function Portfolio() {
                 key={service.id}
                 className={`px-6 py-3 rounded-full transition-all ${
                   activeService === service.id 
-                    ? 'bg-blue-600 text-white' 
+                    ? 'bg-green-600 text-white' 
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                 }`}
                 onClick={() => setActiveService(service.id)}
@@ -117,13 +117,13 @@ export default function Portfolio() {
                 }}
                 className={`${activeService === service.id ? 'block' : 'hidden'}`}
               >
-                <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8">
+                <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl p-8">
                   <h3 className="text-2xl font-bold text-gray-900 mb-4">{service.title}</h3>
                   <p className="text-lg text-gray-600 mb-6">{service.description}</p>
                   <ul className="space-y-3">
                     {service.features.map((feature, index) => (
                       <li key={index} className="flex items-center">
-                        <div className="w-2 h-2 bg-blue-600 rounded-full mr-3"></div>
+                        <div className="w-2 h-2 bg-green-600 rounded-full mr-3"></div>
                         <span className="text-gray-700">{feature}</span>
                       </li>
                     ))}
@@ -186,7 +186,7 @@ export default function Portfolio() {
                 transition={{ delay: index * 0.1 }}
                 className="text-center"
               >
-                <div className="text-4xl font-bold text-blue-600 mb-4">{item.number}</div>
+                <div className="text-4xl font-bold text-green-600 mb-4">{item.number}</div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-3">{item.title}</h3>
                 <p className="text-gray-600">{item.description}</p>
               </motion.div>
@@ -200,7 +200,7 @@ export default function Portfolio() {
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
-        className="py-20 bg-gradient-to-r from-blue-600 to-purple-600"
+        className="py-20 bg-gradient-to-r from-green-600 to-emerald-600"
       >
         <div className="max-w-4xl mx-auto px-6 text-center">
           <motion.div
@@ -209,10 +209,10 @@ export default function Portfolio() {
             viewport={{ once: true }}
           >
             <h2 className="text-4xl font-bold text-white mb-6">Ready to Transform Your Business?</h2>
-            <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+            <p className="text-xl text-green-100 mb-8 max-w-2xl mx-auto">
               Let's discuss how Unfiltered Consulting can help you achieve your goals and unlock your full potential.
             </p>
-            <button className="px-8 py-3 bg-white text-blue-600 rounded-full hover:bg-gray-50 transition-colors font-semibold">
+            <button className="px-8 py-3 bg-white text-green-600 rounded-full hover:bg-gray-50 transition-colors font-semibold">
               Get Started Today
             </button>
           </motion.div>

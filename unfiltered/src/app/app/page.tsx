@@ -65,14 +65,14 @@ export default function App() {
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       {/* Hero Section */}
       <section className="py-20 px-6">
         <div className="max-w-7xl mx-auto text-center">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
+            className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent"
           >
             App & Development Hub
           </motion.h1>
@@ -97,8 +97,8 @@ export default function App() {
                 onClick={() => setActiveSection(section.value)}
                 className={`flex items-center px-6 py-3 rounded-full font-medium transition-all ${
                   activeSection === section.value
-                    ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
-                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500'
+                    ? 'bg-gradient-to-r from-green-600 to-emerald-600 text-white shadow-lg'
+                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-green-500 dark:hover:border-green-500'
                 }`}
               >
                 <span className="text-2xl mr-3">{section.icon}</span>
@@ -130,7 +130,7 @@ export default function App() {
                     {templates.map((template, index) => (
                       <div
                         key={index}
-                        className="p-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-blue-500 dark:hover:border-blue-500 transition-colors"
+                        className="p-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-green-500 dark:hover:border-green-500 transition-colors"
                       >
                         <div className="flex items-center">
                           <span className="text-2xl mr-4">{template.icon}</span>
@@ -195,7 +195,7 @@ export default function App() {
                       </select>
                     </div>
                     <button
-                      className="w-full px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all"
+                        className="w-full px-6 py-3 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-full font-semibold hover:shadow-lg hover:shadow-green-500/50 transition-all"
                     >
                       Generate App
                     </button>
@@ -235,7 +235,7 @@ export default function App() {
                 ].map((service, index) => (
                   <div
                     key={index}
-                    className="p-6 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-blue-500 dark:hover:border-blue-500 transition-colors"
+                    className="p-6 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-green-500 dark:hover:border-green-500 transition-colors"
                   >
                     <div className="text-3xl mb-4">{service.icon}</div>
                     <div className="font-semibold text-lg mb-2 text-gray-900 dark:text-white">
@@ -285,7 +285,7 @@ export default function App() {
                       </div>
                       <Link
                         href="/book"
-                        className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 text-sm"
+                        className="text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 text-sm"
                       >
                         Learn more →
                       </Link>
@@ -326,15 +326,15 @@ export default function App() {
                   </h4>
                   <ul className="space-y-3 text-gray-600 dark:text-gray-400">
                     <li className="flex items-start">
-                      <span className="text-blue-500 mr-3">✓</span>
+                      <span className="text-green-500 mr-3">✓</span>
                       <span>Workflow analysis and improvement</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-blue-500 mr-3">✓</span>
+                      <span className="text-green-500 mr-3">✓</span>
                       <span>Automation opportunities identification</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-blue-500 mr-3">✓</span>
+                      <span className="text-green-500 mr-3">✓</span>
                       <span>Performance metrics and KPIs</span>
                     </li>
                   </ul>
@@ -345,15 +345,15 @@ export default function App() {
                   </h4>
                   <ul className="space-y-3 text-gray-600 dark:text-gray-400">
                     <li className="flex items-start">
-                      <span className="text-blue-500 mr-3">✓</span>
+                      <span className="text-green-500 mr-3">✓</span>
                       <span>Cloud architecture design</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-blue-500 mr-3">✓</span>
+                      <span className="text-green-500 mr-3">✓</span>
                       <span>DevOps practices implementation</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-blue-500 mr-3">✓</span>
+                      <span className="text-green-500 mr-3">✓</span>
                       <span>Monitoring and performance optimization</span>
                     </li>
                   </ul>
@@ -381,7 +381,7 @@ export default function App() {
                     {templates.map((template, index) => (
                       <div
                         key={index}
-                        className="p-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-blue-500 dark:hover:border-blue-500 transition-colors"
+                        className="p-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-green-500 dark:hover:border-green-500 transition-colors"
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex items-center">
@@ -395,7 +395,7 @@ export default function App() {
                               </div>
                             </div>
                           </div>
-                          <button className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300">
+                          <button className="text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300">
                             Download
                           </button>
                         </div>
@@ -412,7 +412,7 @@ export default function App() {
                     {spreadsheets.map((spreadsheet, index) => (
                       <div
                         key={index}
-                        className="p-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-blue-500 dark:hover:border-blue-500 transition-colors"
+                        className="p-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-green-500 dark:hover:border-green-500 transition-colors"
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex items-center">
@@ -426,7 +426,7 @@ export default function App() {
                               </div>
                             </div>
                           </div>
-                          <button className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300">
+                          <button className="text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300">
                             Download
                           </button>
                         </div>
@@ -478,7 +478,7 @@ export default function App() {
                     ].map((service, index) => (
                       <div
                         key={index}
-                        className="p-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-blue-500 dark:hover:border-blue-500 transition-colors"
+                        className="p-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-green-500 dark:hover:border-green-500 transition-colors"
                       >
                         <div className="flex items-center">
                           <span className="text-2xl mr-4">{service.icon}</span>
@@ -525,7 +525,7 @@ export default function App() {
                     ].map((solution, index) => (
                       <div
                         key={index}
-                        className="p-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-blue-500 dark:hover:border-blue-500 transition-colors"
+                        className="p-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-green-500 dark:hover:border-green-500 transition-colors"
                       >
                         <div className="flex items-center">
                           <span className="text-2xl mr-4">{solution.icon}</span>
@@ -549,7 +549,7 @@ export default function App() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-6 relative overflow-hidden bg-gradient-to-br from-blue-600 to-purple-600">
+      <section className="py-20 px-6 relative overflow-hidden bg-gradient-to-br from-green-600 to-emerald-600">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
           <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
@@ -559,25 +559,25 @@ export default function App() {
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
             Ready to Get Started?
           </h2>
-          <p className="text-xl text-blue-100 mb-12 max-w-2xl mx-auto">
+          <p className="text-xl text-green-100 mb-12 max-w-2xl mx-auto">
             Choose your path: book a consultation, explore our services, or download our one-pager
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/book"
-              className="px-8 py-4 bg-white text-blue-600 rounded-full font-semibold hover:shadow-2xl hover:shadow-white/50 transition-all transform hover:-translate-y-1"
+              className="px-8 py-4 bg-white text-green-600 rounded-full font-semibold hover:shadow-2xl hover:shadow-white/50 transition-all transform hover:-translate-y-1"
             >
               Book a Consultation
             </Link>
             <Link
               href="/services"
-              className="px-8 py-4 bg-transparent text-white rounded-full font-semibold border-2 border-white hover:bg-white hover:text-blue-600 transition-all"
+              className="px-8 py-4 bg-transparent text-white rounded-full font-semibold border-2 border-white hover:bg-white hover:text-green-600 transition-all"
             >
               View Services
             </Link>
             <Link
               href="/one-pager.pdf"
-              className="px-8 py-4 bg-transparent text-white rounded-full font-semibold border-2 border-white hover:bg-white hover:text-blue-600 transition-all"
+              className="px-8 py-4 bg-transparent text-white rounded-full font-semibold border-2 border-white hover:bg-white hover:text-green-600 transition-all"
             >
               Download One-Pager
             </Link>

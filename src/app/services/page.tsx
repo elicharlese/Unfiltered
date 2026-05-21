@@ -141,7 +141,7 @@ export default function Services() {
     : services.filter(service => service.category === activeCategory)
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       {/* Hero Section */}
       <section className="py-20 px-6">
         <div className="max-w-7xl mx-auto text-center">
@@ -149,7 +149,7 @@ export default function Services() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
+            className="text-5xl font-bold mb-6 bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent"
           >
             Business System Services
           </motion.h1>
@@ -175,8 +175,8 @@ export default function Services() {
                 onClick={() => setActiveCategory(category.value)}
                 className={`px-4 py-2 font-medium transition-all ${
                   activeCategory === category.value
-                    ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
-                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500'
+                    ? 'bg-gradient-to-r from-green-600 to-emerald-600 text-white shadow-lg'
+                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-green-500 dark:hover:border-green-500'
                 }`}
               >
                 {category.label}
@@ -199,7 +199,7 @@ export default function Services() {
               >
                 <Card interactive>
                   <CardHeader>
-                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-2xl mb-6">
+                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center text-2xl mb-6">
                       {service.icon}
                     </div>
                     <CardTitle className="text-2xl text-gray-900 dark:text-white">
@@ -211,7 +211,7 @@ export default function Services() {
                       {service.description}
                     </p>
                     <div className="mb-6">
-                      <div className="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-2">
+                      <div className="text-3xl font-bold text-green-600 dark:text-green-400 mb-2">
                         {service.price}
                       </div>
                       <div className="text-sm text-gray-500 dark:text-gray-500">
@@ -254,7 +254,7 @@ export default function Services() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-6 relative overflow-hidden bg-gradient-to-br from-blue-600 to-purple-600">
+      <section className="py-20 px-6 relative overflow-hidden bg-gradient-to-br from-green-600 to-emerald-600">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
           <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
@@ -264,17 +264,17 @@ export default function Services() {
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
             Ready to Get Started?
           </h2>
-          <p className="text-xl text-blue-100 mb-12 max-w-2xl mx-auto">
+          <p className="text-xl text-green-100 mb-12 max-w-2xl mx-auto">
             Contact us today to discuss how our services can help transform your business
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/book">
-              <Button size="xl" className="bg-white text-blue-600 hover:shadow-2xl hover:shadow-white/50">
+              <Button size="xl" className="bg-white text-green-600 hover:shadow-2xl hover:shadow-white/50">
                 Book a Consultation
               </Button>
             </Link>
             <Link href="/contact">
-              <Button variant="outline" size="xl" className="border-2 border-white text-white hover:bg-white hover:text-blue-600">
+              <Button variant="outline" size="xl" className="border-2 border-white text-white hover:bg-white hover:text-green-600">
                 Contact Us
               </Button>
             </Link>

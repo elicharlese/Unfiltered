@@ -16,7 +16,7 @@ const SolutionsPage = () => {
       icon: <Rocket className="w-8 h-8" />,
       href: '/app',
       features: ['App Generator', 'Real-time Development', 'Multi-platform Support', 'Instant Prototyping'],
-      color: 'from-blue-500 to-purple-600',
+      color: 'from-green-500 to-emerald-600',
       stats: { projects: '200+', satisfaction: '99%' }
     },
     {
@@ -42,7 +42,7 @@ const SolutionsPage = () => {
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       {/* Hero Section */}
       <section className="py-20 px-6">
         <div className="max-w-6xl mx-auto text-center">
@@ -50,7 +50,7 @@ const SolutionsPage = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
+            className="text-5xl font-bold mb-6 bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent"
           >
             Business Solutions
           </motion.h1>

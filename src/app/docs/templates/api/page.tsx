@@ -445,7 +445,7 @@ This API is provided under the [MIT License](https://opensource.org/licenses/MIT
               <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6">
                 <h2 className="text-xl font-semibold text-white mb-4">Export Options</h2>
                 <div className="grid grid-cols-2 gap-2">
-                  <button className="px-3 py-1.5 bg-blue-500/20 text-blue-400 hover:bg-blue-500/30 transition-all">
+                  <button className="px-3 py-1.5 bg-green-500/20 text-green-400 hover:bg-green-500/30 transition-all">
                     Export Markdown
                   </button>
                   <button className="px-3 py-1.5 bg-purple-500/20 text-purple-400 hover:bg-purple-500/30 transition-all">

@@ -79,7 +79,7 @@ export default function OrderManagement() {
         <div className="p-4 border-b border-gray-200">
           <div className="flex items-center justify-between mb-4">
             <h1 className="text-xl font-bold text-gray-900">Order Management</h1>
-            <button className="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+            <button className="p-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
               <Plus className="w-4 h-4" />
             </button>
           </div>
@@ -91,7 +91,7 @@ export default function OrderManagement() {
               placeholder="Search requests..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
             />
           </div>
 
@@ -108,7 +108,7 @@ export default function OrderManagement() {
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`flex-1 px-2 py-1.5 text-xs font-medium rounded-lg transition-colors ${
                   activeTab === tab.id
-                    ? 'bg-blue-100 text-blue-700'
+                    ? 'bg-blue-100 text-green-700'
                     : 'text-gray-600 hover:bg-gray-100'
                 }`}
               >
@@ -129,7 +129,7 @@ export default function OrderManagement() {
               key={request.id}
               onClick={() => setSelectedRequest(request)}
               className={`p-4 border-b border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors ${
-                selectedRequest?.id === request.id ? 'bg-blue-50' : ''
+                selectedRequest?.id === request.id ? 'bg-green-50' : ''
               }`}
             >
               <div className="flex items-start space-x-3">
@@ -252,7 +252,7 @@ export default function OrderManagement() {
                         <ul className="space-y-1">
                           {selectedRequest.items.map((item, index) => (
                             <li key={index} className="flex items-center space-x-2">
-                              <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                              <div className="w-2 h-2 bg-green-600 rounded-full"></div>
                               <span className="text-gray-900">{item}</span>
                             </li>
                           ))}
@@ -277,7 +277,7 @@ export default function OrderManagement() {
                   <h3 className="text-lg font-semibold text-gray-900 mb-4">Timeline</h3>
                   <div className="space-y-3">
                     <div className="flex items-center space-x-3">
-                      <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                      <div className="w-2 h-2 bg-green-600 rounded-full"></div>
                       <div>
                         <p className="text-sm font-medium text-gray-900">Request Created</p>
                         <p className="text-xs text-gray-600">{selectedRequest.createdAt.toLocaleString()}</p>
@@ -285,7 +285,7 @@ export default function OrderManagement() {
                     </div>
                     <div className="flex items-center space-x-3">
                       <div className={`w-2 h-2 rounded-full ${
-                        selectedRequest.status !== 'pending' ? 'bg-blue-600' : 'bg-gray-300'
+                        selectedRequest.status !== 'pending' ? 'bg-green-600' : 'bg-gray-300'
                       }`}></div>
                       <div>
                         <p className="text-sm font-medium text-gray-900">Last Updated</p>
@@ -305,7 +305,7 @@ export default function OrderManagement() {
                   <select
                     value={selectedRequest.status}
                     onChange={(e) => updateStatus(e.target.value as OrderRequest['status'])}
-                    className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                   >
                     <option value="pending">Pending</option>
                     <option value="processing">Processing</option>
@@ -313,7 +313,7 @@ export default function OrderManagement() {
                     <option value="cancelled">Cancelled</option>
                   </select>
                   
-                  <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center space-x-2">
+                  <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center space-x-2">
                     <Eye className="w-4 h-4" />
                     <span>View Details</span>
                   </button>

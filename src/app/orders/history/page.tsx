@@ -26,7 +26,7 @@ export default function OrderHistory() {
       case 'completed':
         return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
       case 'in_progress':
-        return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
+        return 'bg-blue-100 text-blue-800 dark:bg-emerald-900 dark:text-green-200'
       case 'pending':
         return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
       default:
@@ -41,7 +41,7 @@ export default function OrderHistory() {
   const activeOrders = orders.filter(order => order.status !== 'completed').length
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900">
       <div className="max-w-7xl mx-auto px-6 py-8">
         {/* Header */}
         <motion.div
@@ -49,7 +49,7 @@ export default function OrderHistory() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
         >
-          <h1 className="text-4xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          <h1 className="text-4xl font-bold mb-4 bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
             Order History
           </h1>
           <p className="text-gray-600 dark:text-gray-300">
@@ -71,7 +71,7 @@ export default function OrderHistory() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-blue-600">{orders.length}</p>
+              <p className="text-3xl font-bold text-green-600">{orders.length}</p>
               <p className="text-sm text-gray-600 dark:text-gray-400">All time</p>
             </CardContent>
           </Card>
@@ -127,7 +127,7 @@ export default function OrderHistory() {
                       onClick={() => setStatusFilter(status)}
                       className={`px-4 py-2 rounded-lg font-medium transition-all ${
                         statusFilter === status
-                          ? 'bg-blue-600 text-white'
+                          ? 'bg-green-600 text-white'
                           : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
                       }`}
                     >
@@ -183,7 +183,7 @@ export default function OrderHistory() {
                               </div>
                               <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                                 <div 
-                                  className="bg-gradient-to-r from-blue-600 to-purple-600 h-2 rounded-full"
+                                  className="bg-gradient-to-r from-green-600 to-emerald-600 h-2 rounded-full"
                                   style={{ width: `${order.progress}%` }}
                                 ></div>
                               </div>

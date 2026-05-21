@@ -161,13 +161,13 @@ export default function SupportCenter() {
               className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6 hover:bg-white/10 transition-all"
             >
               <div className="flex items-center space-x-4 mb-4">
-                <div className="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
-                  <BookOpen className="w-6 h-6 text-blue-400" />
+                <div className="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center">
+                  <BookOpen className="w-6 h-6 text-green-400" />
                 </div>
                 <h3 className="text-lg font-semibold text-black dark:text-white">Knowledge Base</h3>
               </div>
               <p className="text-foreground/80 dark:text-white/70 mb-4">Browse our comprehensive FAQ section to find quick answers.</p>
-              <Link href="#faq" className="text-blue-400 hover:text-blue-300 transition-colors">
+              <Link href="#faq" className="text-green-400 hover:text-green-300 transition-colors">
                 Browse FAQs →
               </Link>
             </motion.div>
@@ -232,7 +232,7 @@ export default function SupportCenter() {
                 placeholder="Search FAQs..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 bg-white/5 backdrop-blur-xl border border-white/10 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full pl-12 pr-4 py-3 bg-white/5 backdrop-blur-xl border border-white/10 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
               />
             </div>
 
@@ -246,7 +246,7 @@ export default function SupportCenter() {
                     onClick={() => setSelectedCategory(category.id)}
                     className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-all ${
                       selectedCategory === category.id
-                        ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30'
+                        ? 'bg-green-500/20 text-green-400 border border-green-500/30'
                         : 'bg-white/5 text-white/70 hover:bg-white/10 border border-white/10'
                     }`}
                   >
@@ -344,8 +344,8 @@ export default function SupportCenter() {
                 <h3 className="text-xl font-semibold text-black dark:text-white mb-4">Get in Touch</h3>
                 
                 <div className="flex items-start space-x-4">
-                  <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-5 h-5 text-blue-400" />
+                  <div className="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Mail className="w-5 h-5 text-green-400" />
                   </div>
                   <div>
                     <h4 className="text-black dark:text-white font-medium">Email</h4>
@@ -389,7 +389,7 @@ export default function SupportCenter() {
                     value={contactForm.name}
                     onChange={(e) => setContactForm({...contactForm, name: e.target.value})}
                     required
-                    className="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-black dark:text-white placeholder-gray-500 dark:placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-black dark:text-white placeholder-gray-500 dark:placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
                     placeholder="Your name"
                   />
                 </div>
@@ -403,7 +403,7 @@ export default function SupportCenter() {
                     value={contactForm.email}
                     onChange={(e) => setContactForm({...contactForm, email: e.target.value})}
                     required
-                    className="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-black dark:text-white placeholder-gray-500 dark:placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-black dark:text-white placeholder-gray-500 dark:placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
                     placeholder="your@email.com"
                   />
                 </div>
@@ -415,7 +415,7 @@ export default function SupportCenter() {
                   <select
                     value={contactForm.priority}
                     onChange={(e) => setContactForm({...contactForm, priority: e.target.value as any})}
-                    className="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
                   >
                     <option value="low" className="bg-gray-800">Low</option>
                     <option value="medium" className="bg-gray-800">Medium</option>
@@ -432,7 +432,7 @@ export default function SupportCenter() {
                     value={contactForm.subject}
                     onChange={(e) => setContactForm({...contactForm, subject: e.target.value})}
                     required
-                    className="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-black dark:text-white placeholder-gray-500 dark:placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-black dark:text-white placeholder-gray-500 dark:placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
                     placeholder="How can we help?"
                   />
                 </div>
@@ -446,14 +446,14 @@ export default function SupportCenter() {
                     onChange={(e) => setContactForm({...contactForm, message: e.target.value})}
                     required
                     rows={4}
-                    className="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                    className="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent resize-none"
                     placeholder="Please describe your issue or question in detail..."
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-medium hover:shadow-lg hover:shadow-blue-500/50 transition-all"
+                  className="w-full py-3 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-lg font-medium hover:shadow-lg hover:shadow-green-500/50 transition-all"
                 >
                   Send Message
                 </button>

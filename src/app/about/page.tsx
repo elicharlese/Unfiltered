@@ -78,7 +78,7 @@ export default function About() {
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-blue-900 dark:to-indigo-900">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-green-50 to-emerald-50 dark:from-slate-900 dark:via-emerald-900 dark:to-emerald-900">
       {/* Hero Section */}
       <section className="py-24 px-6">
         <div className="max-w-7xl mx-auto">

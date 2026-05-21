@@ -328,7 +328,7 @@ const Builder3D = () => {
             }}
             className={`w-10 h-10 flex items-center justify-center transition-colors ${
               activeTool === tool.id 
-                ? 'bg-blue-500 text-white' 
+                ? 'bg-green-500 text-white' 
                 : 'hover:bg-gray-100 text-gray-700'
             }`}
             title={tool.name}
@@ -338,7 +338,7 @@ const Builder3D = () => {
         ))}
         <div className="flex-1" />
         <div className="text-sm text-gray-600 mr-4">16%</div>
-        <button className="px-4 py-2 bg-blue-500 text-white hover:bg-blue-600 transition-colors">
+        <button className="px-4 py-2 bg-green-500 text-white hover:bg-green-600 transition-colors">
           Share
         </button>
         <button className="px-4 py-2 bg-gray-800 text-white hover:bg-gray-900 transition-colors">
@@ -360,7 +360,7 @@ const Builder3D = () => {
               onClick={() => setActiveTab('objects')}
               className={`flex-1 py-2 text-sm font-medium transition-colors ${
                 activeTab === 'objects'
-                  ? 'text-blue-600 border-b-2 border-blue-600'
+                  ? 'text-green-600 border-b-2 border-green-600'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
@@ -370,7 +370,7 @@ const Builder3D = () => {
               onClick={() => setActiveTab('assets')}
               className={`flex-1 py-2 text-sm font-medium transition-colors ${
                 activeTab === 'assets'
-                  ? 'text-blue-600 border-b-2 border-blue-600'
+                  ? 'text-green-600 border-b-2 border-green-600'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
@@ -405,7 +405,7 @@ const Builder3D = () => {
                     onClick={() => setSelectedObject(obj.id)}
                     className={`flex items-center justify-between p-2 cursor-pointer mb-1 ${
                       selectedObject === obj.id
-                        ? 'bg-blue-100 text-blue-700'
+                        ? 'bg-blue-100 text-green-700'
                         : 'hover:bg-gray-100'
                     }`}
                   >
@@ -463,7 +463,7 @@ const Builder3D = () => {
             <button
               onClick={() => setViewportMode('perspective')}
               className={`px-3 py-1 text-sm ${
-                viewportMode === 'perspective' ? 'bg-blue-500 text-white' : 'hover:bg-gray-100'
+                viewportMode === 'perspective' ? 'bg-green-500 text-white' : 'hover:bg-gray-100'
               }`}
             >
               Perspective
@@ -471,7 +471,7 @@ const Builder3D = () => {
             <button
               onClick={() => setViewportMode('orthographic')}
               className={`px-3 py-1 text-sm ${
-                viewportMode === 'orthographic' ? 'bg-blue-500 text-white' : 'hover:bg-gray-100'
+                viewportMode === 'orthographic' ? 'bg-green-500 text-white' : 'hover:bg-gray-100'
               }`}
             >
               Orthographic
@@ -483,7 +483,7 @@ const Builder3D = () => {
             <div className="relative w-12 h-12">
               <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-red-500" />
               <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-green-500" />
-              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 border border-blue-500" />
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 border border-green-500" />
             </div>
           </div>
         </div>
@@ -515,7 +515,7 @@ const Builder3D = () => {
                     <button
                       onClick={() => setAutoZoom(true)}
                       className={`flex-1 py-1 text-xs ${
-                        autoZoom ? 'bg-blue-500 text-white' : 'border border-gray-300'
+                        autoZoom ? 'bg-green-500 text-white' : 'border border-gray-300'
                       }`}
                     >
                       Yes
@@ -523,7 +523,7 @@ const Builder3D = () => {
                     <button
                       onClick={() => setAutoZoom(false)}
                       className={`flex-1 py-1 text-xs ${
-                        !autoZoom ? 'bg-blue-500 text-white' : 'border border-gray-300'
+                        !autoZoom ? 'bg-green-500 text-white' : 'border border-gray-300'
                       }`}
                     >
                       No
@@ -638,7 +638,7 @@ const Builder3D = () => {
                     <button
                       onClick={() => setSnapping('object')}
                       className={`flex-1 py-1 text-xs ${
-                        snapping === 'object' ? 'bg-blue-500 text-white' : 'border border-gray-300'
+                        snapping === 'object' ? 'bg-green-500 text-white' : 'border border-gray-300'
                       }`}
                     >
                       Object
@@ -646,7 +646,7 @@ const Builder3D = () => {
                     <button
                       onClick={() => setSnapping('grid')}
                       className={`flex-1 py-1 text-xs ${
-                        snapping === 'grid' ? 'bg-blue-500 text-white' : 'border border-gray-300'
+                        snapping === 'grid' ? 'bg-green-500 text-white' : 'border border-gray-300'
                       }`}
                     >
                       Grid
@@ -654,7 +654,7 @@ const Builder3D = () => {
                     <button
                       onClick={() => setSnapping('off')}
                       className={`flex-1 py-1 text-xs ${
-                        snapping === 'off' ? 'bg-blue-500 text-white' : 'border border-gray-300'
+                        snapping === 'off' ? 'bg-green-500 text-white' : 'border border-gray-300'
                       }`}
                     >
                       Off

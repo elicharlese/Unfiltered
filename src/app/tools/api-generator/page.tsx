@@ -179,7 +179,7 @@ export default api
                   </div>
                   <button
                     onClick={addEndpoint}
-                    className="w-full px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all"
+                    className="w-full px-4 py-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-lg hover:from-green-600 hover:to-emerald-700 transition-all"
                   >
                     Add Endpoint
                   </button>

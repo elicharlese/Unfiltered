@@ -418,7 +418,7 @@ For technical support:
               <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6">
                 <h2 className="text-xl font-semibold text-white mb-4">Export Options</h2>
                 <div className="grid grid-cols-2 gap-2">
-                  <button className="px-4 py-2 bg-blue-500/20 text-blue-400 rounded-lg hover:bg-blue-500/30 transition-all">
+                  <button className="px-4 py-2 bg-green-500/20 text-green-400 rounded-lg hover:bg-green-500/30 transition-all">
                     Export as Markdown
                   </button>
                   <button className="px-4 py-2 bg-purple-500/20 text-purple-400 rounded-lg hover:bg-purple-500/30 transition-all">

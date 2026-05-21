@@ -37,7 +37,7 @@ export default function Billing() {
   return (
     <>
       <CartographicBackground />
-      <div className="min-h-screen bg-gradient-to-br from-blue-50/30 via-white/20 to-purple-50/30 dark:from-gray-900/30 dark:via-gray-950/20 dark:to-gray-900/30 backdrop-blur-sm relative z-10">
+      <div className="min-h-screen bg-gradient-to-br from-green-50/30 via-white/20 to-emerald-50/30 dark:from-gray-900/30 dark:via-gray-950/20 dark:to-gray-900/30 backdrop-blur-sm relative z-10">
         <div className="max-w-2xl mx-auto px-6 py-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -47,7 +47,7 @@ export default function Billing() {
           <div className="flex items-center justify-center mb-8">
             <div className="flex items-center space-x-4">
               <div className="flex items-center">
-                <div className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-semibold">
+                <div className="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center text-sm font-semibold">
                   1
                 </div>
                 <span className="ml-2 text-sm font-medium text-gray-900 dark:text-white">Billing</span>

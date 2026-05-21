@@ -57,7 +57,7 @@ export default function Payment() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900">
       <div className="max-w-2xl mx-auto px-6 py-24">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -72,9 +72,9 @@ export default function Payment() {
                 </div>
                 <span className="ml-2 text-sm font-medium text-gray-900 dark:text-white">Billing</span>
               </div>
-              <div className="w-12 h-0.5 bg-blue-600"></div>
+              <div className="w-12 h-0.5 bg-green-600"></div>
               <div className="flex items-center">
-                <div className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-semibold">
+                <div className="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center text-sm font-semibold">
                   2
                 </div>
                 <span className="ml-2 text-sm font-medium text-gray-900 dark:text-white">Payment</span>
@@ -199,7 +199,7 @@ export default function Payment() {
                       id="saveCard"
                       checked={paymentInfo.saveCard}
                       onChange={(e) => handleInputChange('saveCard', e.target.checked)}
-                      className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                      className="w-4 h-4 text-green-600 bg-gray-100 border-gray-300 rounded focus:ring-green-500 dark:focus:ring-green-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
                     />
                     <label htmlFor="saveCard" className="ml-2 text-sm text-gray-700 dark:text-gray-300">
                       Save card information for future purchases
@@ -208,12 +208,12 @@ export default function Payment() {
                 </div>
 
                 {/* Security Notice */}
-                <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+                <div className="bg-green-50 dark:bg-emerald-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
                   <div className="flex items-start">
-                    <svg className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 text-green-600 dark:text-green-400 mt-0.5 mr-3" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
                     </svg>
-                    <div className="text-sm text-blue-800 dark:text-blue-200">
+                    <div className="text-sm text-blue-800 dark:text-green-200">
                       <p className="font-semibold mb-1">Secure Payment</p>
                       <p>Your payment information is encrypted and secure. We never store your card details on our servers.</p>
                     </div>

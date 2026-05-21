@@ -11,7 +11,7 @@ export default function UIComponentsLibrary() {
       {
         name: 'Primary Button',
         description: 'Main action button with gradient background',
-        code: `<Button className="bg-gradient-to-r from-blue-500 to-purple-600">Click Me</Button>`
+        code: `<Button className="bg-gradient-to-r from-green-500 to-emerald-600">Click Me</Button>`
       },
       {
         name: 'Secondary Button',
