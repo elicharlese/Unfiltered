@@ -30,7 +30,7 @@ const Navbar = () => {
       <div className="bg-card border-b border-border">
         <div className="max-w-7xl mx-auto px-6 py-2">
           <div className="flex items-center justify-center text-muted-foreground text-sm">
-            <span>Flex Raises $60M Series B to Scale AI-Native Finance.</span>
+            <span>Unfiltered Raises $60M Series B to Scale AI-Native Finance.</span>
             <Link href="#" className="ml-2 text-muted-foreground hover:text-foreground transition-colors flex items-center">
               Learn More
               <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">

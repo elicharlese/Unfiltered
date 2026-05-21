@@ -18,7 +18,7 @@ export default function Resources() {
   const resources = [
     {
       id: 1,
-      title: 'Getting Started with Flex Business Banking',
+      title: 'Getting Started with Unfiltered Business Banking',
       description: 'A comprehensive guide to setting up your business account and maximizing your banking experience.',
       category: 'guides',
       readTime: '5 min read',
@@ -28,7 +28,7 @@ export default function Resources() {
     {
       id: 2,
       title: 'API Integration Best Practices',
-      description: 'Learn how to integrate Flex APIs into your existing systems for seamless automation.',
+      description: 'Learn how to integrate Unfiltered APIs into your existing systems for seamless automation.',
       category: 'api',
       readTime: '10 min read',
       date: '2024-03-12',
@@ -99,7 +99,7 @@ export default function Resources() {
               <span className="text-primary"> Documentation</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Everything you need to get the most out of Flex. From guides to API docs, we've got you covered.
+              Everything you need to get the most out of Unfiltered. From guides to API docs, we've got you covered.
             </p>
           </motion.div>
 
