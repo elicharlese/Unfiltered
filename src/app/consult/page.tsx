@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import { useECommerce } from '@/contexts/ECommerceContext'
 
 export default function Consult() {
   const [activeTab, setActiveTab] = useState('overview')
@@ -17,6 +18,8 @@ export default function Consult() {
     phone: '',
   })
   const [submitted, setSubmitted] = useState(false)
+  const { addToCart } = useECommerce()
+  const [addedToCart, setAddedToCart] = useState<string | null>(null)
 
   const consultationServices = [
     {
@@ -135,6 +138,19 @@ export default function Consult() {
     }, 3000)
   }
 
+  const handleAddToCart = (service: typeof consultationServices[0]) => {
+    const price = parseInt(service.price.replace('$', ''))
+    addToCart({
+      id: service.title.toLowerCase().replace(/\s+/g, '-'),
+      name: service.title,
+      price: price,
+      description: service.description,
+      duration: parseInt(service.duration),
+    })
+    setAddedToCart(service.title)
+    setTimeout(() => setAddedToCart(null), 2000)
+  }
+
   return (
     <div className="min-h-screen bg-white dark:bg-[#051F13]">
       {/* Hero Section */}
@@ -219,14 +235,26 @@ export default function Consult() {
                             </li>
                           ))}
                         </ul>
-                        <div className="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-800">
+                        <div className="flex flex-col gap-3 pt-4 border-t border-gray-200 dark:border-gray-800">
                           <span className="text-2xl font-bold text-green-600">{service.price}</span>
-                          <Button 
-                            onClick={() => setActiveTab('consultation')}
-                            className="bg-green-600 hover:bg-green-700 text-white"
-                          >
-                            Book Now
-                          </Button>
+                          <div className="flex gap-2">
+                            <Button 
+                              onClick={() => setActiveTab('consultation')}
+                              className="flex-1 bg-green-600 hover:bg-green-700 text-white"
+                            >
+                              Book Now
+                            </Button>
+                            <Button 
+                              onClick={() => handleAddToCart(service)}
+                              className={`flex-1 transition-all ${
+                                addedToCart === service.title
+                                  ? 'bg-emerald-600 hover:bg-emerald-700'
+                                  : 'bg-slate-700 hover:bg-slate-800'
+                              } text-white`}
+                            >
+                              {addedToCart === service.title ? '✓ Added' : 'Add to Cart'}
+                            </Button>
+                          </div>
                         </div>
                       </CardContent>
                     </Card>

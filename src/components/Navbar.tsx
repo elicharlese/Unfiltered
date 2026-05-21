@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { clsx } from 'clsx'
 import ThemeToggle from './ThemeToggle'
 import Megamenu from './Megamenu'
+import { Cart } from './Cart'
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -124,6 +125,7 @@ const Navbar = () => {
               
               {/* Action Buttons */}
               <div className="flex items-center space-x-4">
+                <Cart />
                 <ThemeToggle />
                 <Link
                   href="/auth"

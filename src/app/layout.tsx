@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import SolanaWalletProvider from "@/components/SolanaWalletProvider";
+import { ECommerceProvider } from "@/contexts/ECommerceContext";
 
 const inter = Inter({
   variable: "--font-primary",
@@ -64,9 +65,11 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <SolanaWalletProvider>
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
+            <ECommerceProvider>
+              <Navbar />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </ECommerceProvider>
           </SolanaWalletProvider>
         </ThemeProvider>
       </body>
